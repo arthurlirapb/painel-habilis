@@ -16,7 +16,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:h27-000@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Semana pedagógica – Ensino Médio: reunião geral
@@ -27,7 +27,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-001@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270109
 SUMMARY:Semana pedagógica – Ensino Médio: reuniões por área
@@ -38,7 +38,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-002@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Semana pedagógica – Ensino Fundamental: reunião geral
@@ -49,7 +49,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-003@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270114
 SUMMARY:Semana pedagógica – Ensino Fundamental: reuniões por área
@@ -60,7 +60,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-004@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Início das aulas e do 1º trimestre
@@ -71,7 +71,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-005@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:Início das aulas e do 1º trimestre
@@ -82,29 +82,31 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-006@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270220
-DTEND;VALUE=DATE:20270221
-SUMMARY:Evolucional Ciclo 1 = AE1 do 1º tri – dia 1
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270219T133000
+DTEND;TZID=America/Fortaleza:20270219T190000
+SUMMARY:Evolucional Ciclo 1 = AE1 do 1º tri – dia 1 (tarde)
 CATEGORIES:Simulados - Evolucional = AE1 (3ª série)
-DESCRIPTION:Sábado. Ciclo obrigatório: vale como AE1.\nSimulados · Evoluc
- ional = AE1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 19h). De manhã\, aula
+  normal. Ciclo obrigatório: vale como AE1.\nSimulados · Evolucional = AE
+ 1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-007@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:Evolucional Ciclo 1 = AE1 do 1º tri – dia 2
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270226T133000
+DTEND;TZID=America/Fortaleza:20270226T183000
+SUMMARY:Evolucional Ciclo 1 = AE1 do 1º tri – dia 2 (tarde)
 CATEGORIES:Simulados - Evolucional = AE1 (3ª série)
-DESCRIPTION:Sábado. Ciclo obrigatório: vale como AE1.\nSimulados · Evoluc
- ional = AE1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 18h30). De manhã\, au
+ la normal. Ciclo obrigatório: vale como AE1.\nSimulados · Evolucional = 
+ AE1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-008@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270306
 SUMMARY:AE1 – 1º tri (provas por componente)
@@ -115,7 +117,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-009@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270313
 SUMMARY:AE1 – 1º tri (provas por componente)
@@ -126,64 +128,44 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-010@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
-SUMMARY:Evolucional Ciclo 2 (facultativo) – dia 1
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270312T133000
+DTEND;TZID=America/Fortaleza:20270312T190000
+SUMMARY:Evolucional Ciclo 2 (facultativo) – dia 1 (tarde)
 CATEGORIES:Simulados - Evolucional facultativo (3ª série)
-DESCRIPTION:Sábado. Ciclo facultativo: não conta como dia letivo.\nSimula
- dos · Evolucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Be
- ssa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 19h). De manhã\, aula
+  normal. Ciclo facultativo: não conta como dia letivo.\nSimulados · Evol
+ ucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-011@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
-SUMMARY:Evolucional Ciclo 2 (facultativo) – dia 2
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270319T133000
+DTEND;TZID=America/Fortaleza:20270319T183000
+SUMMARY:Evolucional Ciclo 2 (facultativo) – dia 2 (tarde)
 CATEGORIES:Simulados - Evolucional facultativo (3ª série)
-DESCRIPTION:Sábado. Ciclo facultativo: não conta como dia letivo.\nSimula
- dos · Evolucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Be
- ssa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 18h30). De manhã\, au
+ la normal. Ciclo facultativo: não conta como dia letivo.\nSimulados · Ev
+ olucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Su
+ l
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-012@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270327
-DTEND;VALUE=DATE:20270328
-SUMMARY:AE2 autoral – 1º tri – dia 1
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270402T133000
+DTEND;TZID=America/Fortaleza:20270402T190000
+SUMMARY:AE2 autoral – 1º tri – dia 1 (tarde)
 CATEGORIES:Simulados - AE2 autoral (3ª série)
-DESCRIPTION:Simulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidade
- s: Bessa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 19h). De manhã\, aula
+  normal.\nSimulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidades
+ : Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-013@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270403
-DTEND;VALUE=DATE:20270404
-SUMMARY:AE2 autoral – 1º tri – dia 2
-CATEGORIES:Simulados - AE2 autoral (3ª série)
-DESCRIPTION:Simulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidade
- s: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-014@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270405
-DTEND;VALUE=DATE:20270409
-SUMMARY:Reposição – 1º tri
-CATEGORIES:Avaliações - Reposição
-DESCRIPTION:Avaliações · Reposição\nSéries: 3ª série\nUnidades: Bessa e S
- ul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-015@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270408
 DTEND;VALUE=DATE:20270409
 SUMMARY:Reunião de pais e mestres
@@ -193,8 +175,20 @@ DESCRIPTION:Marcos do ano · Reunião de pais\nSéries: 6º ano\, 7º ano\, 8º
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-016@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-014@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270409T133000
+DTEND;TZID=America/Fortaleza:20270409T183000
+SUMMARY:AE2 autoral – 1º tri – dia 2 (tarde)
+CATEGORIES:Simulados - AE2 autoral (3ª série)
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 18h30). De manhã\, au
+ la normal.\nSimulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidad
+ es: Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-015@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 SUMMARY:Fechamento da AQ – 1º tri
@@ -204,20 +198,8 @@ DESCRIPTION:Avaliações · Fechamento da AQ\nSéries: 3ª série\nUnidades: Be
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-017@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
-SUMMARY:Evolucional Ciclo 3 (facultativo) – dia 1
-CATEGORIES:Simulados - Evolucional facultativo (3ª série)
-DESCRIPTION:Sábado. Ciclo facultativo: não conta como dia letivo.\nSimula
- dos · Evolucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Be
- ssa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-018@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-016@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
 SUMMARY:Término do 1º tri
@@ -227,8 +209,8 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 3ª série\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-019@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-017@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270412
 DTEND;VALUE=DATE:20270413
 SUMMARY:Início do 2º tri
@@ -238,75 +220,56 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 3ª série\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-020@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270416
-DTEND;VALUE=DATE:20270417
-SUMMARY:AE2 (simulado) – 1º tri – dia 1 (tarde)
+UID:h27-018@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270416
+SUMMARY:Reposição – 1º tri
+CATEGORIES:Avaliações - Reposição
+DESCRIPTION:Avaliações · Reposição\nSéries: 3ª série\nUnidades: Bessa e S
+ ul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-019@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270416T080000
+DTEND;TZID=America/Fortaleza:20270416T133000
+SUMMARY:AE2 (simulado) – 1º tri – dia 1 (manhã)
 CATEGORIES:Simulados - AE2 – simulado (6º ao 8º)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (6º ao 8º)\
- nSéries: 6º ano\, 7º ano\, 8º ano\nUnidades: Sul
+DESCRIPTION:Sexta de manhã\, das 8h às 13h30. Nesses dias só há prova.\nS
+ imulados · AE2 – simulado (6º ao 8º)\nSéries: 6º ano\, 7º ano\, 8º ano\,
+  9º ano\, 1ª série\, 2ª série\nUnidades: Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-020@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270416T133000
+DTEND;TZID=America/Fortaleza:20270416T183000
+SUMMARY:Evolucional Ciclo 3 (facultativo) – dia 2 (tarde)
+CATEGORIES:Simulados - Evolucional facultativo (3ª série)
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 18h30). De manhã\, au
+ la normal. Ciclo facultativo: não conta como dia letivo.\nSimulados · Ev
+ olucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Su
+ l
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-021@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
-SUMMARY:AE2 (simulado) – 1º tri – dia 1
-CATEGORIES:Simulados - AE2 – simulado (9º à 2ª)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (9º à 2ª)\n
- Séries: 9º ano\, 1ª série\, 2ª série\nUnidades: Bessa e Sul
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270423T080000
+DTEND;TZID=America/Fortaleza:20270423T133000
+SUMMARY:AE2 (simulado) – 1º tri – dia 2 (manhã)
+CATEGORIES:Simulados - AE2 – simulado (6º ao 8º)
+DESCRIPTION:Sexta de manhã\, das 8h às 13h30. Nesses dias só há prova.\nS
+ imulados · AE2 – simulado (6º ao 8º)\nSéries: 6º ano\, 7º ano\, 8º ano\,
+  9º ano\, 1ª série\, 2ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-022@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270417
-DTEND;VALUE=DATE:20270418
-SUMMARY:Evolucional Ciclo 3 (facultativo) – dia 2
-CATEGORIES:Simulados - Evolucional facultativo (3ª série)
-DESCRIPTION:Sábado. Ciclo facultativo: não conta como dia letivo.\nSimula
- dos · Evolucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Be
- ssa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-023@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270419
-DTEND;VALUE=DATE:20270421
-SUMMARY:Recuperação – 1º tri
-CATEGORIES:Avaliações - Recuperação
-DESCRIPTION:Avaliações · Recuperação\nSéries: 3ª série\nUnidades: Bessa e
-  Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-024@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270422
-DTEND;VALUE=DATE:20270424
-SUMMARY:Recuperação – 1º tri
-CATEGORIES:Avaliações - Recuperação
-DESCRIPTION:Avaliações · Recuperação\nSéries: 3ª série\nUnidades: Bessa e
-  Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-025@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270423
-DTEND;VALUE=DATE:20270424
-SUMMARY:AE2 (simulado) – 1º tri – dia 2 (tarde)
-CATEGORIES:Simulados - AE2 – simulado (6º ao 8º)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (6º ao 8º)\
- nSéries: 6º ano\, 7º ano\, 8º ano\nUnidades: Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-026@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270424
 SUMMARY:Fechamento da AQ – 1º tri
@@ -316,19 +279,8 @@ DESCRIPTION:Avaliações · Fechamento da AQ\nSéries: 6º ano\, 7º ano\, 8º a
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-027@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270424
-DTEND;VALUE=DATE:20270425
-SUMMARY:AE2 (simulado) – 1º tri – dia 2
-CATEGORIES:Simulados - AE2 – simulado (9º à 2ª)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (9º à 2ª)\n
- Séries: 9º ano\, 1ª série\, 2ª série\nUnidades: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-028@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-023@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:Término do 1º tri
@@ -338,8 +290,8 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 6º ano\, 7
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-029@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-024@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270427
 SUMMARY:Início do 2º tri
@@ -349,8 +301,8 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 6º ano\, 7
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-030@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-025@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270501
 SUMMARY:Jogos Internos
@@ -363,8 +315,19 @@ DESCRIPTION:Semana inteira\, logo depois das provas do 1º tri do 6º à 2ª
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-031@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-026@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270507
+SUMMARY:Recuperação – 1º tri
+CATEGORIES:Avaliações - Recuperação
+DESCRIPTION:Avaliações · Recuperação\nSéries: 3ª série\nUnidades: Bessa e
+  Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-027@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270503
 DTEND;VALUE=DATE:20270507
 SUMMARY:Reposição – 1º tri
@@ -374,8 +337,8 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 6º ano\, 7º ano\, 8º ano\, 
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-032@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-028@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Reposição – 1º tri (só 1ª e 2ª séries)
@@ -385,8 +348,8 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 1ª série\, 2ª série\nUnida
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-033@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-029@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
 SUMMARY:Habilis Day (entrega de boletins)
@@ -396,19 +359,20 @@ DESCRIPTION:Marcos do ano · Habilis Day\nTodas as séries\nUnidades: Bessa
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-034@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270515
-DTEND;VALUE=DATE:20270516
-SUMMARY:Evolucional Ciclo 4 = AE1 do 2º tri – dia 1
+UID:h27-030@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270514T133000
+DTEND;TZID=America/Fortaleza:20270514T190000
+SUMMARY:Evolucional Ciclo 4 = AE1 do 2º tri – dia 1 (tarde)
 CATEGORIES:Simulados - Evolucional = AE1 (3ª série)
-DESCRIPTION:Sábado. Ciclo obrigatório: vale como AE1.\nSimulados · Evoluc
- ional = AE1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 19h). De manhã\, aula
+  normal. Ciclo obrigatório: vale como AE1.\nSimulados · Evolucional = AE
+ 1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-035@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-031@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270517
 DTEND;VALUE=DATE:20270521
 SUMMARY:Recuperação – 1º tri
@@ -418,42 +382,56 @@ DESCRIPTION:Avaliações · Recuperação\nSéries: 6º ano\, 7º ano\, 8º ano\
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-036@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270522
-DTEND;VALUE=DATE:20270523
-SUMMARY:Evolucional Ciclo 4 = AE1 do 2º tri – dia 2
+UID:h27-032@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270521T133000
+DTEND;TZID=America/Fortaleza:20270521T183000
+SUMMARY:Evolucional Ciclo 4 = AE1 do 2º tri – dia 2 (tarde)
 CATEGORIES:Simulados - Evolucional = AE1 (3ª série)
-DESCRIPTION:Sábado. Ciclo obrigatório: vale como AE1.\nSimulados · Evoluc
- ional = AE1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 18h30). De manhã\, au
+ la normal. Ciclo obrigatório: vale como AE1.\nSimulados · Evolucional = 
+ AE1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-037@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270612
-DTEND;VALUE=DATE:20270613
-SUMMARY:AE2 autoral – 2º tri – dia 1
-CATEGORIES:Simulados - AE2 autoral (3ª série)
-DESCRIPTION:Simulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidade
- s: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-038@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270612
-DTEND;VALUE=DATE:20270613
-SUMMARY:Imersão ENEM (EVO ciclo 5) – só 2ª série – dia 1
+UID:h27-033@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270604T080000
+DTEND;TZID=America/Fortaleza:20270604T133000
+SUMMARY:Imersão ENEM (EVO ciclo 5) – só 2ª série – dia 1 (manhã)
 CATEGORIES:Simulados - Imersão ENEM (2ª série)
-DESCRIPTION:Sábado. Simulado extra da 2ª série com a prova do ciclo 5 da 
- Evolucional. Não conta como dia letivo.\nSimulados · Imersão ENEM (2ª sé
- rie)\nSéries: 2ª série\nUnidades: Bessa e Sul
+DESCRIPTION:Sexta de manhã. Simulado extra da 2ª série com a prova do cic
+ lo 5 da Evolucional. Não conta como dia letivo.\nSimulados · Imersão ENE
+ M (2ª série)\nSéries: 2ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-039@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-034@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270611T133000
+DTEND;TZID=America/Fortaleza:20270611T190000
+SUMMARY:AE2 autoral – 2º tri – dia 1 (tarde)
+CATEGORIES:Simulados - AE2 autoral (3ª série)
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 19h). De manhã\, aula
+  normal.\nSimulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidades
+ : Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-035@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270611T080000
+DTEND;TZID=America/Fortaleza:20270611T133000
+SUMMARY:Imersão ENEM (EVO ciclo 5) – só 2ª série – dia 2 (manhã)
+CATEGORIES:Simulados - Imersão ENEM (2ª série)
+DESCRIPTION:Sexta de manhã. Simulado extra da 2ª série com a prova do cic
+ lo 5 da Evolucional. Não conta como dia letivo.\nSimulados · Imersão ENE
+ M (2ª série)\nSéries: 2ª série\nUnidades: Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-036@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270619
 SUMMARY:AE1 – 2º tri
@@ -463,8 +441,20 @@ DESCRIPTION:Avaliações · AE1\nSéries: 6º ano\, 7º ano\, 8º ano\, 9º ano\
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-040@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-037@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270618T133000
+DTEND;TZID=America/Fortaleza:20270618T183000
+SUMMARY:AE2 autoral – 2º tri – dia 2 (tarde)
+CATEGORIES:Simulados - AE2 autoral (3ª série)
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 18h30). De manhã\, au
+ la normal.\nSimulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidad
+ es: Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-038@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270619
 SUMMARY:Fechamento da AQ – 2º tri
@@ -474,31 +464,8 @@ DESCRIPTION:Avaliações · Fechamento da AQ\nSéries: 3ª série\nUnidades: Be
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-041@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270619
-DTEND;VALUE=DATE:20270620
-SUMMARY:AE2 autoral – 2º tri – dia 2
-CATEGORIES:Simulados - AE2 autoral (3ª série)
-DESCRIPTION:Simulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidade
- s: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-042@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270619
-DTEND;VALUE=DATE:20270620
-SUMMARY:Imersão ENEM (EVO ciclo 5) – só 2ª série – dia 2
-CATEGORIES:Simulados - Imersão ENEM (2ª série)
-DESCRIPTION:Sábado. Simulado extra da 2ª série com a prova do ciclo 5 da 
- Evolucional. Não conta como dia letivo.\nSimulados · Imersão ENEM (2ª sé
- rie)\nSéries: 2ª série\nUnidades: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-043@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-039@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270619
 DTEND;VALUE=DATE:20270620
 SUMMARY:Término do 2º tri
@@ -508,8 +475,8 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 3ª série\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-044@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-040@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270621
 DTEND;VALUE=DATE:20270622
 SUMMARY:Início do 3º tri
@@ -519,8 +486,8 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 3ª série\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-045@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-041@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270621
 DTEND;VALUE=DATE:20270624
 SUMMARY:Reposição – 2º tri
@@ -530,8 +497,8 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 3ª série\nUnidades: Bessa e 
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-046@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-042@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:Reposição – 2º tri
@@ -541,20 +508,8 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 3ª série\nUnidades: Bessa e 
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-047@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270731
-DTEND;VALUE=DATE:20270801
-SUMMARY:Evolucional Ciclo 6 (facultativo) – dia 1
-CATEGORIES:Simulados - Evolucional facultativo (3ª série)
-DESCRIPTION:Sábado. Ciclo facultativo: não conta como dia letivo.\nSimula
- dos · Evolucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Be
- ssa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-048@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-043@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270805
 SUMMARY:Recuperação – 2º tri
@@ -564,8 +519,8 @@ DESCRIPTION:Avaliações · Recuperação\nSéries: 3ª série\nUnidades: Bessa 
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-049@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-044@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 SUMMARY:Volta às aulas
@@ -575,8 +530,20 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nTodas as séries\nU
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-050@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-045@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270806T133000
+DTEND;TZID=America/Fortaleza:20270806T190000
+SUMMARY:Evolucional Ciclo 6 (facultativo) – dia 1 (tarde)
+CATEGORIES:Simulados - Evolucional facultativo (3ª série)
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 19h). De manhã\, aula
+  normal. Ciclo facultativo: não conta como dia letivo.\nSimulados · Evol
+ ucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-046@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270806
 DTEND;VALUE=DATE:20270807
 SUMMARY:Recuperação – 2º tri
@@ -586,64 +553,69 @@ DESCRIPTION:Avaliações · Recuperação\nSéries: 3ª série\nUnidades: Bessa 
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-051@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270807
-DTEND;VALUE=DATE:20270808
-SUMMARY:Evolucional Ciclo 6 (facultativo) – dia 2
+UID:h27-047@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270813T133000
+DTEND;TZID=America/Fortaleza:20270813T183000
+SUMMARY:Evolucional Ciclo 6 (facultativo) – dia 2 (tarde)
 CATEGORIES:Simulados - Evolucional facultativo (3ª série)
-DESCRIPTION:Sábado. Ciclo facultativo: não conta como dia letivo.\nSimula
- dos · Evolucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Be
- ssa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 18h30). De manhã\, au
+ la normal. Ciclo facultativo: não conta como dia letivo.\nSimulados · Ev
+ olucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Su
+ l
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-048@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270820T080000
+DTEND;TZID=America/Fortaleza:20270820T133000
+SUMMARY:AE2 (simulado) – 2º tri – dia 1 (manhã)
+CATEGORIES:Simulados - AE2 – simulado (6º ao 8º)
+DESCRIPTION:Sexta de manhã\, das 8h às 13h30. Nesses dias só há prova.\nS
+ imulados · AE2 – simulado (6º ao 8º)\nSéries: 6º ano\, 7º ano\, 8º ano\,
+  9º ano\, 1ª série\, 2ª série\nUnidades: Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-049@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270820T133000
+DTEND;TZID=America/Fortaleza:20270820T190000
+SUMMARY:Evolucional Ciclo 7 = AE1 do 3º tri – dia 1 (tarde)
+CATEGORIES:Simulados - Evolucional = AE1 (3ª série)
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 19h). De manhã\, aula
+  normal. Ciclo obrigatório: vale como AE1.\nSimulados · Evolucional = AE
+ 1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-050@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270827T080000
+DTEND;TZID=America/Fortaleza:20270827T133000
+SUMMARY:AE2 (simulado) – 2º tri – dia 2 (manhã)
+CATEGORIES:Simulados - AE2 – simulado (6º ao 8º)
+DESCRIPTION:Sexta de manhã\, das 8h às 13h30. Nesses dias só há prova.\nS
+ imulados · AE2 – simulado (6º ao 8º)\nSéries: 6º ano\, 7º ano\, 8º ano\,
+  9º ano\, 1ª série\, 2ª série\nUnidades: Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-051@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270827T133000
+DTEND;TZID=America/Fortaleza:20270827T183000
+SUMMARY:Evolucional Ciclo 7 = AE1 do 3º tri – dia 2 (tarde)
+CATEGORIES:Simulados - Evolucional = AE1 (3ª série)
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 18h30). De manhã\, au
+ la normal. Ciclo obrigatório: vale como AE1.\nSimulados · Evolucional = 
+ AE1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-052@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270820
-DTEND;VALUE=DATE:20270821
-SUMMARY:AE2 (simulado) – 2º tri – dia 1 (tarde)
-CATEGORIES:Simulados - AE2 – simulado (6º ao 8º)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (6º ao 8º)\
- nSéries: 6º ano\, 7º ano\, 8º ano\nUnidades: Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-053@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270821
-DTEND;VALUE=DATE:20270822
-SUMMARY:AE2 (simulado) – 2º tri – dia 1
-CATEGORIES:Simulados - AE2 – simulado (9º à 2ª)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (9º à 2ª)\n
- Séries: 9º ano\, 1ª série\, 2ª série\nUnidades: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-054@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270821
-DTEND;VALUE=DATE:20270822
-SUMMARY:Evolucional Ciclo 7 = AE1 do 3º tri – dia 1
-CATEGORIES:Simulados - Evolucional = AE1 (3ª série)
-DESCRIPTION:Sábado. Ciclo obrigatório: vale como AE1.\nSimulados · Evoluc
- ional = AE1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-055@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270827
-DTEND;VALUE=DATE:20270828
-SUMMARY:AE2 (simulado) – 2º tri – dia 2 (tarde)
-CATEGORIES:Simulados - AE2 – simulado (6º ao 8º)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (6º ao 8º)\
- nSéries: 6º ano\, 7º ano\, 8º ano\nUnidades: Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-056@habilis2027
-DTSTAMP:20261130T180319Z
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270827
 DTEND;VALUE=DATE:20270828
 SUMMARY:Fechamento da AQ – 2º tri
@@ -653,30 +625,8 @@ DESCRIPTION:Avaliações · Fechamento da AQ\nSéries: 6º ano\, 7º ano\, 8º a
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-057@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270828
-DTEND;VALUE=DATE:20270829
-SUMMARY:AE2 (simulado) – 2º tri – dia 2
-CATEGORIES:Simulados - AE2 – simulado (9º à 2ª)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (9º à 2ª)\n
- Séries: 9º ano\, 1ª série\, 2ª série\nUnidades: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-058@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270828
-DTEND;VALUE=DATE:20270829
-SUMMARY:Evolucional Ciclo 7 = AE1 do 3º tri – dia 2
-CATEGORIES:Simulados - Evolucional = AE1 (3ª série)
-DESCRIPTION:Sábado. Ciclo obrigatório: vale como AE1.\nSimulados · Evoluc
- ional = AE1 (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-059@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-053@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
 SUMMARY:Término do 2º tri
@@ -686,8 +636,8 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 6º ano\, 7
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-060@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-054@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270830
 DTEND;VALUE=DATE:20270831
 SUMMARY:Início do 3º tri
@@ -697,8 +647,8 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 6º ano\, 7
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-061@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-055@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270830
 DTEND;VALUE=DATE:20270903
 SUMMARY:Reposição – 2º tri
@@ -708,8 +658,8 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 6º ano\, 7º ano\, 8º ano\, 
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-062@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-056@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270903
 DTEND;VALUE=DATE:20270904
 SUMMARY:Reposição – 2º tri (só 1ª e 2ª séries)
@@ -719,8 +669,8 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 1ª série\, 2ª série\nUnida
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-063@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-057@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270909
 DTEND;VALUE=DATE:20270910
 SUMMARY:Reunião de pais e mestres
@@ -730,8 +680,8 @@ DESCRIPTION:Marcos do ano · Reunião de pais\nSéries: 6º ano\, 7º ano\, 8º
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-064@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-058@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270912
 SUMMARY:Habilis Day (entrega de boletins)
@@ -741,8 +691,8 @@ DESCRIPTION:Marcos do ano · Habilis Day\nTodas as séries\nUnidades: Bessa
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-065@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-059@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270917
 SUMMARY:Recuperação – 2º tri
@@ -752,8 +702,8 @@ DESCRIPTION:Avaliações · Recuperação\nSéries: 6º ano\, 7º ano\, 8º ano\
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-066@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-060@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270922
 DTEND;VALUE=DATE:20270924
 SUMMARY:Habilis Geekie Games
@@ -764,32 +714,33 @@ DESCRIPTION:Quarta e quinta de competição no Geekie One (vale para a AQ).
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-067@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20270925
-DTEND;VALUE=DATE:20270926
-SUMMARY:Evolucional Ciclo 8 (facultativo) – dia 1
+UID:h27-061@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20270924T133000
+DTEND;TZID=America/Fortaleza:20270924T190000
+SUMMARY:Evolucional Ciclo 8 (facultativo) – dia 1 (tarde)
 CATEGORIES:Simulados - Evolucional facultativo (3ª série)
-DESCRIPTION:Sábado. Ciclo facultativo: não conta como dia letivo.\nSimula
- dos · Evolucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Be
- ssa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 19h). De manhã\, aula
+  normal. Ciclo facultativo: não conta como dia letivo.\nSimulados · Evol
+ ucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-068@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20271002
-DTEND;VALUE=DATE:20271003
-SUMMARY:Evolucional Ciclo 8 (facultativo) – dia 2
+UID:h27-062@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20271001T133000
+DTEND;TZID=America/Fortaleza:20271001T183000
+SUMMARY:Evolucional Ciclo 8 (facultativo) – dia 2 (tarde)
 CATEGORIES:Simulados - Evolucional facultativo (3ª série)
-DESCRIPTION:Sábado. Ciclo facultativo: não conta como dia letivo.\nSimula
- dos · Evolucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Be
- ssa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 18h30). De manhã\, au
+ la normal. Ciclo facultativo: não conta como dia letivo.\nSimulados · Ev
+ olucional facultativo (3ª série)\nSéries: 3ª série\nUnidades: Bessa e Su
+ l
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-069@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-063@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271009
 SUMMARY:AE1 – 3º tri
@@ -799,19 +750,32 @@ DESCRIPTION:Avaliações · AE1\nSéries: 6º ano\, 7º ano\, 8º ano\, 9º ano\
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-070@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20271009
-DTEND;VALUE=DATE:20271010
-SUMMARY:AE2 autoral – 3º tri – dia 1
+UID:h27-064@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20271008T133000
+DTEND;TZID=America/Fortaleza:20271008T190000
+SUMMARY:AE2 autoral – 3º tri – dia 1 (tarde)
 CATEGORIES:Simulados - AE2 autoral (3ª série)
-DESCRIPTION:Simulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidade
- s: Bessa e Sul
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 19h). De manhã\, aula
+  normal.\nSimulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidades
+ : Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-071@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-065@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20271015T133000
+DTEND;TZID=America/Fortaleza:20271015T183000
+SUMMARY:AE2 autoral – 3º tri – dia 2 (tarde)
+CATEGORIES:Simulados - AE2 autoral (3ª série)
+DESCRIPTION:Sexta à tarde\, a partir das 13h30 (até 18h30). De manhã\, au
+ la normal.\nSimulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidad
+ es: Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-066@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271015
 DTEND;VALUE=DATE:20271016
 SUMMARY:Fechamento da AQ – 3º tri
@@ -821,19 +785,8 @@ DESCRIPTION:Avaliações · Fechamento da AQ\nSéries: 3ª série\nUnidades: Be
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-072@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20271016
-DTEND;VALUE=DATE:20271017
-SUMMARY:AE2 autoral – 3º tri – dia 2
-CATEGORIES:Simulados - AE2 autoral (3ª série)
-DESCRIPTION:Simulados · AE2 autoral (3ª série)\nSéries: 3ª série\nUnidade
- s: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-073@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-067@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271016
 DTEND;VALUE=DATE:20271017
 SUMMARY:Término do 3º tri
@@ -843,8 +796,8 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 3ª série\n
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-074@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-068@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271019
 DTEND;VALUE=DATE:20271023
 SUMMARY:Reposição – 3º tri
@@ -854,8 +807,8 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 3ª série\nUnidades: Bessa e 
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-075@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-069@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271019
 DTEND;VALUE=DATE:20271023
 SUMMARY:Revisão Geral ENEM – semana 1
@@ -865,8 +818,8 @@ DESCRIPTION:ENEM e revisões · Revisão ENEM (geral e específica)\nSéries:
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-076@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-070@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271024
 SUMMARY:Mostra Cultural
@@ -877,8 +830,8 @@ DESCRIPTION:Sábado de outubro\, duas semanas depois da AE1 do 3º tri e du
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-077@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-071@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271025
 DTEND;VALUE=DATE:20271030
 SUMMARY:Revisão Geral ENEM – semana 2
@@ -888,8 +841,8 @@ DESCRIPTION:ENEM e revisões · Revisão ENEM (geral e específica)\nSéries:
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-078@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-072@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271101
 DTEND;VALUE=DATE:20271102
 SUMMARY:Revisão Específica 1 (véspera do 1º dia do ENEM)
@@ -899,8 +852,8 @@ DESCRIPTION:ENEM e revisões · Revisão ENEM (geral e específica)\nSéries:
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-079@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-073@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271103
 DTEND;VALUE=DATE:20271106
 SUMMARY:Revisão Específica 1 (véspera do 1º dia do ENEM)
@@ -910,8 +863,8 @@ DESCRIPTION:ENEM e revisões · Revisão ENEM (geral e específica)\nSéries:
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-080@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-074@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 SUMMARY:ENEM – 1º dia (previsão)
@@ -921,8 +874,8 @@ DESCRIPTION:ENEM e revisões · ENEM\nSéries: 3ª série\nUnidades: Bessa e S
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-081@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-075@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271108
 DTEND;VALUE=DATE:20271113
 SUMMARY:Revisão Específica 2 (entre os dois dias do ENEM)
@@ -932,8 +885,8 @@ DESCRIPTION:ENEM e revisões · Revisão ENEM (geral e específica)\nSéries:
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-082@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-076@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271114
 DTEND;VALUE=DATE:20271115
 SUMMARY:ENEM – 2º dia (previsão)
@@ -943,8 +896,8 @@ DESCRIPTION:ENEM e revisões · ENEM\nSéries: 3ª série\nUnidades: Bessa e S
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-083@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-077@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271116
 DTEND;VALUE=DATE:20271120
 SUMMARY:Plantão pós-ENEM (formato a definir)
@@ -954,19 +907,20 @@ DESCRIPTION:ENEM e revisões · Plantão de dúvidas\nSéries: 3ª série\nUnida
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-084@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20271119
-DTEND;VALUE=DATE:20271120
-SUMMARY:AE2 (simulado) – 3º tri – dia 1 (tarde)
+UID:h27-078@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20271119T080000
+DTEND;TZID=America/Fortaleza:20271119T133000
+SUMMARY:AE2 (simulado) – 3º tri – dia 1 (manhã)
 CATEGORIES:Simulados - AE2 – simulado (6º ao 8º)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (6º ao 8º)\
- nSéries: 6º ano\, 7º ano\, 8º ano\nUnidades: Sul
+DESCRIPTION:Sexta de manhã\, das 8h às 13h30. Nesses dias só há prova.\nS
+ imulados · AE2 – simulado (6º ao 8º)\nSéries: 6º ano\, 7º ano\, 8º ano\n
+ Unidades: Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-085@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-079@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271122
 DTEND;VALUE=DATE:20271123
 SUMMARY:Habilis Tank
@@ -978,8 +932,8 @@ DESCRIPTION:Segunda-feira de novembro\, sem provas do 6º à 2ª no dia (a A
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-086@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-080@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271122
 DTEND;VALUE=DATE:20271126
 SUMMARY:Recuperação – 3º tri
@@ -989,19 +943,32 @@ DESCRIPTION:Avaliações · Recuperação\nSéries: 3ª série\nUnidades: Bessa 
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-087@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20271126
-DTEND;VALUE=DATE:20271127
-SUMMARY:AE2 (simulado) – 3º tri – dia 2 (tarde)
-CATEGORIES:Simulados - AE2 – simulado (6º ao 8º)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (6º ao 8º)\
- nSéries: 6º ano\, 7º ano\, 8º ano\nUnidades: Sul
+UID:h27-081@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20271126T080000
+DTEND;TZID=America/Fortaleza:20271126T133000
+SUMMARY:AE2 (simulado) – 3º tri – dia 1 (manhã)
+CATEGORIES:Simulados - AE2 – simulado (9º à 2ª)
+DESCRIPTION:Sexta de manhã\, das 8h às 13h30. Nesses dias só há prova.\nS
+ imulados · AE2 – simulado (9º à 2ª)\nSéries: 9º ano\, 1ª série\, 2ª séri
+ e\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-088@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-082@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20271126T080000
+DTEND;TZID=America/Fortaleza:20271126T133000
+SUMMARY:AE2 (simulado) – 3º tri – dia 2 (manhã)
+CATEGORIES:Simulados - AE2 – simulado (6º ao 8º)
+DESCRIPTION:Sexta de manhã\, das 8h às 13h30. Nesses dias só há prova.\nS
+ imulados · AE2 – simulado (6º ao 8º)\nSéries: 6º ano\, 7º ano\, 8º ano\n
+ Unidades: Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-083@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271126
 DTEND;VALUE=DATE:20271127
 SUMMARY:Fechamento da AQ – 3º tri
@@ -1011,8 +978,8 @@ DESCRIPTION:Avaliações · Fechamento da AQ\nSéries: 6º ano\, 7º ano\, 8º a
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-089@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-084@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271126
 DTEND;VALUE=DATE:20271127
 SUMMARY:Sem atividade prevista
@@ -1022,19 +989,8 @@ DESCRIPTION:Feriados e recessos · Sem atividade\nSéries: 3ª série\nUnidad
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-090@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20271127
-DTEND;VALUE=DATE:20271128
-SUMMARY:AE2 (simulado) – 3º tri – dia 1
-CATEGORIES:Simulados - AE2 – simulado (9º à 2ª)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (9º à 2ª)\n
- Séries: 9º ano\, 1ª série\, 2ª série\nUnidades: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-091@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-085@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271127
 DTEND;VALUE=DATE:20271128
 SUMMARY:Término do 3º tri
@@ -1044,8 +1000,8 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 6º ano\, 7
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-092@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-086@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271129
 DTEND;VALUE=DATE:20271203
 SUMMARY:Plantão pós-ENEM (formato a definir)
@@ -1055,8 +1011,8 @@ DESCRIPTION:ENEM e revisões · Plantão de dúvidas\nSéries: 3ª série\nUnida
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-093@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-087@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271129
 DTEND;VALUE=DATE:20271203
 SUMMARY:Reposição – 3º tri
@@ -1066,8 +1022,20 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 6º ano\, 7º ano\, 8º ano\nU
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-094@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-088@habilis2027
+DTSTAMP:20261130T183004Z
+DTSTART;TZID=America/Fortaleza:20271203T080000
+DTEND;TZID=America/Fortaleza:20271203T133000
+SUMMARY:AE2 (simulado) – 3º tri – dia 2 (manhã)
+CATEGORIES:Simulados - AE2 – simulado (9º à 2ª)
+DESCRIPTION:Sexta de manhã\, das 8h às 13h30. Nesses dias só há prova.\nS
+ imulados · AE2 – simulado (9º à 2ª)\nSéries: 9º ano\, 1ª série\, 2ª séri
+ e\nUnidades: Bessa e Sul
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:h27-089@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271203
 DTEND;VALUE=DATE:20271204
 SUMMARY:Fechamento da AQ – 3º tri
@@ -1077,8 +1045,8 @@ DESCRIPTION:Avaliações · Fechamento da AQ\nSéries: 9º ano\, 1ª série\, 2�
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-095@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-090@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271203
 DTEND;VALUE=DATE:20271204
 SUMMARY:Sem atividade prevista
@@ -1088,19 +1056,8 @@ DESCRIPTION:Feriados e recessos · Sem atividade\nSéries: 3ª série\nUnidad
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-096@habilis2027
-DTSTAMP:20261130T180319Z
-DTSTART;VALUE=DATE:20271204
-DTEND;VALUE=DATE:20271205
-SUMMARY:AE2 (simulado) – 3º tri – dia 2
-CATEGORIES:Simulados - AE2 – simulado (9º à 2ª)
-DESCRIPTION:Simulado aos sábados.\nSimulados · AE2 – simulado (9º à 2ª)\n
- Séries: 9º ano\, 1ª série\, 2ª série\nUnidades: Bessa e Sul
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:h27-097@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-091@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271204
 DTEND;VALUE=DATE:20271205
 SUMMARY:Habilis Day (entrega de boletins)
@@ -1110,8 +1067,8 @@ DESCRIPTION:Marcos do ano · Habilis Day\nSéries: 6º ano\, 7º ano\, 8º ano
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-098@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-092@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271204
 DTEND;VALUE=DATE:20271205
 SUMMARY:Término do 3º tri
@@ -1121,8 +1078,8 @@ DESCRIPTION:Marcos do ano · Início e fim de trimestre\nSéries: 9º ano\, 1
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-099@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-093@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271206
 DTEND;VALUE=DATE:20271208
 SUMMARY:Plantão de dúvidas para as finais
@@ -1132,8 +1089,8 @@ DESCRIPTION:ENEM e revisões · Plantão de dúvidas\nSéries: 3ª série\nUnida
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-100@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-094@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271206
 DTEND;VALUE=DATE:20271208
 SUMMARY:Reposição – 3º tri
@@ -1143,8 +1100,8 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 9º ano\, 1ª série\, 2ª sé
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-101@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-095@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271209
 DTEND;VALUE=DATE:20271211
 SUMMARY:Plantão de dúvidas para as finais
@@ -1154,8 +1111,8 @@ DESCRIPTION:ENEM e revisões · Plantão de dúvidas\nSéries: 3ª série\nUnida
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-102@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-096@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271209
 DTEND;VALUE=DATE:20271211
 SUMMARY:Reposição – 3º tri
@@ -1165,8 +1122,8 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 9º ano\, 1ª série\, 2ª sé
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-103@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-097@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271211
 DTEND;VALUE=DATE:20271212
 SUMMARY:Habilis Day (entrega de boletins)
@@ -1176,8 +1133,8 @@ DESCRIPTION:Marcos do ano · Habilis Day\nSéries: 9º ano\, 1ª série\, 2ª s
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-104@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-098@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271213
 DTEND;VALUE=DATE:20271217
 SUMMARY:Provas finais
@@ -1187,8 +1144,8 @@ DESCRIPTION:Avaliações · Provas finais\nSéries: 3ª série\nUnidades: Bessa
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-105@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-099@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271213
 DTEND;VALUE=DATE:20271217
 SUMMARY:Recuperação – 3º tri
@@ -1198,8 +1155,8 @@ DESCRIPTION:Avaliações · Recuperação\nSéries: 6º ano\, 7º ano\, 8º ano\
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-106@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-100@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271213
 DTEND;VALUE=DATE:20271214
 SUMMARY:Reposição – 3º tri (só 1ª e 2ª séries)
@@ -1209,8 +1166,8 @@ DESCRIPTION:Avaliações · Reposição\nSéries: 1ª série\, 2ª série\nUnida
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-107@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-101@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271220
 DTEND;VALUE=DATE:20271224
 SUMMARY:Plantão de dúvidas para as finais
@@ -1220,8 +1177,8 @@ DESCRIPTION:ENEM e revisões · Plantão de dúvidas\nSéries: 6º ano\, 7º ano
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-108@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-102@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271220
 DTEND;VALUE=DATE:20271224
 SUMMARY:Recuperação – 3º tri
@@ -1231,8 +1188,8 @@ DESCRIPTION:Avaliações · Recuperação\nSéries: 9º ano\, 1ª série\, 2ª s
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-109@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-103@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271227
 DTEND;VALUE=DATE:20271231
 SUMMARY:Plantão de dúvidas para as finais
@@ -1242,8 +1199,8 @@ DESCRIPTION:ENEM e revisões · Plantão de dúvidas\nSéries: 9º ano\, 1ª sé
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-110@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-104@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271227
 DTEND;VALUE=DATE:20271231
 SUMMARY:Recesso de fim de ano (sem atividade)
@@ -1253,8 +1210,8 @@ DESCRIPTION:Feriados e recessos · Sem atividade\nSéries: 6º ano\, 7º ano\
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-111@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-105@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20280103
 DTEND;VALUE=DATE:20280107
 SUMMARY:Provas finais
@@ -1264,8 +1221,8 @@ DESCRIPTION:Avaliações · Provas finais\nSéries: 6º ano\, 7º ano\, 8º ano\
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-112@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-106@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Confraternização Universal
@@ -1275,8 +1232,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-113@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-107@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
 SUMMARY:Carnaval
@@ -1286,8 +1243,8 @@ DESCRIPTION:Recesso (ponto facultativo)\nFeriados e recessos · Recesso\nT
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-114@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-108@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270210
 SUMMARY:Carnaval
@@ -1297,8 +1254,8 @@ DESCRIPTION:Recesso (ponto facultativo)\nFeriados e recessos · Recesso\nT
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-115@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-109@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:Quarta-feira de Cinzas
@@ -1308,8 +1265,8 @@ DESCRIPTION:Recesso (sem atividades)\nFeriados e recessos · Recesso\nToda
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-116@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-110@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Quinta-feira Santa
@@ -1319,8 +1276,8 @@ DESCRIPTION:Recesso (sem aulas)\nFeriados e recessos · Recesso\nTodas as
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-117@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-111@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Paixão de Cristo (Sexta-feira Santa)
@@ -1330,8 +1287,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-118@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-112@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270421
 DTEND;VALUE=DATE:20270422
 SUMMARY:Tiradentes
@@ -1341,8 +1298,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-119@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-113@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Dia do Trabalhador
@@ -1352,8 +1309,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-120@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-114@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270527
 DTEND;VALUE=DATE:20270528
 SUMMARY:Corpus Christi
@@ -1363,8 +1320,8 @@ DESCRIPTION:Recesso (ponto facultativo)\nFeriados e recessos · Recesso\nT
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-121@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-115@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270624
 DTEND;VALUE=DATE:20270625
 SUMMARY:São João
@@ -1374,8 +1331,8 @@ DESCRIPTION:Recesso junino\nFeriados e recessos · Recesso\nTodas as série
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-122@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-116@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 SUMMARY:São João (ponte)
@@ -1385,8 +1342,8 @@ DESCRIPTION:Recesso junino\nFeriados e recessos · Recesso\nTodas as série
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-123@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-117@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270805
 DTEND;VALUE=DATE:20270806
 SUMMARY:Fundação do Estado da Paraíba / N. Sra. das Neves
@@ -1396,8 +1353,8 @@ DESCRIPTION:Estadual e municipal (JP)\nFeriados e recessos · Feriado\nTod
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-124@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-118@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270907
 DTEND;VALUE=DATE:20270908
 SUMMARY:Independência do Brasil
@@ -1407,8 +1364,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-125@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-119@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271012
 DTEND;VALUE=DATE:20271013
 SUMMARY:Nossa Senhora Aparecida
@@ -1418,8 +1375,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-126@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-120@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271018
 DTEND;VALUE=DATE:20271019
 SUMMARY:Dia do Professor (celebrado na segunda após 15/10)
@@ -1429,8 +1386,8 @@ DESCRIPTION:Recesso escolar\nFeriados e recessos · Recesso\nTodas as séri
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-127@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-121@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271102
 DTEND;VALUE=DATE:20271103
 SUMMARY:Finados
@@ -1440,8 +1397,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-128@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-122@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271115
 DTEND;VALUE=DATE:20271116
 SUMMARY:Proclamação da República
@@ -1451,8 +1408,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-129@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-123@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271120
 DTEND;VALUE=DATE:20271121
 SUMMARY:Consciência Negra
@@ -1462,8 +1419,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-130@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-124@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271208
 DTEND;VALUE=DATE:20271209
 SUMMARY:Nossa Senhora da Conceição
@@ -1473,8 +1430,8 @@ DESCRIPTION:Recesso (como em 2026)\nFeriados e recessos · Recesso\nTodas
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-131@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-125@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271224
 DTEND;VALUE=DATE:20271225
 SUMMARY:Véspera de Natal
@@ -1484,8 +1441,8 @@ DESCRIPTION:Recesso (ponto facultativo)\nFeriados e recessos · Recesso\nT
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-132@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-126@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
 SUMMARY:Natal
@@ -1495,8 +1452,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-133@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-127@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:Véspera de Ano-Novo
@@ -1506,8 +1463,8 @@ DESCRIPTION:Recesso (ponto facultativo)\nFeriados e recessos · Recesso\nT
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-134@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-128@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20280101
 DTEND;VALUE=DATE:20280102
 SUMMARY:Confraternização Universal
@@ -1517,8 +1474,8 @@ DESCRIPTION:Nacional\nFeriados e recessos · Feriado\nTodas as séries\nUni
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-135@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-129@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270801
 SUMMARY:Férias escolares (julho)
@@ -1529,8 +1486,8 @@ DESCRIPTION:Julho inteiro de férias\, como pede o sindicato. Volta às aul
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-136@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-130@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20280110
 DTEND;VALUE=DATE:20280112
 SUMMARY:Conselho de Classe
@@ -1540,8 +1497,8 @@ DESCRIPTION:Conselho de Classe de todos os segmentos.\nMarcos do ano · Co
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-137@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-131@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20280112
 DTEND;VALUE=DATE:20280113
 SUMMARY:Resultado final
@@ -1551,8 +1508,8 @@ DESCRIPTION:Divulgação do resultado final.\nMarcos do ano · Conselho de C
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-138@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-132@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270201T193000
 DTEND;TZID=America/Fortaleza:20270201T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 3ª série (1ª Rodada)
@@ -1563,8 +1520,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-139@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-133@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270201T183000
 DTEND;TZID=America/Fortaleza:20270201T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 3ª série (1ª Rodada)
@@ -1575,8 +1532,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-140@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-134@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270215T193000
 DTEND;TZID=America/Fortaleza:20270215T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 2ª série (1ª Rodada)
@@ -1587,8 +1544,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-141@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-135@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270215T183000
 DTEND;TZID=America/Fortaleza:20270215T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 2ª série (1ª Rodada)
@@ -1599,8 +1556,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-142@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-136@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270222T193000
 DTEND;TZID=America/Fortaleza:20270222T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 1ª série (1ª Rodada)
@@ -1611,8 +1568,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-143@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-137@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270222T183000
 DTEND;TZID=America/Fortaleza:20270222T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 1ª série (1ª Rodada)
@@ -1623,8 +1580,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-144@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-138@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270301T193000
 DTEND;TZID=America/Fortaleza:20270301T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 9º ano (1ª Rodada)
@@ -1635,8 +1592,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-145@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-139@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270301T183000
 DTEND;TZID=America/Fortaleza:20270301T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 9º ano (1ª Rodada)
@@ -1647,8 +1604,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-146@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-140@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270308T193000
 DTEND;TZID=America/Fortaleza:20270308T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 3ª série (2ª Rodada)
@@ -1659,8 +1616,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-147@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-141@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270308T183000
 DTEND;TZID=America/Fortaleza:20270308T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 3ª série (2ª Rodada)
@@ -1671,8 +1628,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-148@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-142@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270315T193000
 DTEND;TZID=America/Fortaleza:20270315T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 2ª série (2ª Rodada)
@@ -1683,8 +1640,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-149@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-143@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270315T183000
 DTEND;TZID=America/Fortaleza:20270315T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 2ª série (2ª Rodada)
@@ -1695,8 +1652,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-150@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-144@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270322T193000
 DTEND;TZID=America/Fortaleza:20270322T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 1ª série (2ª Rodada)
@@ -1707,8 +1664,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-151@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-145@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270322T183000
 DTEND;TZID=America/Fortaleza:20270322T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 1ª série (2ª Rodada)
@@ -1719,8 +1676,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-152@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-146@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270329T193000
 DTEND;TZID=America/Fortaleza:20270329T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 9º ano (2ª Rodada)
@@ -1731,8 +1688,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-153@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-147@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270329T183000
 DTEND;TZID=America/Fortaleza:20270329T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 9º ano (2ª Rodada)
@@ -1743,8 +1700,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-154@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-148@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270405T193000
 DTEND;TZID=America/Fortaleza:20270405T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 3ª série (3ª Rodada)
@@ -1755,8 +1712,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-155@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-149@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270405T183000
 DTEND;TZID=America/Fortaleza:20270405T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 3ª série (3ª Rodada)
@@ -1767,8 +1724,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-156@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-150@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270412T193000
 DTEND;TZID=America/Fortaleza:20270412T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 2ª série (3ª Rodada)
@@ -1779,8 +1736,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-157@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-151@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270412T183000
 DTEND;TZID=America/Fortaleza:20270412T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 2ª série (3ª Rodada)
@@ -1791,8 +1748,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-158@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-152@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270419T193000
 DTEND;TZID=America/Fortaleza:20270419T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 1ª série (3ª Rodada)
@@ -1803,8 +1760,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-159@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-153@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270419T183000
 DTEND;TZID=America/Fortaleza:20270419T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 1ª série (3ª Rodada)
@@ -1815,8 +1772,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-160@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-154@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270426T193000
 DTEND;TZID=America/Fortaleza:20270426T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 9º ano (3ª Rodada)
@@ -1827,8 +1784,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-161@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-155@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270426T183000
 DTEND;TZID=America/Fortaleza:20270426T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 9º ano (3ª Rodada)
@@ -1839,8 +1796,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-162@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-156@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270503T193000
 DTEND;TZID=America/Fortaleza:20270503T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 3ª série (4ª Rodada)
@@ -1851,8 +1808,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-163@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-157@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270503T183000
 DTEND;TZID=America/Fortaleza:20270503T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 3ª série (4ª Rodada)
@@ -1863,8 +1820,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-164@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-158@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270510T193000
 DTEND;TZID=America/Fortaleza:20270510T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 2ª série (4ª Rodada)
@@ -1875,8 +1832,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-165@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-159@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270510T183000
 DTEND;TZID=America/Fortaleza:20270510T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 2ª série (4ª Rodada)
@@ -1887,8 +1844,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-166@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-160@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270517T193000
 DTEND;TZID=America/Fortaleza:20270517T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 1ª série (4ª Rodada)
@@ -1899,8 +1856,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-167@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-161@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270517T183000
 DTEND;TZID=America/Fortaleza:20270517T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 1ª série (4ª Rodada)
@@ -1911,8 +1868,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-168@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-162@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270524T193000
 DTEND;TZID=America/Fortaleza:20270524T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 9º ano (4ª Rodada)
@@ -1923,8 +1880,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-169@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-163@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270524T183000
 DTEND;TZID=America/Fortaleza:20270524T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 9º ano (4ª Rodada)
@@ -1935,8 +1892,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-170@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-164@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270531T193000
 DTEND;TZID=America/Fortaleza:20270531T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 3ª série (5ª Rodada)
@@ -1947,8 +1904,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-171@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-165@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270531T183000
 DTEND;TZID=America/Fortaleza:20270531T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 3ª série (5ª Rodada)
@@ -1959,8 +1916,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-172@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-166@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270607T193000
 DTEND;TZID=America/Fortaleza:20270607T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 2ª série (5ª Rodada)
@@ -1971,8 +1928,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-173@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-167@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270607T183000
 DTEND;TZID=America/Fortaleza:20270607T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 2ª série (5ª Rodada)
@@ -1983,8 +1940,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-174@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-168@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270614T193000
 DTEND;TZID=America/Fortaleza:20270614T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 1ª série (5ª Rodada)
@@ -1995,8 +1952,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-175@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-169@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270614T183000
 DTEND;TZID=America/Fortaleza:20270614T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 1ª série (5ª Rodada)
@@ -2007,8 +1964,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-176@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-170@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270621T193000
 DTEND;TZID=America/Fortaleza:20270621T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 9º ano (5ª Rodada)
@@ -2019,8 +1976,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-177@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-171@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270621T183000
 DTEND;TZID=America/Fortaleza:20270621T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 9º ano (5ª Rodada)
@@ -2031,8 +1988,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-178@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-172@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270628T193000
 DTEND;TZID=America/Fortaleza:20270628T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 3ª série (6ª Rodada)
@@ -2043,8 +2000,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-179@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-173@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270628T183000
 DTEND;TZID=America/Fortaleza:20270628T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 3ª série (6ª Rodada)
@@ -2055,8 +2012,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-180@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-174@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270802T193000
 DTEND;TZID=America/Fortaleza:20270802T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 2ª série (6ª Rodada)
@@ -2067,8 +2024,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-181@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-175@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270802T183000
 DTEND;TZID=America/Fortaleza:20270802T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 2ª série (6ª Rodada)
@@ -2079,8 +2036,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-182@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-176@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270809T193000
 DTEND;TZID=America/Fortaleza:20270809T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 1ª série (6ª Rodada)
@@ -2091,8 +2048,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-183@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-177@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270809T183000
 DTEND;TZID=America/Fortaleza:20270809T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 1ª série (6ª Rodada)
@@ -2103,8 +2060,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-184@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-178@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270816T193000
 DTEND;TZID=America/Fortaleza:20270816T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 9º ano (6ª Rodada)
@@ -2115,8 +2072,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-185@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-179@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270816T183000
 DTEND;TZID=America/Fortaleza:20270816T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 9º ano (6ª Rodada)
@@ -2127,8 +2084,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-186@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-180@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270823T193000
 DTEND;TZID=America/Fortaleza:20270823T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 3ª série (7ª Rodada)
@@ -2139,8 +2096,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-187@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-181@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270823T183000
 DTEND;TZID=America/Fortaleza:20270823T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 3ª série (7ª Rodada)
@@ -2151,8 +2108,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-188@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-182@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270830T193000
 DTEND;TZID=America/Fortaleza:20270830T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 2ª série (7ª Rodada)
@@ -2163,8 +2120,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-189@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-183@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270830T183000
 DTEND;TZID=America/Fortaleza:20270830T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 2ª série (7ª Rodada)
@@ -2175,8 +2132,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-190@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-184@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270906T193000
 DTEND;TZID=America/Fortaleza:20270906T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 1ª série (7ª Rodada)
@@ -2187,8 +2144,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-191@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-185@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270906T183000
 DTEND;TZID=America/Fortaleza:20270906T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 1ª série (7ª Rodada)
@@ -2199,8 +2156,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-192@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-186@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270913T193000
 DTEND;TZID=America/Fortaleza:20270913T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 9º ano (7ª Rodada)
@@ -2211,8 +2168,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-193@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-187@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270913T183000
 DTEND;TZID=America/Fortaleza:20270913T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 9º ano (7ª Rodada)
@@ -2223,8 +2180,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-194@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-188@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270920T193000
 DTEND;TZID=America/Fortaleza:20270920T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 3ª série (8ª Rodada)
@@ -2235,8 +2192,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-195@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-189@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270920T183000
 DTEND;TZID=America/Fortaleza:20270920T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 3ª série (8ª Rodada)
@@ -2247,8 +2204,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-196@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-190@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270927T193000
 DTEND;TZID=America/Fortaleza:20270927T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 2ª série (8ª Rodada)
@@ -2259,8 +2216,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-197@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-191@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270927T183000
 DTEND;TZID=America/Fortaleza:20270927T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 2ª série (8ª Rodada)
@@ -2271,8 +2228,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-198@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-192@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271004T193000
 DTEND;TZID=America/Fortaleza:20271004T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 1ª série (8ª Rodada)
@@ -2283,8 +2240,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-199@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-193@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271004T183000
 DTEND;TZID=America/Fortaleza:20271004T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 1ª série (8ª Rodada)
@@ -2295,8 +2252,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-200@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-194@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271011T193000
 DTEND;TZID=America/Fortaleza:20271011T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 9º ano (8ª Rodada)
@@ -2307,8 +2264,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-201@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-195@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271011T183000
 DTEND;TZID=America/Fortaleza:20271011T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 9º ano (8ª Rodada)
@@ -2319,8 +2276,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-202@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-196@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271025T193000
 DTEND;TZID=America/Fortaleza:20271025T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 3ª série (9ª Rodada)
@@ -2331,8 +2288,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-203@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-197@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271025T183000
 DTEND;TZID=America/Fortaleza:20271025T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 3ª série (9ª Rodada)
@@ -2343,8 +2300,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-204@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-198@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271101T193000
 DTEND;TZID=America/Fortaleza:20271101T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 2ª série (9ª Rodada)
@@ -2355,8 +2312,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-205@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-199@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271101T183000
 DTEND;TZID=America/Fortaleza:20271101T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 2ª série (9ª Rodada)
@@ -2367,8 +2324,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-206@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-200@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271108T193000
 DTEND;TZID=America/Fortaleza:20271108T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 1ª série (9ª Rodada)
@@ -2379,8 +2336,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-207@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-201@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271108T183000
 DTEND;TZID=America/Fortaleza:20271108T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 1ª série (9ª Rodada)
@@ -2391,8 +2348,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-208@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-202@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271122T193000
 DTEND;TZID=America/Fortaleza:20271122T203000
 SUMMARY:Café Pedagógico - Habilis Bessa - 9º ano (9ª Rodada)
@@ -2403,8 +2360,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-209@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-203@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271122T183000
 DTEND;TZID=America/Fortaleza:20271122T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 9º ano (9ª Rodada)
@@ -2415,8 +2372,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-210@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-204@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270202T183000
 DTEND;TZID=America/Fortaleza:20270202T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 6º ano (1ª Rodada)
@@ -2427,8 +2384,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-211@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-205@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270216T183000
 DTEND;TZID=America/Fortaleza:20270216T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 7º ano (1ª Rodada)
@@ -2439,8 +2396,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-212@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-206@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270223T183000
 DTEND;TZID=America/Fortaleza:20270223T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 8º ano (1ª Rodada)
@@ -2451,8 +2408,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-213@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-207@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270309T183000
 DTEND;TZID=America/Fortaleza:20270309T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 6º ano (2ª Rodada)
@@ -2463,8 +2420,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-214@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-208@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270316T183000
 DTEND;TZID=America/Fortaleza:20270316T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 7º ano (2ª Rodada)
@@ -2475,8 +2432,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-215@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-209@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270323T183000
 DTEND;TZID=America/Fortaleza:20270323T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 8º ano (2ª Rodada)
@@ -2487,8 +2444,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-216@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-210@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270406T183000
 DTEND;TZID=America/Fortaleza:20270406T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 6º ano (3ª Rodada)
@@ -2499,8 +2456,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-217@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-211@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270413T183000
 DTEND;TZID=America/Fortaleza:20270413T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 7º ano (3ª Rodada)
@@ -2511,8 +2468,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-218@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-212@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270420T183000
 DTEND;TZID=America/Fortaleza:20270420T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 8º ano (3ª Rodada)
@@ -2523,8 +2480,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-219@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-213@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270504T183000
 DTEND;TZID=America/Fortaleza:20270504T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 6º ano (4ª Rodada)
@@ -2535,8 +2492,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-220@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-214@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270511T183000
 DTEND;TZID=America/Fortaleza:20270511T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 7º ano (4ª Rodada)
@@ -2547,8 +2504,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-221@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-215@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270518T183000
 DTEND;TZID=America/Fortaleza:20270518T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 8º ano (4ª Rodada)
@@ -2559,8 +2516,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-222@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-216@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270601T183000
 DTEND;TZID=America/Fortaleza:20270601T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 6º ano (5ª Rodada)
@@ -2571,8 +2528,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-223@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-217@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270608T183000
 DTEND;TZID=America/Fortaleza:20270608T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 7º ano (5ª Rodada)
@@ -2583,8 +2540,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-224@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-218@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270615T183000
 DTEND;TZID=America/Fortaleza:20270615T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 8º ano (5ª Rodada)
@@ -2595,8 +2552,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-225@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-219@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270629T183000
 DTEND;TZID=America/Fortaleza:20270629T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 6º ano (6ª Rodada)
@@ -2607,8 +2564,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-226@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-220@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270803T183000
 DTEND;TZID=America/Fortaleza:20270803T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 7º ano (6ª Rodada)
@@ -2619,8 +2576,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-227@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-221@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270810T183000
 DTEND;TZID=America/Fortaleza:20270810T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 8º ano (6ª Rodada)
@@ -2631,8 +2588,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-228@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-222@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270824T183000
 DTEND;TZID=America/Fortaleza:20270824T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 6º ano (7ª Rodada)
@@ -2643,8 +2600,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-229@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-223@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270831T183000
 DTEND;TZID=America/Fortaleza:20270831T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 7º ano (7ª Rodada)
@@ -2655,8 +2612,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-230@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-224@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270914T183000
 DTEND;TZID=America/Fortaleza:20270914T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 8º ano (7ª Rodada)
@@ -2667,8 +2624,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-231@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-225@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20270928T183000
 DTEND;TZID=America/Fortaleza:20270928T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 6º ano (8ª Rodada)
@@ -2679,8 +2636,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-232@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-226@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271005T183000
 DTEND;TZID=America/Fortaleza:20271005T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 7º ano (8ª Rodada)
@@ -2691,8 +2648,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-233@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-227@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;TZID=America/Fortaleza:20271026T183000
 DTEND;TZID=America/Fortaleza:20271026T193000
 SUMMARY:Café Pedagógico - Habilis Sul - 8º ano (8ª Rodada)
@@ -2703,8 +2660,8 @@ DESCRIPTION:Reunião online com as famílias\, pelo Google Meet. O link é g
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-234@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-228@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Boas-vindas – 3ª série
@@ -2714,8 +2671,8 @@ DESCRIPTION:Primeiro dia de aula da 3ª série. (Calendário da Coordenação)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-235@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-229@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:Boas-vindas – 6º ano à 2ª série
@@ -2726,8 +2683,8 @@ DESCRIPTION:Primeiro dia de aula do 6º ano à 2ª série. (Calendário da Coo
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-236@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-230@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Habilis Folia
@@ -2737,8 +2694,8 @@ DESCRIPTION:Em alusão ao Carnaval (08 e 09/02). (Calendário da Coordenaçã
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-237@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-231@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Dia das Mães
@@ -2749,8 +2706,8 @@ DESCRIPTION:Sexta antes do Dia das Mães (domingo\, 09/05). (Calendário da
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-238@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-232@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270515
 SUMMARY:Projeto
@@ -2761,8 +2718,8 @@ DESCRIPTION:Sexta-feira de projeto (antes\, sábado de projeto). Tema a de
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-239@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-233@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270806
 DTEND;VALUE=DATE:20270807
 SUMMARY:Dia dos Pais
@@ -2773,8 +2730,8 @@ DESCRIPTION:Sexta antes do Dia dos Pais (domingo\, 08/08). (Calendário da
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-240@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-234@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20270811
 DTEND;VALUE=DATE:20270812
 SUMMARY:Dia do Estudante
@@ -2784,8 +2741,8 @@ DESCRIPTION:Data oficial (quarta-feira). (Calendário da Coordenação)\nCoo
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:h27-241@habilis2027
-DTSTAMP:20261130T180319Z
+UID:h27-235@habilis2027
+DTSTAMP:20261130T183004Z
 DTSTART;VALUE=DATE:20271011
 DTEND;VALUE=DATE:20271012
 SUMMARY:Dia das Crianças
