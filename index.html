@@ -331,6 +331,7 @@
 <main id="main"></main>
 <div class="tooltip" id="tooltip"></div>
 <script id="DATA" type="application/json"></script>
+<script src="olimpico.js?v=11"></script>
 <script>
 "use strict";
 /* ============ carga de dados: embutida (arquivo local) ou remota (Supabase) ============ */
@@ -421,7 +422,7 @@ function transformRemote(rows) {
   /* Responsáveis (resp_v1): pai/mãe/responsável financeiro por aluno + nomes */
   const rp = get('activesoft_all','resp_v1');
   const resp = rp ? {alunos: rp.alunos||{}, resp: rp.resp||{}, tipos: rp.tipos||{}, extraido_em: rp.extraido_em||null} : null;
-  return {asf_rows, asf_alunos, freq, ocorrencias, gk_acts, students_list: slist, resp, tem_rec: Object.keys(recMap).length>0, rec_em: recData, inativos: {n: EXA.size, em: inat.atualizado_em || null}, extraido_em: cfg.extraido_em || new Date().toISOString().slice(0,10)};
+  return {asf_rows, asf_alunos, freq, ocorrencias, gk_acts, students_list: slist, resp, tem_rec: Object.keys(recMap).length>0, rec_em: recData, inativos: {n: EXA.size, em: inat.atualizado_em || null}, medalhei: (() => { const m0 = get('medalhei','m_v1'); if (!m0) return null; const al = [...(m0.alunos||[])]; many('medalhei','m_v1_').forEach(c => al.push(...(c.alunos||[]))); return {...m0, alunos: al}; })(), extraido_em: cfg.extraido_em || new Date().toISOString().slice(0,10)};
 }
 /* ---- criptografia dos dados (modo remoto) ---- */
 function loadOpenPGP() {
@@ -1084,6 +1085,7 @@ const ICON = {
   trimestral: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 17.5v-3M12 17.5v-6M15.5 17.5v-4.5"/>',
   calendario: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><rect x="7" y="12.5" width="3.5" height="3.5" rx=".6"/>',
   horarios: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  olimpico: '<path d="M7 2h4l1.5 5M17 2h-4l-1.5 5"/><circle cx="12" cy="14.5" r="6.5"/><path d="M12 11l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/>',
   home: '<path d="M15 6l-6 6 6 6"/>',
   theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#fff"/>',
   conta: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>',
@@ -1110,7 +1112,8 @@ const TABS = [
   {id:'raiox',       label:'Raio-X do Aluno',       color:C.teal2},
   {id:'trimestral',  label:'Relatório Trimestral',  color:C.mag2},
   {id:'calendario',  label:'Calendário 2027',       color:C.amb2},
-  {id:'horarios',    label:'Horários 2027',         color:C.teal2}
+  {id:'horarios',    label:'Horários 2027',         color:C.teal2},
+  {id:'olimpico',    label:'Time Olímpico',         color:C.amb}
 ];
 const firstName = () => String((USER && USER.nome) || '').split(' ')[0];
 const initials = () => String((USER && USER.nome) || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
@@ -2370,7 +2373,9 @@ function tabRelatorio(root) {
     if (d.badWeeks.length) rep.appendChild(el('p',{class:'muted', style:'font-size:.82rem'}, `Semanas com 3+ atividades não feitas: ${d.badWeeks.map(brDate).join(', ')}.`));
   } else rep.appendChild(el('p',{class:'muted'}, 'Sem atividades do Geekie no período.'));
   /* análise */
-  rep.appendChild(el('h3',{}, `6. Análise técnica e propostas <span class="muted" style="font-size:.75rem;font-weight:400">(${esc(state.report.source)})</span>`));
+  const olSec = (typeof olimpSecaoRaiox === 'function') ? olimpSecaoRaiox(selectedStudent(), 6) : null;
+  if (olSec) rep.appendChild(olSec);
+  rep.appendChild(el('h3',{}, `${olSec ? 7 : 6}. Análise técnica e propostas <span class="muted" style="font-size:.75rem;font-weight:400">(${esc(state.report.source)})</span>`));
   rep.appendChild(el('div',{class:'analysis'}, esc(state.report.text)));
   rep.appendChild(el('p',{class:'muted', style:'font-size:.75rem;margin-top:18px'}, `Gerado pelo Painel de Desempenho Habilis em ${new Date().toLocaleDateString('pt-BR')}. Fontes: ActiveSoft (notas, frequência, ocorrências) e GeekieOne (atividades).`));
   root.appendChild(rep);
@@ -2787,6 +2792,7 @@ function famHtml(d, T) {
   const perfil = page(head(`Perfil ${g.a==='a'?'da':'do'} estudante e projeção do ano`, 'Plano de ação') + `<div class="fprofile"><h3>Quem é ${g.a} ${esc(d.curto)}, nos dados</h3><p>${esc(T.perfil)}</p></div>
     <h3>${B<3?`Quanto ${g.a} ${esc(d.curto)} precisa no ${B+1}º trimestre para a aprovação direta (21 pontos)`:'Resultado anual (21 pontos para a aprovação direta)'}</h3><table class="fcomp rec proj"><thead><tr><th class="lab">Disciplina</th>${d.todas.map(t=>`<th>Média ${t}º</th>`).join('')}<th>Soma</th>${B<3?`<th>Precisa no ${B+1}º</th>`:''}<th>Situação</th></tr></thead><tbody>${projRows}</tbody></table>
     <p class="fsmall">${B<3?`Leitura: abaixo de 8,0 a meta é confortável; entre 8,0 e 10,0 a aprovação direta é possível, mas exige um trimestre forte; acima de 10,0 a disciplina já iria para a prova final. ${projFinal.length?`Hoje ${projFinal.length===1?'está':'estão'} em zona de atenção: ${projFinal.map(p=>`<b>${esc(p.mae)}</b> (precisa ${f1(Math.max(p.need,0))})`).join(', ')}.`:'Nenhuma disciplina está em zona de prova final.'} `:''}As médias por disciplina seguem o boletim do ActiveSoft (médias finais após recuperação, com uma casa decimal).</p>`);
+  const olPage = (typeof olimpPaginaFam === 'function') ? olimpPaginaFam(selectedStudent(), page, head) : '';
   /* 11 plano */
   const planCols = [FAM_C.magenta, FAM_C.yellow, FAM_C.grey, FAM_C.teal];
   const plano = page(head(`Desafios e combinados para o ${B<3?(B+1)+'º trimestre':'próximo período'}`, 'Plano de ação') + `<p class="flead">Frentes de trabalho com meta numérica e com o papel de cada parte — Assessoria, professores, família e ${g.a} própri${g.a} ${esc(d.curto)}. Combinados simples, pensados para caber na rotina que ${g.ela} já tem.</p>
@@ -2794,7 +2800,7 @@ function famHtml(d, T) {
     <h3>Quem faz o quê</h3><div class="froles">${[['aluno',esc(d.curto),FAM_C.teal],['familia','Família',FAM_C.yellow],['assessoria','Assessoria',FAM_C.magenta],['direcao','Direção de Desempenho',FAM_C.grey]].map(([k,t,c]) => `<div style="border-top-color:${c}"><h4>${t}</h4><ul>${((T.papeis||{})[k]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`);
   /* 12 fechamento */
   const fecho = page(head('Para encerrar', 'Palavra final e assinatura') + `<div class="fletter"><p>${esc(d.destTrat.sauda)}</p>${ps(T.fecho)}<div class="fsignature"><div class="fsigline"></div><b>Arthur Lira</b><br>Diretor de Desempenho<br><span class="fmuted">Escola Habilis · ${esc(unidade)} · João Pessoa – PB · ${hoje}</span></div></div>`);
-  return `<div class="fam-report">${capa}${carta}${relance}${comparativo}${areas}${recup}${rotina}${rotina2}${assessPage}${perfil}${plano}${fecho}</div>`;
+  return `<div class="fam-report">${capa}${carta}${relance}${comparativo}${areas}${recup}${rotina}${rotina2}${assessPage}${perfil}${olPage}${plano}${fecho}</div>`;
 }
 
 /* ---- aba ---- */
@@ -2891,12 +2897,12 @@ function render() {
   if (!USER) return;
   if (state.tab==='home') { renderHome(); return; }
   hideScreens(); renderTabs(); renderFilters();
-  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios') ? 'none' : '';
+  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico') ? 'none' : '';
   const main = $('#main'); main.innerHTML='';
   const sec = el('section',{class:'tab active', style:'display:block'});
   try {
     ({visao:tabVisao, notas:tabNotas, desempenho:tabDesempenho, engajamento:tabEngajamento,
-      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios}[state.tab])(sec);
+      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico}[state.tab])(sec);
   } catch (e) { sec.appendChild(el('div',{class:'notice'}, 'Erro ao montar a aba: '+esc(String(e)))); console.error(e); }
   main.appendChild(sec);
   bindTips(main);
@@ -3033,6 +3039,7 @@ function openUpdateModal(chave) {
     await buildHashes();
     await loadAgenda();
     if (state.tab==='busca') render();
+    if (typeof loadOlimp === 'function') loadOlimp().then(() => { if (['olimpico','raiox','trimestral'].includes(state.tab)) render(); });
   } catch (e) {
     telaCarregando('Não foi possível carregar os dados (' + String(e) + '). Verifique sua conexão e recarregue a página.');
     console.error(e);
