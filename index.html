@@ -45,6 +45,7 @@
   header button.upd .dot.old { background:#ffd84d; box-shadow:0 0 0 3px rgba(255,216,77,.25); }
   header button.updGeekie { background:#c0392b; }
   header button.updActive { background:#2563eb; }
+  header button.updMedalhei { background:#d98f12; }
   .steps { counter-reset:st; margin:14px 0 0; padding:0; list-style:none; }
   .steps li { counter-increment:st; position:relative; padding:0 0 12px 30px; font-size:.9rem; }
   .steps li::before { content:counter(st); position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%; background:var(--surface); border:1px solid var(--line); color:var(--ink-2); font-size:.72rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
@@ -331,7 +332,7 @@
 <main id="main"></main>
 <div class="tooltip" id="tooltip"></div>
 <script id="DATA" type="application/json"></script>
-<script src="olimpico.js?v=11.1"></script>
+<script src="olimpico.js?v=12"></script>
 <script>
 "use strict";
 /* ============ carga de dados: embutida (arquivo local) ou remota (Supabase) ============ */
@@ -1125,6 +1126,7 @@ function toggleTheme() {
 function clickUpd(k) {
   if (!USER || !USER.pode_atualizar) return;
   if (k === 'geekie') return openUpdateModal('geekie');
+  if (k === 'medalhei') { if (typeof olModalMedalhei === 'function') olModalMedalhei(); return; }
   if (confirm('Atualizar o Painel Active?\n\n' + FONTES.active.aviso + '\n\nNada roda sem você: em seguida você abre o ActiveSoft e clica no favorito.')) openUpdateModal('active');
 }
 /* ---- tela inicial: ícones dos apps liberados + dock ---- */
@@ -1134,7 +1136,8 @@ function renderHome() {
   const unidadeTxt = u.unidade ? 'Unidade ' + u.unidade : 'Unidades Bessa e Sul';
   const upd = u.pode_atualizar ? `
       <button data-act="geekie" style="background:${grad('#c0392b')}"><span class="dot" id="dotGeekie"></span>${svgIcon('geekie')}<span class="t">Atualizar Painel Geekie</span></button>
-      <button data-act="active" style="background:${grad('#2563eb')}"><span class="dot" id="dotActive"></span>${svgIcon('active')}<span class="t">Atualizar Painel Active</span></button>` : '';
+      <button data-act="active" style="background:${grad('#2563eb')}"><span class="dot" id="dotActive"></span>${svgIcon('active')}<span class="t">Atualizar Painel Active</span></button>
+      <button data-act="medalhei" style="background:${grad('#d98f12')}"><span class="dot" id="dotMedalhei"></span>${svgIcon('olimpico')}<span class="t">Atualizar Medalhei</span></button>` : '';
   const s = showScreen('homescr', `
     <div class="home-top">
       <img class="logo" src="${LOGO.dark}" alt="Habilis">
@@ -1168,13 +1171,14 @@ function renderTabs() {
     <div class="appid"><div class="ic" style="background:${grad(t.color)}">${svgIcon(t.id)}</div><div><h1>${esc(t.label)}</h1><div class="sub">Direção de Desempenho · ${unidadeTxt} · ActiveSoft + GeekieOne · dados de ${EXTRACTED_STR}</div></div></div>
     <div class="spacer"></div>
     ${USER.pode_atualizar ? `<button class="upd updGeekie noprint" id="updGeekieBtn" title="Atualizar os dados do GeekieOne"><span class="dot" id="dotGeekie"></span>Atualizar Painel Geekie</button>
-    <button class="upd updActive noprint" id="updActiveBtn" title="Atualizar notas, faltas e ocorrências do ActiveSoft"><span class="dot" id="dotActive"></span>Atualizar Painel Active</button>` : ''}
+    <button class="upd updActive noprint" id="updActiveBtn" title="Atualizar notas, faltas e ocorrências do ActiveSoft"><span class="dot" id="dotActive"></span>Atualizar Painel Active</button>
+    <button class="upd updMedalhei noprint" id="updMedalheiBtn" title="Atualizar os dados do Medalhei (Time Olímpico)"><span class="dot" id="dotMedalhei"></span>Atualizar Medalhei</button>` : ''}
     <button class="userchip noprint" id="contaBtn" title="Minha conta"><span class="av">${esc(initials())}</span>${esc(firstName())}</button>
     <button class="theme noprint" id="themeBtn">◐ Tema</button>`;
   bar.querySelector('#goHome').onclick = () => { state.tab = 'home'; render(); window.scrollTo(0, 0); };
   bar.querySelector('#contaBtn').onclick = openContaModal;
   bar.querySelector('#themeBtn').onclick = toggleTheme;
-  if (USER.pode_atualizar) { bar.querySelector('#updGeekieBtn').onclick = () => clickUpd('geekie'); bar.querySelector('#updActiveBtn').onclick = () => clickUpd('active'); marcarRetratos(); }
+  if (USER.pode_atualizar) { bar.querySelector('#updGeekieBtn').onclick = () => clickUpd('geekie'); bar.querySelector('#updActiveBtn').onclick = () => clickUpd('active'); bar.querySelector('#updMedalheiBtn').onclick = () => clickUpd('medalhei'); marcarRetratos(); }
 }
 const serieLabel = () => state.serie==='Todas' ? 'todas as séries' : state.serie;
 const NICE = {ae1:'AE1', ae2:'AE2', aq:'AQ lançada', media:'Nota da fase', rec:'Nota da recuperação', final:'Média após a recuperação'};
@@ -2960,6 +2964,9 @@ async function marcarRetratos() {
     dot.classList.toggle('old', velho);
     btn.title = f.nome + ' — última atualização ' + desdeTexto(iso) + (velho ? ' · vale atualizar' : '');
   }
+  const isoM = await retratoDe('medalhei'), dotM = $('#dotMedalhei'), btnM = $('#updMedalheiBtn');
+  if (dotM) { const velho = !isoM || (Date.now() - new Date(isoM).getTime()) > 7*24*36e5; dotM.classList.toggle('old', velho);
+    if (btnM) btnM.title = 'Medalhei — última atualização ' + desdeTexto(isoM) + (velho ? ' · vale atualizar' : ''); }
 }
 
 function openUpdateModal(chave) {
