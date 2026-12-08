@@ -221,7 +221,7 @@ function olItemCard(i, t) {
     ${I.sede ? `<div class="m"><b>Sede e data:</b> ${esc(I.sede)}</div>` : ''}${I.como_chegar ? `<div class="m"><b>Como chegar:</b> ${esc(I.como_chegar)}</div>` : ''}
     ${I.nf ? `<div class="m"><b>Fases:</b> ${esc(I.nf)}</div>` : ''}${I.premio ? `<div class="m"><b>Premiação:</b> ${esc(I.premio)}</div>` : ''}
     ${evs.length ? `<div class="m" style="margin-top:6px">${evs.map(e => `<div>• <b>${olDataTxt(e)}/${olAno(e.data_ini).slice(2)}</b> ${esc(e.titulo)} ${e.confirmado ? '' : '<span class="ol-chip warn">previsão</span>'}</div>`).join('')}</div>` : ''}
-    ${i.site ? `<a class="ol-a" href="${esc(i.site)}" target="_blank" rel="noopener">Página oficial ↗</a>` : ''}`;
+    ${i.site ? `<a class="ol-a" href="${esc(i.site)}" target="_blank" rel="noopener">Página oficial ↗</a>` : ''}${I.drive_url ? ` <a class="ol-a" style="margin-left:12px" href="${esc(I.drive_url)}" target="_blank" rel="noopener">📁 Provas e materiais ↗</a>` : ''}`;
   return c;
 }
 function olModalTrilha(t) {
@@ -332,11 +332,11 @@ function olAcompOlimp(root) {
     const itens = olItensDe(t.id);
     p.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">${esc(t.nome)} <span class="muted" style="font-weight:400;font-size:.82rem">· ${esc(t.professores||'')} · ${esc(t.horario||'')}</span></h3>
       ${t.drive_url ? `<a href="${esc(t.drive_url)}" target="_blank" rel="noopener" style="font-weight:700;font-size:.85rem;color:${t.cor}">📁 Pasta da trilha no Drive ↗</a>` : '<span class="muted" style="font-size:.8rem">Drive não vinculado</span>'}</div>
-      <table class="grid" style="margin-top:8px"><thead><tr><th>Olimpíada</th><th style="text-align:left">Situação</th><th style="text-align:left">Próxima data</th><th style="text-align:left">Página oficial</th></tr></thead><tbody>
+      <table class="grid" style="margin-top:8px"><thead><tr><th>Olimpíada</th><th style="text-align:left">Situação</th><th style="text-align:left">Próxima data</th><th style="text-align:left">Página oficial</th><th style="text-align:left">Materiais</th></tr></thead><tbody>
       ${itens.map(i => { const nx = olEventosDe(i.id).find(e => (e.data_fim || e.data_ini) >= hoje); const [sl, sc] = OL_SIT[i.situacao] || ['—','muted'];
         return `<tr><td><b>${esc(i.sigla)}</b></td><td style="text-align:left"><span class="ol-chip ${sc}">${sl}</span></td>
         <td style="text-align:left">${nx ? `${olDataTxt(nx)}/${olAno(nx.data_ini).slice(2)} · ${esc(nx.titulo)} ${nx.confirmado ? '' : '<span class="ol-chip warn">previsão</span>'}` : '<span class="muted">—</span>'}</td>
-        <td style="text-align:left">${i.site ? `<a href="${esc(i.site)}" target="_blank" rel="noopener">${esc(i.site.replace(/^https?:\/\//,'').replace(/\/$/,''))} ↗</a>` : '<span class="muted">sem site fixo</span>'}</td></tr>`; }).join('')}
+        <td style="text-align:left">${i.site ? `<a href="${esc(i.site)}" target="_blank" rel="noopener">${esc(i.site.replace(/^https?:\/\//,'').replace(/\/$/,''))} ↗</a>` : '<span class="muted">sem site fixo</span>'}</td><td style="text-align:left">${(i.info||{}).drive_url ? `<a href="${esc(i.info.drive_url)}" target="_blank" rel="noopener">📁 Drive ↗</a>` : '—'}</td></tr>`; }).join('')}
       </tbody></table>
       <h4 style="margin-top:14px">Fluxograma de preparação</h4>${olFluxo(t)}`;
     root.appendChild(p);
