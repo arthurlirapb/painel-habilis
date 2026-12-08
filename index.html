@@ -266,8 +266,14 @@
   .home-top .clock { text-align:right; opacity:.92; font-size:.88rem; }
   .home-top .clock b { display:block; font-size:2.2rem; font-weight:300; letter-spacing:-1px; line-height:1; margin-bottom:3px; }
   .unitchip { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:3px 11px; font-size:.76rem; font-weight:600; margin-top:9px; }
-  .unitchip i { width:8px; height:8px; border-radius:50%; background:var(--brand-yellow); }
-  .apps { display:grid; grid-template-columns:repeat(auto-fill, minmax(122px,1fr)); gap:28px 12px; max-width:1180px; width:100%; margin:38px auto 0; justify-items:center; }
+  .unitchip span { font-weight:500; } .unitchip b { font-weight:800; } .unitchip .sep { opacity:.45; margin:0 3px; }
+  .home-rows { max-width:1180px; width:100%; margin:30px auto 0; display:flex; flex-direction:column; gap:22px; }
+  .home-row h2 { color:#fff; font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.78; margin:0 0 12px 4px; display:flex; align-items:center; gap:10px; }
+  .home-row h2::after { content:""; flex:1; height:1px; background:rgba(255,255,255,.18); }
+  .home-row .apps { margin:0; }
+  .app.soon { cursor:default; } .app.soon .ic { opacity:.55; } .app.soon:hover .ic { transform:none; }
+  .app .badge { position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); background:#fff; color:#2a2a30; font-size:.6rem; font-weight:800; border-radius:99px; padding:1px 7px; white-space:nowrap; text-transform:uppercase; letter-spacing:.04em; }
+  .apps { display:grid; grid-template-columns:repeat(auto-fill, minmax(122px,1fr)); gap:24px 12px; max-width:1180px; width:100%; margin:38px auto 0; justify-items:center; }
   .app { display:flex; flex-direction:column; align-items:center; gap:9px; width:122px; background:none; border:none; color:#fff; cursor:pointer; font-family:inherit; padding:0; -webkit-tap-highlight-color:transparent; }
   .app .ic { width:78px; height:78px; border-radius:22px; display:grid; place-items:center; box-shadow:0 10px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35); transition:transform .15s; position:relative; }
   .app .ic svg, .appbar .ic svg, .dock svg { stroke:#fff; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
@@ -1094,6 +1100,7 @@ const ICON = {
   active: '<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
   sair: '<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4"/><path d="M19 12H9"/>'
 };
+ICON.avaliacoes = '<path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M16 6h2a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h2"/><path d="M8.5 13l2 2 4-4.5"/>';
 const svgIcon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 /* cores dos ícones: só a paleta da escola (âmbar, magenta, teal) em dois tons + grafite */
 const C = {amb:'#fbb030', amb2:'#d98f12', mag:'#a53692', mag2:'#c45bb0', teal:'#51a8b1', teal2:'#2f8a93', graf:'#3a3a40'};
@@ -1108,7 +1115,7 @@ const TABS = [
   {id:'professores', label:'Envio dos Professores', color:C.teal},
   {id:'recuperacao', label:'Recuperação',           color:C.mag},
   {id:'presenca',    label:'Presença',              color:C.amb},
-  {id:'ocorrencias', label:'Ocorrências',           color:C.graf},
+  {id:'ocorrencias', label:'Ocorrências Disciplinares', color:C.mag},
   {id:'cadastro',    label:'Cadastro',              color:C.graf},
   {id:'raiox',       label:'Raio-X do Aluno',       color:C.teal2},
   {id:'trimestral',  label:'Relatório Trimestral',  color:C.mag2},
@@ -1129,11 +1136,37 @@ function clickUpd(k) {
   if (k === 'medalhei') { if (typeof olModalMedalhei === 'function') olModalMedalhei(); return; }
   if (confirm('Atualizar o Painel Active?\n\n' + FONTES.active.aviso + '\n\nNada roda sem você: em seguida você abre o ActiveSoft e clica no favorito.')) openUpdateModal('active');
 }
+/* ---- data e hora da última atualização de cada fonte (tela inicial) ---- */
+async function preencherSync() {
+  const box = $('#homeSync'); if (!box) return;
+  const F = [['Geekie', 'geekieone_all'], ['Active', 'activesoft_all'], ['Lize', null], ['Medalhei', 'medalhei']];
+  const isos = await Promise.all(F.map(([, src]) => src ? retratoDe(src) : Promise.resolve(null)));
+  const fm = (iso, src) => !src ? 'em breve' : !iso ? 'sem registro' : new Date(iso).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}) + ' às ' + new Date(iso).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  const el2 = $('#homeSync'); if (!el2) return;
+  el2.innerHTML = F.map(([n, src], k) => `<span><b>${n}</b> ${fm(isos[k], src)}</span>`).join('<span class="sep">·</span>');
+}
 /* ---- tela inicial: ícones dos apps liberados + dock ---- */
 let CLOCK_TIMER = null;
 function renderHome() {
   const u = USER;
-  const unidadeTxt = u.unidade ? 'Unidade ' + u.unidade : 'Unidades Bessa e Sul';
+  const LINHAS = [
+    ['Geral', ['visao', 'calendario', 'horarios', 'raiox', 'olimpico']],
+    ['Coordenação', ['busca', 'desempenho', 'engajamento', 'presenca', 'ocorrencias', 'trimestral']],
+    ['Supervisão', ['notas', 'recuperacao', 'aq', 'professores', 'avaliacoes']],
+    ['Administrador', ['cadastro']]];
+  const SOON = {avaliacoes: {id:'avaliacoes', label:'Avaliações', color:C.teal, soon:true}};
+  const meus = new Set(APPS.map(a => a.id)), usados = new Set();
+  const tile = a => a.soon
+    ? `<button class="app soon" disabled title="Em breve: integração com a Lize"><span class="ic" style="background:${grad(a.color)}">${svgIcon(a.id)}<span class="badge">em breve</span></span><span class="lb">${esc(a.label)}</span></button>`
+    : `<button class="app" data-app="${a.id}"><span class="ic" style="background:${grad(a.color)}">${svgIcon(a.id)}</span><span class="lb">${esc(a.label)}</span></button>`;
+  const linhas = LINHAS.map(([nome, ids]) => {
+    const lst = ids.filter(id => meus.has(id)).map(id => { usados.add(id); return APPS.find(a => a.id === id); });
+    if (!lst.length) return '';
+    if (nome === 'Supervisão') ids.filter(id => SOON[id]).forEach(id => lst.push(SOON[id]));
+    return `<section class="home-row"><h2>${nome}</h2><div class="apps">${lst.map(tile).join('')}</div></section>`;
+  });
+  const outros = APPS.filter(a => !usados.has(a.id));
+  if (outros.length) linhas.splice(3, 0, `<section class="home-row"><h2>Outros</h2><div class="apps">${outros.map(tile).join('')}</div></section>`);
   const upd = u.pode_atualizar ? `
       <button data-act="geekie" style="background:${grad('#c0392b')}"><span class="dot" id="dotGeekie"></span>${svgIcon('geekie')}<span class="t">Atualizar Painel Geekie</span></button>
       <button data-act="active" style="background:${grad('#2563eb')}"><span class="dot" id="dotActive"></span>${svgIcon('active')}<span class="t">Atualizar Painel Active</span></button>
@@ -1141,16 +1174,17 @@ function renderHome() {
   const s = showScreen('homescr', `
     <div class="home-top">
       <img class="logo" src="${LOGO.dark}" alt="Habilis">
-      <div class="who"><div class="hi">Olá, ${esc(firstName())}</div><div class="role">${esc(u.cargo)}</div><span class="unitchip"><i></i>${unidadeTxt} · dados de ${EXTRACTED_STR}</span></div>
+      <div class="who"><div class="hi">Olá, ${esc(firstName())}</div><div class="role">${esc(u.cargo)}</div><span class="unitchip" id="homeSync">Última atualização: carregando…</span></div>
       <div class="clock"><b id="clockH"></b><span id="clockD"></span></div>
     </div>
-    <div class="apps">${APPS.map(a => `<button class="app" data-app="${a.id}"><span class="ic" style="background:${grad(a.color)}">${svgIcon(a.id)}</span><span class="lb">${esc(a.label)}</span></button>`).join('')}</div>
+    <div class="home-rows">${linhas.join('')}</div>
     <div class="dock">
       <button data-act="theme" style="background:${grad(C.graf)}">${svgIcon('theme')}<span class="t">Tema claro/escuro</span></button>
       <button data-act="conta" style="background:${grad(C.teal2)}">${svgIcon('conta')}<span class="t">Minha conta</span></button>${upd}
       <button data-act="sair" style="background:${grad(C.mag)}">${svgIcon('sair')}<span class="t">Sair</span></button>
     </div>`);
-  s.querySelectorAll('.app').forEach(b => b.onclick = () => { state.tab = b.dataset.app; render(); window.scrollTo(0, 0); });
+  preencherSync();
+  s.querySelectorAll('.app:not(.soon)').forEach(b => b.onclick = () => { state.tab = b.dataset.app; render(); window.scrollTo(0, 0); });
   s.querySelectorAll('.dock button').forEach(b => b.onclick = () => {
     const a = b.dataset.act;
     if (a === 'theme') toggleTheme(); else if (a === 'conta') openContaModal(); else if (a === 'sair') logout(); else clickUpd(a);
