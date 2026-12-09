@@ -64,7 +64,7 @@ const avState = {sub:'painel', uni:'Todas', turma:'Todas', tipo:'Todas', tri:nul
   table.av-t tr.late td:first-child{box-shadow:inset 3px 0 0 var(--flag-bad)}
   .av-wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:12px;background:var(--card)}
   .av-chip{display:inline-flex;flex-direction:column;align-items:center;min-width:58px;border-radius:8px;border:1px solid var(--line);padding:2px 5px;font-size:.7rem;line-height:1.2;background:var(--surface);color:var(--ink-2);cursor:default;font-variant-numeric:tabular-nums}
-  .av-chip b{font-size:.74rem}
+  .av-chip b{font-size:.74rem;white-space:nowrap}
   .av-chip.can{cursor:pointer}.av-chip.can:hover{outline:2px solid var(--accent,#51a8b1)}
   .av-chip.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
   .av-chip.na{background:var(--surface-2);color:var(--ink-3);border-style:dashed}
