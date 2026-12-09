@@ -339,6 +339,7 @@
 <div class="tooltip" id="tooltip"></div>
 <script id="DATA" type="application/json"></script>
 <script src="olimpico.js?v=13"></script>
+<script src="avaliacoes.js?v=1"></script>
 <script>
 "use strict";
 /* ============ carga de dados: embutida (arquivo local) ou remota (Supabase) ============ */
@@ -1121,7 +1122,8 @@ const TABS = [
   {id:'trimestral',  label:'Relatório Trimestral',  color:C.mag2},
   {id:'calendario',  label:'Calendário 2027',       color:C.amb2},
   {id:'horarios',    label:'Horários 2027',         color:C.teal2},
-  {id:'olimpico',    label:'Time Olímpico',         color:C.amb}
+  {id:'olimpico',    label:'Time Olímpico',         color:C.amb},
+  {id:'avaliacoes',  label:'Avaliações',            color:C.teal}
 ];
 const firstName = () => String((USER && USER.nome) || '').split(' ')[0];
 const initials = () => String((USER && USER.nome) || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
@@ -1154,7 +1156,7 @@ function renderHome() {
     ['Coordenação', ['busca', 'desempenho', 'engajamento', 'presenca', 'ocorrencias', 'trimestral']],
     ['Supervisão', ['notas', 'recuperacao', 'aq', 'professores', 'avaliacoes']],
     ['Administrador', ['cadastro']]];
-  const SOON = {avaliacoes: {id:'avaliacoes', label:'Avaliações', color:C.teal, soon:true}};
+  const SOON = {};
   const meus = new Set(APPS.map(a => a.id)), usados = new Set();
   const tile = a => a.soon
     ? `<button class="app soon" disabled title="Em breve: integração com a Lize"><span class="ic" style="background:${grad(a.color)}">${svgIcon(a.id)}<span class="badge">em breve</span></span><span class="lb">${esc(a.label)}</span></button>`
@@ -2935,12 +2937,12 @@ function render() {
   if (!USER) return;
   if (state.tab==='home') { renderHome(); return; }
   hideScreens(); renderTabs(); renderFilters();
-  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico') ? 'none' : '';
+  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico' || state.tab==='avaliacoes') ? 'none' : '';
   const main = $('#main'); main.innerHTML='';
   const sec = el('section',{class:'tab active', style:'display:block'});
   try {
     ({visao:tabVisao, notas:tabNotas, desempenho:tabDesempenho, engajamento:tabEngajamento,
-      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico}[state.tab])(sec);
+      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico, avaliacoes:tabAvaliacoes}[state.tab])(sec);
   } catch (e) { sec.appendChild(el('div',{class:'notice'}, 'Erro ao montar a aba: '+esc(String(e)))); console.error(e); }
   main.appendChild(sec);
   bindTips(main);
@@ -3064,7 +3066,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-08-1430';
+const BUILD = '2026-12-09-1200';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);
