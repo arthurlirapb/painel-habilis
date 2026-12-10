@@ -46,6 +46,7 @@
   header button.updGeekie { background:#c0392b; }
   header button.updActive { background:#2563eb; }
   header button.updMedalhei { background:#d98f12; }
+  header button.updLize { background:#51a8b1; }
   .steps { counter-reset:st; margin:14px 0 0; padding:0; list-style:none; }
   .steps li { counter-increment:st; position:relative; padding:0 0 12px 30px; font-size:.9rem; }
   .steps li::before { content:counter(st); position:absolute; left:0; top:0; width:20px; height:20px; border-radius:50%; background:var(--surface); border:1px solid var(--line); color:var(--ink-2); font-size:.72rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
@@ -339,7 +340,7 @@
 <div class="tooltip" id="tooltip"></div>
 <script id="DATA" type="application/json"></script>
 <script src="olimpico.js?v=13"></script>
-<script src="avaliacoes.js?v=5"></script>
+<script src="avaliacoes.js?v=6"></script>
 <script>
 "use strict";
 /* ============ carga de dados: embutida (arquivo local) ou remota (Supabase) ============ */
@@ -430,7 +431,7 @@ function transformRemote(rows) {
   /* Responsáveis (resp_v1): pai/mãe/responsável financeiro por aluno + nomes */
   const rp = get('activesoft_all','resp_v1');
   const resp = rp ? {alunos: rp.alunos||{}, resp: rp.resp||{}, tipos: rp.tipos||{}, extraido_em: rp.extraido_em||null} : null;
-  return {asf_rows, asf_alunos, freq, ocorrencias, gk_acts, students_list: slist, resp, tem_rec: Object.keys(recMap).length>0, rec_em: recData, inativos: {n: EXA.size, em: inat.atualizado_em || null}, medalhei: (() => { const m0 = get('medalhei','m_v1'); if (!m0) return null; const al = [...(m0.alunos||[])]; many('medalhei','m_v1_').forEach(c => al.push(...(c.alunos||[]))); return {...m0, alunos: al}; })(), extraido_em: cfg.extraido_em || new Date().toISOString().slice(0,10)};
+  return {asf_rows, asf_alunos, freq, ocorrencias, gk_acts, students_list: slist, resp, tem_rec: Object.keys(recMap).length>0, rec_em: recData, inativos: {n: EXA.size, em: inat.atualizado_em || null}, lize: (() => { const l0 = get('lize','lz_v1'); if (!l0) return null; const cad = [...(l0.cad||[])]; many('lize','lz_v1_').forEach(c => cad.push(...(c.cad||[]))); return {...l0, cad}; })(), medalhei: (() => { const m0 = get('medalhei','m_v1'); if (!m0) return null; const al = [...(m0.alunos||[])]; many('medalhei','m_v1_').forEach(c => al.push(...(c.alunos||[]))); return {...m0, alunos: al}; })(), extraido_em: cfg.extraido_em || new Date().toISOString().slice(0,10)};
 }
 /* ---- criptografia dos dados (modo remoto) ---- */
 function loadOpenPGP() {
@@ -1119,7 +1120,7 @@ const TABS = [
   {id:'ocorrencias', label:'Ocorrências Disciplinares', color:C.mag},
   {id:'cadastro',    label:'Cadastro',              color:C.graf},
   {id:'raiox',       label:'Raio-X do Aluno',       color:C.teal2},
-  {id:'trimestral',  label:'Relatório Trimestral',  color:C.mag2},
+  {id:'trimestral',  label:'Boletim Consolidado',   color:C.mag2},
   {id:'calendario',  label:'Calendário 2027',       color:C.amb2},
   {id:'horarios',    label:'Horários 2027',         color:C.teal2},
   {id:'olimpico',    label:'Time Olímpico',         color:C.amb},
@@ -1136,12 +1137,13 @@ function clickUpd(k) {
   if (!USER || !USER.pode_atualizar) return;
   if (k === 'geekie') return openUpdateModal('geekie');
   if (k === 'medalhei') { if (typeof olModalMedalhei === 'function') olModalMedalhei(); return; }
+  if (k === 'lize') { if (typeof avModalLize === 'function') avModalLize(); return; }
   if (confirm('Atualizar o Painel Active?\n\n' + FONTES.active.aviso + '\n\nNada roda sem você: em seguida você abre o ActiveSoft e clica no favorito.')) openUpdateModal('active');
 }
 /* ---- data e hora da última atualização de cada fonte (tela inicial) ---- */
 async function preencherSync() {
   const box = $('#homeSync'); if (!box) return;
-  const F = [['Geekie', 'geekieone_all'], ['Active', 'activesoft_all'], ['Lize', null], ['Medalhei', 'medalhei']];
+  const F = [['Geekie', 'geekieone_all'], ['Active', 'activesoft_all'], ['Lize', 'lize'], ['Medalhei', 'medalhei']];
   const isos = await Promise.all(F.map(([, src]) => src ? retratoDe(src) : Promise.resolve(null)));
   const fm = (iso, src) => !src ? 'em breve' : !iso ? 'sem registro' : new Date(iso).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}) + ' às ' + new Date(iso).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
   const el2 = $('#homeSync'); if (!el2) return;
@@ -1172,7 +1174,8 @@ function renderHome() {
   const upd = u.pode_atualizar ? `
       <button data-act="geekie" style="background:${grad('#c0392b')}"><span class="dot" id="dotGeekie"></span>${svgIcon('geekie')}<span class="t">Atualizar Painel Geekie</span></button>
       <button data-act="active" style="background:${grad('#2563eb')}"><span class="dot" id="dotActive"></span>${svgIcon('active')}<span class="t">Atualizar Painel Active</span></button>
-      <button data-act="medalhei" style="background:${grad('#d98f12')}"><span class="dot" id="dotMedalhei"></span>${svgIcon('olimpico')}<span class="t">Atualizar Medalhei</span></button>` : '';
+      <button data-act="medalhei" style="background:${grad('#d98f12')}"><span class="dot" id="dotMedalhei"></span>${svgIcon('olimpico')}<span class="t">Atualizar Medalhei</span></button>
+      <button data-act="lize" style="background:${grad('#51a8b1')}"><span class="dot" id="dotLize"></span>${svgIcon('avaliacoes')}<span class="t">Atualizar Lize</span></button>` : '';
   const s = showScreen('homescr', `
     <div class="home-top">
       <img class="logo" src="${LOGO.dark}" alt="Habilis">
@@ -1208,13 +1211,14 @@ function renderTabs() {
     <div class="spacer"></div>
     ${USER.pode_atualizar ? `<button class="upd updGeekie noprint" id="updGeekieBtn" title="Atualizar os dados do GeekieOne"><span class="dot" id="dotGeekie"></span>Atualizar Painel Geekie</button>
     <button class="upd updActive noprint" id="updActiveBtn" title="Atualizar notas, faltas e ocorrências do ActiveSoft"><span class="dot" id="dotActive"></span>Atualizar Painel Active</button>
-    <button class="upd updMedalhei noprint" id="updMedalheiBtn" title="Atualizar os dados do Medalhei (Time Olímpico)"><span class="dot" id="dotMedalhei"></span>Atualizar Medalhei</button>` : ''}
+    <button class="upd updMedalhei noprint" id="updMedalheiBtn" title="Atualizar os dados do Medalhei (Time Olímpico)"><span class="dot" id="dotMedalhei"></span>Atualizar Medalhei</button>
+    <button class="upd updLize noprint" id="updLizeBtn" title="Atualizar a situação dos cadernos de 2027 na Lize (app Avaliações)"><span class="dot" id="dotLize"></span>Atualizar Lize</button>` : ''}
     <button class="userchip noprint" id="contaBtn" title="Minha conta"><span class="av">${esc(initials())}</span>${esc(firstName())}</button>
     <button class="theme noprint" id="themeBtn">◐ Tema</button>`;
   bar.querySelector('#goHome').onclick = () => { state.tab = 'home'; render(); window.scrollTo(0, 0); };
   bar.querySelector('#contaBtn').onclick = openContaModal;
   bar.querySelector('#themeBtn').onclick = toggleTheme;
-  if (USER.pode_atualizar) { bar.querySelector('#updGeekieBtn').onclick = () => clickUpd('geekie'); bar.querySelector('#updActiveBtn').onclick = () => clickUpd('active'); bar.querySelector('#updMedalheiBtn').onclick = () => clickUpd('medalhei'); marcarRetratos(); }
+  if (USER.pode_atualizar) { bar.querySelector('#updGeekieBtn').onclick = () => clickUpd('geekie'); bar.querySelector('#updActiveBtn').onclick = () => clickUpd('active'); bar.querySelector('#updMedalheiBtn').onclick = () => clickUpd('medalhei'); bar.querySelector('#updLizeBtn').onclick = () => clickUpd('lize'); marcarRetratos(); }
 }
 const serieLabel = () => state.serie==='Todas' ? 'todas as séries' : state.serie;
 const NICE = {ae1:'AE1', ae2:'AE2', aq:'AQ lançada', media:'Nota da fase', rec:'Nota da recuperação', final:'Média após a recuperação'};
@@ -3003,6 +3007,9 @@ async function marcarRetratos() {
   const isoM = await retratoDe('medalhei'), dotM = $('#dotMedalhei'), btnM = $('#updMedalheiBtn');
   if (dotM) { const velho = !isoM || (Date.now() - new Date(isoM).getTime()) > 7*24*36e5; dotM.classList.toggle('old', velho);
     if (btnM) btnM.title = 'Medalhei — última atualização ' + desdeTexto(isoM) + (velho ? ' · vale atualizar' : ''); }
+  const isoL = await retratoDe('lize'), dotL = $('#dotLize'), btnL = $('#updLizeBtn');
+  if (dotL) { const velho = !isoL || (Date.now() - new Date(isoL).getTime()) > 36*36e5; dotL.classList.toggle('old', velho);
+    if (btnL) btnL.title = 'Lize — última atualização ' + desdeTexto(isoL) + (velho ? ' · vale atualizar' : ''); }
 }
 
 function openUpdateModal(chave) {
@@ -3066,7 +3073,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-10-1800';
+const BUILD = '2026-12-10-2100';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);

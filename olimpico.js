@@ -807,7 +807,7 @@ function olMedalheiTab(root) {
 function olModalMedalhei() {
   const bg = el('div', {class:'modal-bg'});
   bg.innerHTML = `<div class="modal" style="width:min(540px,94vw)"><h3 style="color:#d98f12">Atualizar Medalhei</h3>
-    <div class="muted" style="font-size:.85rem">Lê do Medalhei Escolas os alunos cadastrados, com questões e aulas por área no ano, medalhas, posição e último acesso, e grava o retrato cifrado no painel (Time Olímpico, Raio-X e Relatório Trimestral). Leva cerca de 1 minuto.</div>
+    <div class="muted" style="font-size:.85rem">Lê do Medalhei Escolas os alunos cadastrados, com questões e aulas por área no ano, medalhas, posição e último acesso, e grava o retrato cifrado no painel (Time Olímpico, Raio-X e Boletim Consolidado). Leva cerca de 1 minuto.</div>
     <ol class="steps"><li><b>Só na primeira vez:</b> arraste este botão para a barra de favoritos do Chrome.<br><a class="bmk" id="mbk" href="${OL_BMK}" draggable="true">🏅 Atualizar Medalhei</a>
       <div class="muted" style="font-size:.75rem;margin-top:5px">Se a barra estiver escondida: Ctrl/⌘ + Shift + B.</div></li>
       <li>Abra o Medalhei Escolas <b>já logado</b>: <div style="margin-top:6px"><button class="primary" id="mAbr" style="background:#d98f12;border-color:#d98f12">Abrir o Medalhei Escolas</button></div></li>
