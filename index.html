@@ -339,7 +339,7 @@
 <div class="tooltip" id="tooltip"></div>
 <script id="DATA" type="application/json"></script>
 <script src="olimpico.js?v=13"></script>
-<script src="avaliacoes.js?v=2"></script>
+<script src="avaliacoes.js?v=3"></script>
 <script>
 "use strict";
 /* ============ carga de dados: embutida (arquivo local) ou remota (Supabase) ============ */
@@ -3066,7 +3066,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-09-1215';
+const BUILD = '2026-12-10-1600';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);
