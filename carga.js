@@ -1,5 +1,5 @@
 /* =====================================================================
-   App "Carga Horária" do Painel de Desempenho Habilis (v1 · 15/12/2026)
+   App "Folha de Professores" do Painel de Desempenho Habilis (v1 · 15/12/2026)
    Carga semanal de cada professor por unidade, calculada dos Horários 2027
    (gerada por gen_carga.py a partir da mesma grade do PDF e do app Horários).
    Carga mensal = semanal × 4. O valor da hora-aula é digitado pelo Arthur e
@@ -38,7 +38,7 @@ function cgLinhas() {
   return L;
 }
 function tabCarga(root) {
-  if (!CG_VAL) { root.appendChild(el('div', {class:'notice'}, 'Carregando os valores da hora-aula…')); cgCarregar().then(() => state.tab === 'carga' && render()); return; }
+  if (!CG_VAL) { root.appendChild(el('div', {class:'notice'}, 'Carregando a folha de professores…')); cgCarregar().then(() => state.tab === 'carga' && render()); return; }
   const us = cgUnis(), dupla = us.length === 2, edit = cgPodeEditar();
   const L = cgLinhas();
   const tot = {m:{}, s:{}}; us.forEach(u => { tot.m[u] = L.reduce((a, r) => a + r.m[u], 0); tot.s[u] = L.reduce((a, r) => a + (r.s[u] || 0), 0); });
