@@ -1160,7 +1160,7 @@ function renderHome() {
     ['Geral', ['visao', 'calendario', 'horarios', 'raiox', 'olimpico']],
     ['Coordenação', ['busca', 'desempenho', 'engajamento', 'presenca', 'ocorrencias', 'trimestral']],
     ['Supervisão', ['notas', 'recuperacao', 'aq', 'professores', 'avaliacoes']],
-    ['Direção', ['carga']],
+    ['Financeiro', ['carga']],
     ['Administrador', ['cadastro']]];
   const SOON = {};
   const meus = new Set(APPS.map(a => a.id)), usados = new Set();
@@ -3077,7 +3077,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-15-1305';
+const BUILD = '2026-12-15-1325';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);
