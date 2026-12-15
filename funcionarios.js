@@ -9,7 +9,7 @@
    (metade em novembro e metade em dezembro). Direção não recebe 13º nem 1/3
    de férias. Encargos não estão incluídos.
    ===================================================================== */
-const FN_FUNCOES = ['Direção', 'Gerência Administrativa', 'Tesouraria', 'Auxiliar de Coordenação', 'Inspetoria', 'Recepção', 'Serviços Gerais'];
+const FN_FUNCOES = ['Direção', 'Coordenação', 'Gerência Administrativa', 'Tesouraria', 'Auxiliar de Coordenação', 'Inspetoria', 'Recepção', 'Serviços Gerais'];
 const FN_SEM_BENEF = new Set(['Direção']);
 const FN_MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 let FN = null, FN_ERR = '', FN_PROMISE = null;
