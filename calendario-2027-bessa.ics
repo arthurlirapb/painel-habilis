@@ -385,12 +385,13 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-034@habilis2027
-DTSTAMP:20261130T183812Z
-DTSTART;TZID=America/Fortaleza:20270604T080000
-DTEND;TZID=America/Fortaleza:20270604T133000
-SUMMARY:Imersão ENEM (EVO ciclo 5) – só 2ª série – dia 1 (manhã)
+DTSTAMP:20261215T194500Z
+SEQUENCE:1
+DTSTART;TZID=America/Fortaleza:20270604T130000
+DTEND;TZID=America/Fortaleza:20270604T190000
+SUMMARY:Imersão ENEM (EVO ciclo 5) – só 2ª série – dia 1 (tarde)
 CATEGORIES:Simulados - Imersão ENEM (2ª série)
-DESCRIPTION:Sexta de manhã. Simulado extra da 2ª série com a prova do cic
+DESCRIPTION:Sexta à tarde. Simulado extra da 2ª série com a prova do cic
  lo 5 da Evolucional. Não conta como dia letivo.\nSimulados · Imersão ENE
  M (2ª série)\nSéries: 2ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT
@@ -409,12 +410,13 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:h27-036@habilis2027
-DTSTAMP:20261130T183812Z
-DTSTART;TZID=America/Fortaleza:20270611T080000
-DTEND;TZID=America/Fortaleza:20270611T133000
-SUMMARY:Imersão ENEM (EVO ciclo 5) – só 2ª série – dia 2 (manhã)
+DTSTAMP:20261215T194500Z
+SEQUENCE:1
+DTSTART;TZID=America/Fortaleza:20270611T130000
+DTEND;TZID=America/Fortaleza:20270611T183000
+SUMMARY:Imersão ENEM (EVO ciclo 5) – só 2ª série – dia 2 (tarde)
 CATEGORIES:Simulados - Imersão ENEM (2ª série)
-DESCRIPTION:Sexta de manhã. Simulado extra da 2ª série com a prova do cic
+DESCRIPTION:Sexta à tarde. Simulado extra da 2ª série com a prova do cic
  lo 5 da Evolucional. Não conta como dia letivo.\nSimulados · Imersão ENE
  M (2ª série)\nSéries: 2ª série\nUnidades: Bessa e Sul
 TRANSP:TRANSPARENT

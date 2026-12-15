@@ -2930,7 +2930,7 @@ function renderFilters() {
 }
 /* ===== Aba Calendário 2027: calendário interativo (arquivo calendario-2027.html, mesmo site) ===== */
 function tabCalendario(root) {
-  const f = el('iframe', {src:'calendario-2027.html' + (UNITS.length===1 ? '?uni='+UNITS[0] : ''), title:'Calendário Letivo 2027', style:'width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:block'});
+  const f = el('iframe', {src:'calendario-2027.html?v=20261215' + (UNITS.length===1 ? '&uni='+UNITS[0] : ''), title:'Calendário Letivo 2027', style:'width:100%;height:720px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:block'});
   root.appendChild(f);
   window._calFit = () => { if (!f.isConnected) return; const top = f.getBoundingClientRect().top + window.scrollY; f.style.height = Math.max(560, window.innerHeight - top - 18) + 'px'; };
   requestAnimationFrame(window._calFit);
@@ -3080,7 +3080,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-15-1640';
+const BUILD = '2026-12-15-1650';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);
