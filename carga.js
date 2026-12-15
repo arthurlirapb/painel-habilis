@@ -38,7 +38,7 @@ function cgLinhas() {
   return L;
 }
 function tabCarga(root) {
-  if (!CG_VAL) { root.appendChild(el('div', {class:'notice'}, 'Carregando a folha de professores…')); cgCarregar().then(() => state.tab === 'carga' && render()); return; }
+  if (!CG_VAL) { root.appendChild(el('div', {class:'notice'}, 'Carregando os valores da hora-aula…')); cgCarregar().then(() => state.tab === 'carga' && render()); return; }
   const us = cgUnis(), dupla = us.length === 2, edit = cgPodeEditar();
   const L = cgLinhas();
   const tot = {m:{}, s:{}}; us.forEach(u => { tot.m[u] = L.reduce((a, r) => a + r.m[u], 0); tot.s[u] = L.reduce((a, r) => a + (r.s[u] || 0), 0); });
@@ -72,7 +72,7 @@ function tabCarga(root) {
   }).join('');
   const foot = `<tr class="cg-tot"><td>Total (${L.length} professores)</td>` + us.map(u => `<td class="n">${cgNum(tot.m[u] / 4)}</td>`).join('') + us.map(u => `<td class="n">${cgNum(tot.m[u])}</td>`).join('')
     + (dupla ? `<td class="n">${cgNum(totM)}</td>` : '') + '<td></td>' + us.map(u => `<td class="n">${cgBRL(tot.s[u])}</td>`).join('') + (dupla ? `<td class="n">${cgBRL(totS)}</td>` : '') + '</tr>';
-  wrap.innerHTML = `<div class="cg-cards">${cards}</div>${aviso}${CG_ERR ? `<div class="notice">Não foi possível carregar os valores: ${esc(CG_ERR)}</div>` : ''}${tools}
+  wrap.innerHTML = `<div class="cg-cards">${cards}</div>${aviso}${CG_ERR ? `<div class="notice">Não foi possível carregar os valores: ${esc(CG_ERR)}</div>` : ''}${cgConsolidado(us, dupla)}<h3 class="cg-h3">Folha por professor</h3>${tools}
     <div class="cg-scroll"><table class="cg-tab"><thead><tr><th>Professor</th>${hU}<th class="n cg-v">Valor da<br>hora-aula</th>${hS}</tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
     ${cgAjuda(us, dupla)}
     <details class="cg-como"><summary>Como a carga foi contada</summary><ul>
@@ -106,6 +106,30 @@ function tabCarga(root) {
   });
 }
 
+
+function cgConsolidado(us, dupla) {
+  const A = CG_DATA.ajuda || {professores:[], meses:{}};
+  const MES = ['01','02','03','04','05','06','07','08','09','10','11','12'].map(m => '2027-' + m);
+  const sal = {}; us.forEach(u => sal[u] = CG_DATA.professores.reduce((a, p) => { const v = CG_VAL && CG_VAL[p.nome] != null ? +CG_VAL[p.nome] : null; return a + (v == null ? 0 : p.sem[u] * 4 * v); }, 0));
+  const aj = (m, u) => A.professores.reduce((a, n) => a + (((A.meses[n] || {})[m] || {})[u] || 0), 0);
+  const semValor = CG_DATA.professores.filter(p => us.some(u => p.sem[u] > 0) && (!CG_VAL || CG_VAL[p.nome] == null)).length;
+  const T = {}; us.forEach(u => T[u] = {s:0, a:0});
+  const rows = MES.map(m => {
+    let tot = 0;
+    const cel = us.map(u => { const a = aj(m, u), t = sal[u] + a; T[u].s += sal[u]; T[u].a += a; tot += t;
+      return `<td class="n">${cgBRL(sal[u])}</td><td class="n">${a ? cgBRL(a) : '—'}</td><td class="n b">${cgBRL(t)}</td>`; }).join('');
+    return `<tr><td><b>${CG_MESES[+m.slice(5) - 1]}</b></td>${cel}${dupla ? `<td class="n b">${cgBRL(tot)}</td>` : ''}</tr>`;
+  }).join('');
+  const totG = us.reduce((a, u) => a + T[u].s + T[u].a, 0);
+  const foot = `<tr class="cg-tot"><td>Ano 2027</td>${us.map(u => `<td class="n">${cgBRL(T[u].s)}</td><td class="n">${cgBRL(T[u].a)}</td><td class="n">${cgBRL(T[u].s + T[u].a)}</td>`).join('')}${dupla ? `<td class="n">${cgBRL(totG)}</td>` : ''}</tr>`;
+  const h1 = us.map(u => `<th colspan="3" class="cg-grp u-${u.toLowerCase()}">Habilis ${u}</th>`).join('') + (dupla ? '<th></th>' : '');
+  const h2 = us.map(u => `<th class="n">Salários</th><th class="n">Ajuda de custo</th><th class="n">Folha do mês</th>`).join('') + (dupla ? '<th class="n">Total<br>das unidades</th>' : '');
+  return `<section class="cg-aj"><div class="cg-aj-h"><h3>Folha consolidada por unidade, mês a mês</h3><span>salários dos professores + ajuda de custo de Campina Grande</span></div>
+    ${semValor ? `<div class="cg-aviso">Os salários só somam os professores com valor da hora-aula preenchido (faltam ${semValor}).</div>` : ''}
+    <div class="cg-scroll"><table class="cg-tab cg-cons"><thead><tr><th></th>${h1}</tr><tr><th>Mês</th>${h2}</tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
+    <p class="cg-nota">Salários = carga mensal (semanal × 4) × valor da hora-aula, iguais em todos os meses, inclusive janeiro e julho. A ajuda de custo varia com os dias de aula de cada mês (em julho não há aulas). 13º salário, férias e encargos não estão incluídos.</p>
+  </section>`;
+}
 function cgSalario(nome, us) {
   const p = CG_DATA.professores.find(x => x.nome === nome), v = CG_VAL && CG_VAL[nome] != null ? +CG_VAL[nome] : null;
   const s = {}; us.forEach(u => s[u] = (p && v != null) ? p.sem[u] * 4 * v : null); return s;
@@ -187,7 +211,8 @@ function cgCsv(L, us, dupla) {
   .cg-in{width:104px;text-align:right;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font-size:.86rem}
   .cg-in.err{border-color:#d93838;outline:1px solid #d93838}
   .cg-tot td{font-weight:700;border-top:2px solid var(--line);background:var(--surface)}
-  .cg-aj{margin-top:22px}.cg-aj-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}.cg-aj-h h3{margin:0;font-size:1.05rem}.cg-aj-h span{color:var(--ink-2);font-size:.84rem}
+  .cg-aj{margin-top:22px}.cg-aj:first-of-type{margin-top:4px}.cg-h3{margin:22px 0 10px;font-size:1.05rem}
+  .cg-cons th.cg-grp{text-align:center;color:var(--ink)}.cg-cons th.u-bessa{box-shadow:inset 0 3px 0 #51a8b1}.cg-cons th.u-sul{box-shadow:inset 0 3px 0 #a53692}.cg-aj-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}.cg-aj-h h3{margin:0;font-size:1.05rem}.cg-aj-h span{color:var(--ink-2);font-size:.84rem}
   .cg-aj-h select{margin-left:auto;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:.88rem}
   .cg-h4{margin:16px 0 8px;font-size:.92rem}.cg-ano td,.cg-ano th{font-size:.8rem;padding:7px 8px}.cg-sub td{color:var(--ink-2);background:var(--surface)}
   .cg-nota{font-size:.8rem;color:var(--ink-2);margin:8px 0 0}.cg-tt sup{font-size:.62rem;color:var(--ink-2)}
