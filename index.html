@@ -341,6 +341,7 @@
 <script id="DATA" type="application/json"></script>
 <script src="olimpico.js?v=13"></script>
 <script src="avaliacoes.js?v=8"></script>
+<script src="carga.js?v=1"></script>
 <script>
 "use strict";
 /* ============ carga de dados: embutida (arquivo local) ou remota (Supabase) ============ */
@@ -1094,6 +1095,7 @@ const ICON = {
   trimestral: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 17.5v-3M12 17.5v-6M15.5 17.5v-4.5"/>',
   calendario: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><rect x="7" y="12.5" width="3.5" height="3.5" rx=".6"/>',
   horarios: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  carga: '<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><circle cx="16.5" cy="14.5" r="1.6"/><path d="M6 14.5h5"/>',
   olimpico: '<path d="M7 2h4l1.5 5M17 2h-4l-1.5 5"/><circle cx="12" cy="14.5" r="6.5"/><path d="M12 11l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/>',
   home: '<path d="M15 6l-6 6 6 6"/>',
   theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#fff"/>',
@@ -1124,7 +1126,8 @@ const TABS = [
   {id:'calendario',  label:'Calendário 2027',       color:C.amb2},
   {id:'horarios',    label:'Horários 2027',         color:C.teal2},
   {id:'olimpico',    label:'Time Olímpico',         color:C.amb},
-  {id:'avaliacoes',  label:'Avaliações',            color:C.teal}
+  {id:'avaliacoes',  label:'Avaliações',            color:C.teal},
+  {id:'carga',       label:'Carga Horária',         color:C.graf}
 ];
 const firstName = () => String((USER && USER.nome) || '').split(' ')[0];
 const initials = () => String((USER && USER.nome) || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
@@ -1157,6 +1160,7 @@ function renderHome() {
     ['Geral', ['visao', 'calendario', 'horarios', 'raiox', 'olimpico']],
     ['Coordenação', ['busca', 'desempenho', 'engajamento', 'presenca', 'ocorrencias', 'trimestral']],
     ['Supervisão', ['notas', 'recuperacao', 'aq', 'professores', 'avaliacoes']],
+    ['Direção', ['carga']],
     ['Administrador', ['cadastro']]];
   const SOON = {};
   const meus = new Set(APPS.map(a => a.id)), usados = new Set();
@@ -2941,12 +2945,12 @@ function render() {
   if (!USER) return;
   if (state.tab==='home') { renderHome(); return; }
   hideScreens(); renderTabs(); renderFilters();
-  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico' || state.tab==='avaliacoes') ? 'none' : '';
+  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico' || state.tab==='avaliacoes' || state.tab==='carga') ? 'none' : '';
   const main = $('#main'); main.innerHTML='';
   const sec = el('section',{class:'tab active', style:'display:block'});
   try {
     ({visao:tabVisao, notas:tabNotas, desempenho:tabDesempenho, engajamento:tabEngajamento,
-      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico, avaliacoes:tabAvaliacoes}[state.tab])(sec);
+      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico, avaliacoes:tabAvaliacoes, carga:tabCarga}[state.tab])(sec);
   } catch (e) { sec.appendChild(el('div',{class:'notice'}, 'Erro ao montar a aba: '+esc(String(e)))); console.error(e); }
   main.appendChild(sec);
   bindTips(main);
@@ -3073,7 +3077,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-15-1230';
+const BUILD = '2026-12-15-1330';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);
