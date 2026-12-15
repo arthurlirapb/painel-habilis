@@ -1114,26 +1114,26 @@ const svgIcon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</sv
 const C = {amb:'#fbb030', amb2:'#d98f12', mag:'#a53692', mag2:'#c45bb0', teal:'#51a8b1', teal2:'#2f8a93', graf:'#3a3a40'};
 const grad = c => `linear-gradient(145deg, color-mix(in srgb, ${c} 72%, #fff) 0%, ${c} 55%, color-mix(in srgb, ${c} 80%, #000) 100%)`;
 const TABS = [
-  {id:'visao',       label:'Visão Geral',           color:C.teal},
+  {id:'visao',       label:'Visão Geral',           color:C.amb},
   {id:'notas',       label:'Notas',                 color:C.amb},
-  {id:'desempenho',  label:'Desempenho Geekie',     color:C.mag},
+  {id:'desempenho',  label:'Desempenho Geekie',     color:C.teal},
   {id:'engajamento', label:'Engajamento Semanal',   color:C.teal2},
   {id:'busca',       label:'Busca Ativa',           color:C.mag2},
   {id:'aq',          label:'AQ',         color:C.amb2},
-  {id:'professores', label:'Envio dos Professores', color:C.teal},
+  {id:'professores', label:'Envio de Atividades na Geekie', color:C.teal},
   {id:'recuperacao', label:'Recuperação',           color:C.mag},
-  {id:'presenca',    label:'Presença',              color:C.amb},
+  {id:'presenca',    label:'Presença',              color:C.mag},
   {id:'ocorrencias', label:'Ocorrências Disciplinares', color:C.mag},
   {id:'cadastro',    label:'Cadastro',              color:C.graf},
-  {id:'raiox',       label:'Raio-X do Aluno',       color:C.teal2},
-  {id:'trimestral',  label:'Boletim Consolidado',   color:C.mag2},
-  {id:'calendario',  label:'Calendário 2027',       color:C.amb2},
+  {id:'raiox',       label:'Raio-X do Aluno',       color:C.mag},
+  {id:'trimestral',  label:'Boletim Consolidado',   color:C.amb},
+  {id:'calendario',  label:'Calendário 2027',       color:C.teal},
   {id:'horarios',    label:'Horários 2027',         color:C.teal2},
   {id:'olimpico',    label:'Time Olímpico',         color:C.amb},
   {id:'avaliacoes',  label:'Esteira de Avaliações',          color:C.teal},
-  {id:'carga',       label:'Folha de Professores',  color:C.mag},
+  {id:'carga',       label:'Folha de Professores',  color:C.teal},
   {id:'funcionarios', label:'Folha de Funcionários', color:C.teal},
-  {id:'acompanhamento', label:'Acompanhamento de Aulas', color:C.mag2}
+  {id:'acompanhamento', label:'Acompanhamento de Aulas', color:C.teal}
 ];
 const firstName = () => String((USER && USER.nome) || '').split(' ')[0];
 const initials = () => String((USER && USER.nome) || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
@@ -1165,7 +1165,7 @@ function renderHome() {
   const LINHAS = [
     ['Geral', ['visao', 'calendario', 'horarios', 'raiox']],
     ['Coordenação', ['busca', 'desempenho', 'engajamento', 'presenca', 'ocorrencias', 'trimestral']],
-    ['Supervisão', ['notas', 'recuperacao', 'aq', 'professores', 'avaliacoes', 'acompanhamento', 'olimpico']],
+    ['Supervisão', ['professores', 'avaliacoes', 'acompanhamento', 'notas', 'aq', 'recuperacao', 'olimpico']],
     ['Financeiro', ['carga', 'funcionarios']],
     ['Administrador', ['cadastro']]];
   const SOON = {};
@@ -3083,7 +3083,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-15-1715';
+const BUILD = '2026-12-15-1730';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);
