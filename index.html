@@ -268,12 +268,12 @@
   .home-top .clock b { display:block; font-size:2.2rem; font-weight:300; letter-spacing:-1px; line-height:1; margin-bottom:3px; }
   .unitchip { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:3px 11px; font-size:.76rem; font-weight:600; margin-top:9px; }
   .synrow { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
-  .synrow .sy { display:inline-flex; flex-direction:column; align-items:flex-start; gap:4px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); border-radius:12px; padding:5px 10px 6px; font-size:.76rem; font-weight:500; }
+  .synrow .sy { display:inline-flex; flex-direction:column; align-items:center; gap:4px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); border-radius:12px; padding:5px 10px 6px; font-size:.76rem; font-weight:500; }
   .synrow .sy b { font-weight:800; }
   .sy-up { display:inline-flex; align-items:center; gap:5px; border:1px solid rgba(255,255,255,.38); background:rgba(255,255,255,.16); color:inherit; border-radius:999px; padding:2px 9px; font-size:.66rem; font-weight:700; cursor:pointer; font-family:inherit; }
   .sy-up:hover { background:rgba(255,255,255,.3); }
-  .sy-up .dot { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.6); }
-  .sy-up .dot.old { background:#ffd84d; box-shadow:0 0 0 3px rgba(255,216,77,.28); }
+  .sy-up.old { background:#fbb030; border-color:#fbb030; color:#3a3a3a; }
+  .sy-up.old:hover { background:#ffc04d; }
   .unitchip span { font-weight:500; } .unitchip b { font-weight:800; } .unitchip .sep { opacity:.45; margin:0 3px; }
   .home-rows { max-width:1180px; width:100%; margin:30px auto 0; display:flex; flex-direction:column; gap:22px; }
   .home-row h2 { color:#fff; font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.78; margin:0 0 12px 4px; display:flex; align-items:center; gap:10px; }
@@ -1166,7 +1166,7 @@ async function preencherSync() {
   const pode = USER && USER.pode_atualizar;
   el2.innerHTML = F.map(([n, src, act, h], k) => {
     const velho = !isos[k] || (Date.now() - new Date(isos[k]).getTime()) > h * 36e5;
-    const bt = pode ? `<button class="sy-up" data-upd="${act}" title="Atualizar ${n}${velho ? ' · vale atualizar' : ''}"><span class="dot${velho ? ' old' : ''}"></span>Atualizar</button>` : '';
+    const bt = pode ? `<button class="sy-up${velho ? ' old' : ''}" data-upd="${act}" title="Atualizar ${n}${velho ? ' · pendente de atualização' : ''}">Atualizar</button>` : '';
     return `<span class="sy"><span><b>${n}</b> ${fm(isos[k], src)}</span>${bt}</span>`;
   }).join('');
   el2.querySelectorAll('.sy-up').forEach(b => b.onclick = () => clickUpd(b.dataset.upd));
@@ -3091,7 +3091,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-15-1735';
+const BUILD = '2026-12-15-1740';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);
