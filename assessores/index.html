@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Processo Seletivo de Assessores 2027 · Habilis</title>
+<meta name="description" content="Exclusivo para ex-alunos do Habilis. Inscrições até 28/12, às 18h.">
+<meta property="og:title" content="Processo Seletivo de Assessores 2027 · Habilis">
+<meta property="og:description" content="Exclusivo para ex-alunos. Agora é você quem ensina. Inscrições até 28/12, às 18h.">
+<meta property="og:image" content="https://arthurlirapb.github.io/painel-habilis/assessores/logo.png">
+<meta name="theme-color" content="#FBB030">
+<link rel="icon" href="h.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amarelo:#FBB030; --roxo:#A53692; --teal:#51A8B1;
+    --creme:#FFFBF4; --tinta:#1A1A1A; --cinza:#5E5A55; --linha:#E8DFD0; --erro:#C0392B;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { background:var(--creme); color:var(--tinta); font-family:"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust:100%; }
+  .faixa { display:flex; height:12px; } .faixa i { flex:1; }
+  .faixa i:nth-child(1){background:var(--amarelo)} .faixa i:nth-child(2){background:var(--roxo)} .faixa i:nth-child(3){background:var(--teal)}
+  main { max-width:640px; margin:0 auto; padding:28px 18px 40px; }
+
+  header.topo { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  header.topo img { height:76px; width:auto; }
+  .pilula { background:var(--tinta); color:#fff; font-weight:800; font-size:11.5px; letter-spacing:.12em; border-radius:999px; padding:8px 14px; text-align:center; line-height:1.3; }
+
+  .hero { margin-top:26px; }
+  .selo { display:inline-block; background:var(--amarelo); color:var(--tinta); font-weight:800; font-size:13px; padding:6px 12px; border-radius:8px; }
+  h1 { font-weight:800; font-size:clamp(30px, 8vw, 44px); line-height:1.06; margin:12px 0 0; letter-spacing:-.01em; }
+  h1 em { font-style:normal; color:var(--roxo); }
+  .lead { color:var(--cinza); font-size:16px; line-height:1.55; margin:14px 0 0; }
+
+  .datas { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+  .data { border-radius:16px; padding:14px 16px; }
+  .data.a { background:var(--amarelo); }
+  .data.b { background:#fff; border:2px solid var(--teal); }
+  .data small { display:block; font-weight:700; font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+  .data b { display:block; font-family:"Barlow Condensed", sans-serif; font-weight:800; font-size:38px; line-height:1; margin-top:6px; }
+  .data span { display:block; font-size:13px; font-weight:600; margin-top:4px; }
+
+  form, .tela { background:#fff; border:1px solid var(--linha); border-radius:20px; padding:22px 18px; margin-top:24px; box-shadow:0 6px 22px rgba(26,26,26,.05); }
+  .bloco { font-family:"Barlow Condensed", sans-serif; font-weight:800; font-size:15px; letter-spacing:.12em; color:var(--teal); text-transform:uppercase; margin:6px 0 2px; }
+  .bloco + .campo { margin-top:8px; }
+  .campo { margin-top:16px; }
+  label { display:block; font-weight:700; font-size:14.5px; margin-bottom:6px; }
+  label .ob { color:var(--roxo); }
+  .ajuda { font-size:12.5px; color:var(--cinza); margin:-2px 0 6px; }
+  input, select, textarea { width:100%; font:inherit; font-size:16px; padding:13px 14px; border:1.5px solid #D9CFBF; border-radius:12px; background:var(--creme); color:var(--tinta); transition:border-color .15s, box-shadow .15s; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(81,168,177,.18); background:#fff; }
+  textarea { min-height:170px; resize:vertical; line-height:1.5; }
+  .linha2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .contador { display:flex; justify-content:space-between; align-items:center; font-size:12.5px; margin-top:6px; color:var(--cinza); }
+  .barra { flex:1; height:6px; background:#EFE7DA; border-radius:99px; margin-right:10px; overflow:hidden; }
+  .barra i { display:block; height:100%; width:0; background:var(--roxo); border-radius:99px; transition:width .15s, background .15s; }
+  .contador.ok .barra i { background:var(--teal); }
+  .contador.ok b { color:var(--teal); }
+  .invalido input, .invalido select, .invalido textarea { border-color:var(--erro); }
+  .erro-campo { color:var(--erro); font-size:12.5px; font-weight:600; margin-top:5px; display:none; }
+  .invalido .erro-campo { display:block; }
+
+  .enviar { width:100%; margin-top:22px; background:var(--roxo); color:#fff; border:0; border-radius:14px; font:inherit; font-weight:800; font-size:17px; padding:16px; min-height:56px; cursor:pointer; transition:transform .1s, opacity .15s; }
+  .enviar:active { transform:scale(.99); }
+  .enviar[disabled] { opacity:.6; cursor:wait; }
+  .msg { display:none; margin-top:14px; padding:12px 14px; border-radius:12px; background:#FBE9E7; color:var(--erro); font-size:14.5px; font-weight:600; }
+  .priv { font-size:12px; color:var(--cinza); text-align:center; margin-top:12px; line-height:1.45; }
+
+  .tela { display:none; text-align:center; padding:34px 22px; }
+  .tela .icone { width:68px; height:68px; border-radius:50%; margin:0 auto; display:grid; place-items:center; font-size:34px; font-weight:800; color:#fff; }
+  .tela h2 { font-size:24px; margin:16px 0 0; font-weight:800; }
+  .tela p { color:var(--cinza); font-size:15.5px; line-height:1.55; margin:10px 0 0; }
+
+  footer { text-align:center; margin-top:30px; color:var(--cinza); font-size:13px; }
+  footer .lema { font-weight:800; color:var(--tinta); font-size:14px; }
+  .pontos { display:flex; gap:7px; justify-content:center; margin-top:10px; }
+  .pontos i { width:10px; height:10px; border-radius:50%; }
+
+  @media (max-width:420px) {
+    header.topo img { height:62px; }
+    .linha2 { grid-template-columns:1fr; gap:0; }
+    .data b { font-size:32px; }
+  }
+</style>
+</head>
+<body>
+<div class="faixa"><i></i><i></i><i></i></div>
+<main>
+  <header class="topo">
+    <img src="logo.png" alt="Habilis">
+    <div class="pilula">PROCESSO SELETIVO<br>ASSESSORES 2027</div>
+  </header>
+
+  <section class="hero">
+    <span class="selo">Exclusivo para ex-alunos</span>
+    <h1>Agora é <em>você</em> quem ensina.</h1>
+    <p class="lead">Você já passou pelas nossas salas. Agora queremos você do outro lado, como <b>Assessor Habilis</b>, ajudando nossos alunos a chegarem lá. Seu conhecimento tem muito valor.</p>
+    <div class="datas">
+      <div class="data a"><small>Inscrições até</small><b>28/12</b><span>segunda-feira, às 18h</span></div>
+      <div class="data b"><small>Entrevistas</small><b>04/01</b><span>a partir desta data, para os selecionados</span></div>
+    </div>
+  </section>
+
+  <form id="form" novalidate>
+    <div class="bloco">Seus dados</div>
+    <div class="campo" data-c="nome">
+      <label for="nome">Nome completo <span class="ob">*</span></label>
+      <input id="nome" name="nome" autocomplete="name" maxlength="150">
+      <div class="erro-campo">Informe seu nome completo.</div>
+    </div>
+    <div class="linha2">
+      <div class="campo" data-c="whatsapp">
+        <label for="whatsapp">WhatsApp <span class="ob">*</span></label>
+        <input id="whatsapp" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(83) 99999-9999" maxlength="16">
+        <div class="erro-campo">Informe o número com DDD.</div>
+      </div>
+      <div class="campo" data-c="email">
+        <label for="email">E-mail <span class="ob">*</span></label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" maxlength="150">
+        <div class="erro-campo">Informe um e-mail válido.</div>
+      </div>
+    </div>
+
+    <div class="bloco" style="margin-top:24px">Sua trajetória</div>
+    <div class="campo" data-c="ultimo_ano">
+      <label for="ultimo_ano">Último ano em que estudou no Habilis <span class="ob">*</span></label>
+      <select id="ultimo_ano" name="ultimo_ano"><option value="">Selecione o ano</option></select>
+      <div class="erro-campo">Selecione o ano.</div>
+    </div>
+    <div class="linha2">
+      <div class="campo" data-c="curso">
+        <label for="curso">Curso que faz hoje <span class="ob">*</span></label>
+        <input id="curso" name="curso" placeholder="Ex.: Medicina" maxlength="150">
+        <div class="erro-campo">Informe o curso.</div>
+      </div>
+      <div class="campo" data-c="faculdade">
+        <label for="faculdade">Faculdade <span class="ob">*</span></label>
+        <input id="faculdade" name="faculdade" placeholder="Ex.: UFPB" maxlength="200">
+        <div class="erro-campo">Informe a faculdade.</div>
+      </div>
+    </div>
+
+    <div class="bloco" style="margin-top:24px">Sua motivação</div>
+    <div class="campo" data-c="motivo">
+      <label for="motivo">Por que você quer ser assessor no Habilis? <span class="ob">*</span></label>
+      <p class="ajuda">Conte com suas palavras. Mínimo de 100 caracteres.</p>
+      <textarea id="motivo" name="motivo" maxlength="5000"></textarea>
+      <div class="contador" id="contador"><div class="barra"><i id="barra"></i></div><b id="cont">0 / 100</b></div>
+      <div class="erro-campo">O texto precisa ter pelo menos 100 caracteres.</div>
+    </div>
+
+    <button class="enviar" id="enviar" type="submit">Enviar inscrição</button>
+    <div class="msg" id="msg"></div>
+    <p class="priv">Seus dados serão usados somente pelo Habilis neste processo seletivo.</p>
+  </form>
+
+  <div class="tela" id="ok">
+    <div class="icone" style="background:var(--teal)">✓</div>
+    <h2>Inscrição recebida!</h2>
+    <p id="okTxt">Obrigado por querer voltar ao Habilis, agora como assessor.</p>
+    <p>Os selecionados serão chamados pelo WhatsApp para a entrevista, a partir de <b>04/01</b>.</p>
+  </div>
+
+  <div class="tela" id="fechado">
+    <div class="icone" style="background:var(--roxo)">!</div>
+    <h2>Inscrições encerradas</h2>
+    <p>O prazo terminou em 28/12, às 18h. Obrigado pelo interesse em fazer parte do time Habilis.</p>
+  </div>
+
+  <footer>
+    <div class="lema">Seu conhecimento tem muito valor.</div>
+    <div>Escola Habilis · João Pessoa – PB</div>
+    <div class="pontos"><i style="background:var(--amarelo)"></i><i style="background:var(--roxo)"></i><i style="background:var(--teal)"></i></div>
+  </footer>
+</main>
+<div class="faixa"><i></i><i></i><i></i></div>
+
+<script>
+(function () {
+  var URL_ = 'https://lnwkkomjfidfqqsxtznd.supabase.co/rest/v1/rpc/';
+  var KEY = 'sb_publishable_RxhWn58mcZ4SEuSzBndCwA_ULthNrjp';
+  var PRAZO = new Date('2026-12-28T18:00:00-03:00');
+  var MIN = 100;
+
+  function rpc(fn, body) {
+    return fetch(URL_ + fn, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || 'Erro ' + r.status); return j; }); });
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form');
+
+  // anos
+  var sel = $('ultimo_ano');
+  for (var a = 2026; a >= 2010; a--) { var o = document.createElement('option'); o.value = o.textContent = String(a); sel.appendChild(o); }
+  var oa = document.createElement('option'); oa.value = 'Antes de 2010'; oa.textContent = 'Antes de 2010'; sel.appendChild(oa);
+
+  function fechar() { form.style.display = 'none'; $('fechado').style.display = 'block'; }
+  if (new Date() > PRAZO) fechar();
+  rpc('assessores_status').then(function (s) { if (s && s.aberto === false) fechar(); }).catch(function () {});
+
+  // máscara WhatsApp
+  $('whatsapp').addEventListener('input', function (e) {
+    var d = e.target.value.replace(/\D/g, '').slice(0, 11), f = d;
+    if (d.length > 2) f = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 7) f = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length === 11 ? 7 : 6) + '-' + d.slice(d.length === 11 ? 7 : 6);
+    e.target.value = f;
+  });
+
+  // contador
+  function contar() {
+    var n = $('motivo').value.trim().length;
+    $('cont').textContent = n < MIN ? n + ' / ' + MIN : n + ' caracteres ✓';
+    $('barra').style.width = Math.min(100, n / MIN * 100) + '%';
+    $('contador').classList.toggle('ok', n >= MIN);
+  }
+  $('motivo').addEventListener('input', contar);
+
+  function titulo(s) {
+    return s.trim().replace(/\s+/g, ' ').toLowerCase().split(' ').map(function (p, i) {
+      return (i > 0 && /^(de|da|do|das|dos|e)$/.test(p)) ? p : p.charAt(0).toUpperCase() + p.slice(1);
+    }).join(' ');
+  }
+
+  var regras = {
+    nome: function (v) { v = v.trim(); return v.length >= 5 && v.indexOf(' ') > 0; },
+    whatsapp: function (v) { var d = v.replace(/\D/g, ''); return d.length >= 10 && d.length <= 11; },
+    email: function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim()); },
+    ultimo_ano: function (v) { return !!v; },
+    curso: function (v) { return v.trim().length >= 2; },
+    faculdade: function (v) { return v.trim().length >= 2; },
+    motivo: function (v) { return v.trim().length >= MIN; }
+  };
+  Object.keys(regras).forEach(function (k) {
+    $(k).addEventListener('input', function () { var c = document.querySelector('[data-c="' + k + '"]'); if (c.classList.contains('invalido') && regras[k]($(k).value)) c.classList.remove('invalido'); });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('msg').style.display = 'none';
+    var primeiro = null;
+    Object.keys(regras).forEach(function (k) {
+      var c = document.querySelector('[data-c="' + k + '"]'), ok = regras[k]($(k).value);
+      c.classList.toggle('invalido', !ok);
+      if (!ok && !primeiro) primeiro = $(k);
+    });
+    if (primeiro) { primeiro.focus(); primeiro.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (new Date() > PRAZO) { fechar(); return; }
+
+    var btn = $('enviar'); btn.disabled = true; btn.textContent = 'Enviando…';
+    var nome = titulo($('nome').value);
+    rpc('assessores_inscrever', {
+      p_nome: nome, p_whatsapp: $('whatsapp').value, p_email: $('email').value,
+      p_ultimo_ano: $('ultimo_ano').value, p_curso: $('curso').value.trim(),
+      p_faculdade: $('faculdade').value.trim(), p_motivo: $('motivo').value.trim()
+    }).then(function (r) {
+      if (r && r.ok) {
+        form.style.display = 'none';
+        $('okTxt').textContent = 'Obrigado, ' + nome.split(' ')[0] + ', por querer voltar ao Habilis, agora como assessor.';
+        $('ok').style.display = 'block';
+        window.scrollTo({ top: $('ok').offsetTop - 20, behavior: 'smooth' });
+      } else {
+        throw new Error(r && r.erro || 'Não foi possível enviar.');
+      }
+    }).catch(function (err) {
+      $('msg').textContent = err.message || 'Não foi possível enviar. Verifique a conexão e tente de novo.';
+      $('msg').style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Enviar inscrição';
+    });
+  });
+})();
+</script>
+</body>
+</html>
