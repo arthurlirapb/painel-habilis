@@ -351,6 +351,7 @@
 <script src="carga.js?v=4"></script>
 <script src="funcionarios.js?v=2"></script>
 <script src="acompanhamento.js?v=1"></script>
+<script src="selecao.js?v=1"></script>
 <script>
 "use strict";
 /* ============ carga de dados: embutida (arquivo local) ou remota (Supabase) ============ */
@@ -1115,6 +1116,7 @@ const ICON = {
   active: '<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
   sair: '<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 16l4-4-4-4"/><path d="M19 12H9"/>'
 };
+ICON.assessores = '<rect x="6" y="7" width="12" height="15" rx="2"/><path d="M10 7V4.5a2 2 0 0 1 4 0V7"/><circle cx="12" cy="13" r="2.2"/><path d="M8.8 19c.6-1.7 1.8-2.5 3.2-2.5s2.6.8 3.2 2.5"/>';
 ICON.avaliacoes = '<path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M16 6h2a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h2"/><path d="M8.5 13l2 2 4-4.5"/>';
 const svgIcon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 /* cores dos ícones: só a paleta da escola (âmbar, magenta, teal) em dois tons + grafite */
@@ -1140,7 +1142,8 @@ const TABS = [
   {id:'avaliacoes',  label:'Esteira de Avaliações',          color:C.teal},
   {id:'carga',       label:'Folha de Professores',  color:C.teal},
   {id:'funcionarios', label:'Folha de Funcionários', color:C.teal},
-  {id:'acompanhamento', label:'Acompanhamento de Aulas', color:C.teal}
+  {id:'acompanhamento', label:'Acompanhamento de Aulas', color:C.teal},
+  {id:'assessores',  label:'Seleção de Assessores', color:C.mag}
 ];
 const firstName = () => String((USER && USER.nome) || '').split(' ')[0];
 const initials = () => String((USER && USER.nome) || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
@@ -1177,7 +1180,7 @@ function renderHome() {
   const u = USER;
   const LINHAS = [
     ['Geral', ['visao', 'calendario', 'horarios', 'raiox']],
-    ['Coordenação', ['busca', 'desempenho', 'engajamento', 'presenca', 'ocorrencias', 'trimestral']],
+    ['Coordenação', ['busca', 'desempenho', 'engajamento', 'presenca', 'ocorrencias', 'trimestral', 'assessores']],
     ['Supervisão', ['professores', 'avaliacoes', 'acompanhamento', 'notas', 'aq', 'recuperacao', 'olimpico']],
     ['Financeiro', ['carga', 'funcionarios']],
     ['Administrador', ['cadastro']]];
@@ -2959,12 +2962,12 @@ function render() {
   if (!USER) return;
   if (state.tab==='home') { renderHome(); return; }
   hideScreens(); renderTabs(); renderFilters();
-  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico' || state.tab==='avaliacoes' || state.tab==='carga' || state.tab==='funcionarios' || state.tab==='acompanhamento') ? 'none' : '';
+  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico' || state.tab==='avaliacoes' || state.tab==='carga' || state.tab==='funcionarios' || state.tab==='acompanhamento' || state.tab==='assessores') ? 'none' : '';
   const main = $('#main'); main.innerHTML='';
   const sec = el('section',{class:'tab active', style:'display:block'});
   try {
     ({visao:tabVisao, notas:tabNotas, desempenho:tabDesempenho, engajamento:tabEngajamento,
-      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico, avaliacoes:tabAvaliacoes, carga:tabCarga, funcionarios:tabFuncionarios, acompanhamento:tabAcompanhamento}[state.tab])(sec);
+      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico, avaliacoes:tabAvaliacoes, carga:tabCarga, funcionarios:tabFuncionarios, acompanhamento:tabAcompanhamento, assessores:tabAssessores}[state.tab])(sec);
   } catch (e) { sec.appendChild(el('div',{class:'notice'}, 'Erro ao montar a aba: '+esc(String(e)))); console.error(e); }
   main.appendChild(sec);
   bindTips(main);
