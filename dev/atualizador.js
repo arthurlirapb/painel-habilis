@@ -1,4 +1,4 @@
-/* Favorito "⚡ Atualizar Habilis" (fonte legível). Gera o BOOKMARKLET do index.html com dev/build_bmk.py.
+/* Favorito "⚡ Atualizar Habilis 2027" (fonte legível). Gera o BOOKMARKLET do index.html com dev/build_bmk.py.
    Roda dentro do GeekieOne ou do ActiveSoft, na sessão de quem está logado; só lê os dois sistemas.
    Ano letivo em ANO. Turmas, alunos, fases e disciplinas são descobertos no ActiveSoft (nada fixo por ano). */
 (function () {
@@ -167,5 +167,7 @@
 
   var h = location.hostname, f = /geekie/i.test(h) ? geekie : /activesoft/i.test(h) ? active : null;
   if (!f) { fim(false, 'Abra o GeekieOne ou o ActiveSoft primeiro.'); log('Este favorito só funciona dentro de one.geekie.com.br ou siga02.activesoft.com.br.'); return; }
-  f().catch(function (e) { fim(false, 'Não deu certo.'); log(String(e && e.message ? e.message : e).slice(0, 300)); });
+  /* antes da troca de ano o Painel ainda guarda o ano anterior: não lê nem grava nada até a troca ser liberada (habilis_ano_liberado) */
+  fase('Conferindo o Painel…');
+  rpc('habilis_ano_liberado', {}).then(function (n) { if (!(n >= ANO)) throw new Error('O Painel ainda está em ' + n + '. Este favorito é de ' + ANO + ' e só funciona depois da troca de ano. Nada foi lido nem gravado.'); return f(); }).catch(function (e) { fim(false, 'Não deu certo.'); log(String(e && e.message ? e.message : e).slice(0, 300)); });
 })();

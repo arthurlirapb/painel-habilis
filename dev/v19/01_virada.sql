@@ -115,6 +115,7 @@ begin
     select payload into v_ano from habilis_staging where source=p_source and chunk_key='ano_v1' order by id desc limit 1;
     v_novo := coalesce((v_ano->>'ano')::int, 2026);
     if v_novo < v_atual then raise exception 'Este favorito é do ano letivo de %. Pegue o novo no Painel, no botão Atualizar. Nada foi gravado.', v_novo; end if;
+    if v_novo > v_atual and v_novo > habilis_ano_liberado() then raise exception 'A troca do Painel para % ainda não foi liberada. Nada foi gravado.', v_novo; end if;
     if p_source = 'geekieone_all' then
       if v_novo > v_atual then raise exception 'Atualize primeiro o ActiveSoft de %. Nada foi gravado.', v_novo; end if;
       if not exists (select 1 from habilis_staging where source=p_source and chunk_key='meta_v2') then raise exception 'retrato incompleto: falta meta_v2'; end if;
