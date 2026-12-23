@@ -1,6 +1,6 @@
 /* =====================================================================
    Apps "Laboratório de Redação" e "Atestados" do Painel (v1 · 22/12/2026)
-   Datas dos textos e dos laboratórios: redacao-2027.json (gerado do Calendário 2027).
+   Datas dos textos e dos laboratórios: redacao-2027.json?v=20261223 (gerado do Calendário 2027).
    Regras do Arthur:
    - AE1 = média dos textos do trimestre (0 a 1.000 ÷ 100). Texto não feito, sem atestado = 0.
    - AQ  = presenças ÷ laboratórios do trimestre × 10. Falta sem atestado conta.
@@ -18,7 +18,7 @@ const rdDow = iso => ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][new Date
 const rdAdd = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const rdF = (v, d = 1) => v == null || isNaN(v) ? '—' : (+v).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
 const rdCurta = s => s.replace(' série', '').replace(' ano', '');
-async function rdCal() { if (!RD_CAL) { const r = await fetch('redacao-2027.json?v=20261222'); if (!r.ok) throw new Error('calendário da Redação não encontrado'); RD_CAL = await r.json(); } return RD_CAL; }
+async function rdCal() { if (!RD_CAL) { const r = await fetch('redacao-2027.json?v=20261223'); if (!r.ok) throw new Error('calendário da Redação não encontrado'); RD_CAL = await r.json(); } return RD_CAL; }
 /* prazo do atestado: 48 horas depois da falta; se cair em dia sem aula, o próximo dia letivo */
 function rdPrazo(data) { let d = rdAdd(data, 2); while (!avUtil(d)) d = rdAdd(d, 1); return d; }
 const rdAbona = (abonos, data) => (abonos || []).some(x => data >= x.de && data <= x.ate && (x.ex || x.ent <= rdPrazo(data)));
@@ -36,7 +36,7 @@ const rdSoma = c => c ? c.reduce((x, y) => x + y, 0) : 0;
 function rdCalc(serie, tri, id, M, entrada, hoje) {
   const o = RD_CAL.series[serie][tri - 1], ab = M.A[id] || [], T = M.T[id] || {}, P = M.P[id] || {};
   const base = (d, tem, ok) => entrada && d < entrada ? 'antes' : tem ? (ok ? 'ok' : (rdAbona(ab, d) ? 'abonado' : 'zero')) : (rdAbona(ab, d) ? 'abonado' : (d <= hoje ? 'pend' : 'fut'));
-  const tx = o.textos.map(x => { const l = T[x.data], st = base(x.data, !!l, l && l.c); return {data: x.data, lab: x.lab, fora: x.fora, st, nota: st === 'ok' ? rdSoma(l.c) : st === 'zero' ? 0 : null, c: l && l.c, q: l && l.q}; });
+  const tx = o.textos.map(x => { const l = T[x.data], st = base(x.data, !!l, l && l.c); return {data: x.data, lab: x.lab, depois: x.depois, st, nota: st === 'ok' ? rdSoma(l.c) : st === 'zero' ? 0 : null, c: l && l.c, q: l && l.q}; });
   const lb = o.labs.map(d => ({data: d, st: base(d, d in P, P[d])}));
   const ct = tx.filter(x => x.nota != null), cl = lb.filter(x => x.st === 'ok' || x.st === 'zero');
   const r1 = v => Math.round(v * 10 + 1e-9) / 10;
@@ -47,14 +47,13 @@ function rdCalc(serie, tri, id, M, entrada, hoje) {
     nT: ct.length, nL: cl.length, pres: cl.filter(x => x.st === 'ok').length, faltas: cl.filter(x => x.st === 'zero').length, pendT: tx.filter(x => x.st === 'pend').length, pendL: lb.filter(x => x.st === 'pend').length};
 }
 function rdTriAtual(serie, hoje) { const t = RD_CAL.series[serie], i = t.findIndex(o => hoje <= o.nota_ate); return i < 0 ? 3 : i + 1; }
-/* encontros do ano: laboratórios de quarta (9º, 1ª e 2ª) e de segunda (3ª) + textos corrigidos fora do laboratório */
+/* encontros do ano: laboratórios de quarta (9º, 1ª e 2ª) e de segunda (3ª). Todo texto é corrigido em um deles */
 let RD_ENC = null;
 function rdEncontros() {
   if (RD_ENC) return RD_ENC;
   const m = {}, ord = {Q: [], S: []};
   RD_SER.forEach(s => RD_CAL.series[s].forEach(o => {
     o.labs.forEach(d => { const k = 'L|' + d + '|' + (s === '3ª série' ? 'S' : 'Q'); (m[k] = m[k] || {k, tipo: 'lab', data: d, g: s === '3ª série' ? 'S' : 'Q', series: []}).series.push(s); });
-    o.textos.filter(x => x.fora).forEach(x => { const k = 'F|' + x.data + '|' + (s === '3ª série' ? 'S' : 'Q'); (m[k] = m[k] || {k, tipo: 'fora', data: x.data, g: s === '3ª série' ? 'S' : 'Q', series: [], ate: o.nota_ate}).series.push(s); });
   }));
   const L = Object.values(m).sort((a, b) => a.data.localeCompare(b.data) || a.k.localeCompare(b.k));
   L.filter(x => x.tipo === 'lab').forEach(x => { x.w = ord[x.g].length; ord[x.g].push(x); });
@@ -141,11 +140,11 @@ function rdLancar(w) {
   const E = rdEncontros(), hoje = rdHoje();
   if (!rdState.enc) { const pas = E.filter(x => x.data <= hoje && x.tipo === 'lab'); rdState.enc = (pas.length ? pas[pas.length - 1] : E.find(x => x.tipo === 'lab')).k; }
   const enc = E.find(x => x.k === rdState.enc), ed = RD.eu.edita;
-  const nome = x => (x.tipo === 'lab' ? 'Laboratório ' : 'Sem laboratório · texto de ') + rdDow(x.data) + ' ' + rdBr(x.data) + ' · ' + x.series.map(rdCurta).join(', ');
+  const nome = x => 'Laboratório ' + rdDow(x.data) + ' ' + rdBr(x.data) + ' · ' + x.series.map(rdCurta).join(', ');
   const fila = rdFila(enc), cors = [...new Set(fila.map(x => x.cor).filter(Boolean))];
   if (rdState.cor && !cors.includes(rdState.cor)) rdState.cor = '';
   /* textos do encontro, por série */
-  const txDe = s => { const r = []; RD_CAL.series[s].forEach(o => o.textos.forEach(x => { if (enc.tipo === 'fora' ? x.data === enc.data : x.lab === enc.data && !x.fora) r.push(x.data); })); return r; };
+  const txDe = s => { const r = []; RD_CAL.series[s].forEach(o => o.textos.forEach(x => { if (x.lab === enc.data) r.push(x.data); })); return r; };
   const nTx = Math.max(...enc.series.map(s => txDe(s).length)), i = E.indexOf(enc);
   if (rdState.txt === '' || +rdState.txt >= nTx) rdState.txt = Math.max(0, nTx - 1);
   const L = fila.filter(x => !rdState.cor || x.cor === rdState.cor);
@@ -153,7 +152,7 @@ function rdLancar(w) {
   let h = `<div class="cg-tools"><button class="cg-btn" id="rdAnt"${i ? '' : ' disabled'} aria-label="Encontro anterior">‹</button><select id="rdEnc">${E.map(x => `<option value="${x.k}"${x === enc ? ' selected' : ''}>${esc(nome(x))}</option>`).join('')}</select><button class="cg-btn" id="rdProx"${i < E.length - 1 ? '' : ' disabled'} aria-label="Próximo encontro">›</button>
     ${cors.length ? `<select id="rdCor"><option value="">Todos os corretores</option>${cors.map(c => `<option${c === rdState.cor ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}
     ${nTx > 1 ? rdSeg('rdTx', Array.from({length: nTx}, (_, k) => [k, k + 1 + 'º texto da pasta']), rdState.txt) : ''}</div>`;
-  h += `<p class="cg-nota rd-dica">${enc.tipo === 'fora' ? `Este texto não tem laboratório antes do fechamento. O corretor corrige fora e a nota entra até <b>${rdBr(enc.ate)}</b>.` : nTx ? 'Digite de 0 a 200, ou só o degrau: 3 vira 120, 4 vira 160. Enter passa para o próximo campo. Tudo é salvo sozinho.' : 'Não há texto novo para este dia: marque só a presença.'} ${ed ? `<b>${falta ? falta + ' aluno(s) com algo a lançar.' : 'Lançamento completo.'}</b>` : 'Você só visualiza.'}</p>`;
+  h += `<p class="cg-nota rd-dica">${nTx ? 'Digite de 0 a 200, ou só o degrau: 3 vira 120, 4 vira 160. Enter passa para o próximo campo. Tudo é salvo sozinho.' : 'Não há texto novo para este dia: marque só a presença.'} ${ed ? `<b>${falta ? falta + ' aluno(s) com algo a lançar.' : 'Lançamento completo.'}</b>` : 'Você só visualiza.'}</p>`;
   if (!RD.alunos.some(a => a.g)) h += `<div class="notice">Os alunos ainda não estão divididos nos grupos do rodízio. Em <b>Alunos e grupos</b>, um botão faz a divisão, e a lista passa a sair por corretor.</div>`;
   h += `<div class="cg-scroll"><table class="cg-tab rd-tab"><thead><tr><th>${cors.length ? 'Hora' : ''}</th><th>Aluno</th><th>Turma</th>${nTx ? '<th>Texto: C1 a C5, total</th>' : ''}${enc.tipo === 'lab' ? '<th>Laboratório</th>' : ''}</tr></thead><tbody>`;
   let ult = null;
@@ -235,7 +234,7 @@ function rdGruposTela(w) {
   };
 }
 function rdCalTela(w) {
-  w.innerHTML = RD_SER.filter(s => s !== '2ª série').map(s => `<h3 class="cg-h3">${s === '1ª série' ? '1ª e 2ª séries' : s}</h3><div class="cg-scroll"><table class="cg-tab"><thead><tr><th>Trimestre</th><th>Textos (AE1)</th><th>Laboratórios (AQ)</th><th>AE2</th><th>Fechamento</th></tr></thead><tbody>${RD_CAL.series[s].map(o => `<tr><td class="b">${o.tri}º</td><td><b>${o.textos.length} textos</b><br>${o.textos.map(x => rdBr(x.data) + (x.fora ? '*' : '')).join(', ')}</td><td><b>${o.labs.length} dias, ${rdF(10 / o.labs.length, 2)} ponto cada</b><br>${o.labs.map(rdBr).join(', ')}</td><td>${rdBr(o.ae2[0])}</td><td>AQ em ${rdBr(o.fecha)}<br>lançar até ${rdBr(o.nota_ate)}</td></tr>`).join('')}</tbody></table></div>`).join('') + '<p class="cg-nota">* Texto sem laboratório antes do fechamento: o corretor corrige fora e entrega a nota até o último dia para lançar.</p>';
+  w.innerHTML = RD_SER.filter(s => s !== '2ª série').map(s => `<h3 class="cg-h3">${s === '1ª série' ? '1ª e 2ª séries' : s}</h3><div class="cg-scroll"><table class="cg-tab"><thead><tr><th>Trimestre</th><th>Textos (AE1)</th><th>Laboratórios (AQ)</th><th>AE2</th><th>Fechamento</th></tr></thead><tbody>${RD_CAL.series[s].map(o => `<tr><td class="b">${o.tri}º</td><td><b>${o.textos.length} textos</b><br>${o.textos.map(x => rdBr(x.data) + (x.depois ? '*' : '')).join(', ')}</td><td><b>${o.labs.length} dias, ${rdF(10 / o.labs.length, 2)} ponto cada</b><br>${o.labs.map(rdBr).join(', ')}</td><td>${rdBr(o.ae2[0])}</td><td>AQ em ${rdBr(o.fecha)}<br>lançar até ${rdBr(o.nota_ate)}</td></tr>`).join('')}</tbody></table></div>`).join('') + '<p class="cg-nota">* Texto corrigido pelos professores do laboratório no próximo dia de correção, já depois do fechamento da AQ. A nota vale para o trimestre em que ele foi escrito.</p>';
 }
 
 /* ===================================================================== ATESTADOS */

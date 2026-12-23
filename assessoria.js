@@ -158,7 +158,8 @@ function asFixos(a, D, sem) {
       ev.filter(e => e[2] === 'simu').forEach(e => I.push({i: e[7], f: e[8], t: /AE2/.test(e[4]) ? 'AE2, simulado' : /Imers/.test(e[4]) ? 'Imersão ENEM' : 'Simulado Evolucional', s: /dia 2/.test(e[4]) ? '2º dia' : '1º dia', tp: 'prova'}));
       const pv = avBuild().filter(o => o.tipo === 'AE1' && o.unidade === a.u && o.turma === a.s && o.D === d); if (pv.length) I.push({i: AS_PROVA_TARDE[0], f: AS_PROVA_TARDE[1], t: 'Prova AE1', s: pv.map(o => o.disc).join(', '), tp: 'prova'});
       if (a.u === 'Bessa') RD_CAL.series[a.s].forEach(o => {
-        if (a.s !== '9º ano' && o.textos.some(x => x.data === d)) I.push({i: '15:00', f: '16:40', t: 'Produção de texto', s: 'Redação da semana', tp: 'prod'});
+        /* 9º: na quinta, o texto já é a aula da manhã; sem aula na quinta, escreve à tarde no próximo dia de aula */
+        if ((a.s !== '9º ano' || k !== 3) && o.textos.some(x => x.data === d)) I.push({i: '15:00', f: '16:40', t: 'Produção de texto', s: 'Redação da semana', tp: 'prod'});
         if (o.labs.includes(d)) { const e = rdEncontros().find(x => x.tipo === 'lab' && x.data === d && x.series.includes(a.s)), l = D && D.lab; let i, f;
           if (l && e) { const ant = e.series.slice(0, e.series.indexOf(a.s)).reduce((s, z) => s + (l.n[z] || 0), 0); i = rdHoraLab(e.w, ant, l.rank, l.n[a.s]); f = asH(asMin(i) + 10); } else [i, f] = {'9º ano': ['14:30', '15:50'], '1ª série': ['15:50', '17:10'], '2ª série': ['17:10', '18:40'], '3ª série': ['14:30', '17:50']}[a.s];
           I.push({i, f, t: 'Laboratório de Redação', s: l ? 'com ' + rdCorretor(e.g, e.w, l.g) : '10 minutos nesta faixa', tp: 'lab'}); }
