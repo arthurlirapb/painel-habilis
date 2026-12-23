@@ -1,4 +1,4 @@
-// cronograma-drive: recebe o PDF do cronograma feito no Painel e guarda no Google Drive de Arthur.
+// cronograma-drive: recebe o PDF do cronograma feito no Painel e guarda no Google Drive de Arthur (conta da escola).
 // Quem pede é conferido pelo banco (as_drive_preparar só aceita aluno da carteira do assessor; o teste só aceita Arthur).
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
@@ -15,6 +15,12 @@ const segredos = async () => {
   const r = await fetch(`${URL_SB}/rest/v1/habilis_segredos?select=k,v&k=in.(assessoria_drive_url,assessoria_drive_token)`, { headers: { apikey: SERV, Authorization: `Bearer ${SERV}` } });
   if (!r.ok) throw new Error("configuração do Drive indisponível");
   return Object.fromEntries((await r.json()).map((x: { k: string; v: string }) => [x.k, x.v]));
+};
+// conta de escola devolve /a/macros/dominio/s/...; se esse endereço pedir login, o mesmo app responde em /macros/s/...
+const grava = (k: string, v: string) => fetch(`${URL_SB}/rest/v1/habilis_segredos?on_conflict=k`, { method: "POST", headers: { apikey: SERV, Authorization: `Bearer ${SERV}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ k, v, updated_at: new Date().toISOString() }) }).then((r) => { if (!r.ok) throw new Error("não consegui guardar a configuração do Drive"); });
+const testa = async (url: string, corpo: unknown) => {
+  try { return { url, j: await drive(url, corpo) }; }
+  catch (e) { const u2 = url.replace(/\/a\/macros\/[^/]+\//, "/macros/"); if (u2 === url || !/não respondeu/.test(String(e))) throw e; return { url: u2, j: await drive(u2, corpo) }; }
 };
 const drive = async (url: string, corpo: unknown) => {
   if (!/^https:\/\/script\.google\.com\//.test(url)) throw new Error("endereço do Drive inválido");
@@ -35,8 +41,12 @@ Deno.serve(async (req: Request) => {
     if (b.teste) {
       await rpc("as_drive_config", { p_url: "" }, ANON, tok);
       const s = await segredos(); if (!s.assessoria_drive_url) return sai({ ok: false, erro: "o Drive ainda não foi ligado" }, 409);
-      const j = await drive(s.assessoria_drive_url, { codigo: s.assessoria_drive_token, teste: true });
-      return sai({ ok: true, pasta: j.pasta });
+      const { url, j } = await testa(s.assessoria_drive_url, { codigo: s.assessoria_drive_token, teste: true });
+      if (!j.cronogramas) throw new Error("o código colado no Google é antigo: copie de novo e faça uma nova implantação");
+      if (url !== s.assessoria_drive_url) await grava("assessoria_drive_url", url);
+      const info = { conta: j.conta || "", cronogramas: j.cronogramas, atestados: j.atestados };
+      await grava("assessoria_drive_info", JSON.stringify(info));
+      return sai({ ok: true, ...info });
     }
     const id = Number(b.id), pdf = String(b.pdf || "");
     if (!Number.isInteger(id) || !pdf.startsWith("JVBER") || pdf.length > 5e6) return sai({ ok: false, erro: "PDF inválido" }, 400);

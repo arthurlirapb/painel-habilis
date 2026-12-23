@@ -6,6 +6,7 @@
    - AQ  = presenças ÷ laboratórios do trimestre × 10. Falta sem atestado conta.
    - AE2 = texto do simulado.
    - Atestado entregue em até 48h da falta e aplicado pela supervisão tira a data da conta.
+   - Bessa e Sul: o banco só entrega a cada pessoa os alunos da unidade dela (painel_usuarios.unidade).
    Supabase: red_* e at_* (RPCs red_dados, red_salvar, red_aluno_config, at_dados, at_acao).
    ===================================================================== */
 let RD_CAL = null, RD = null, RD_ERR = '', RD_P = null, AT = null, AT_ERR = '', AT_P = null;
@@ -76,21 +77,34 @@ function rdFila(enc) {
   });
   return out.sort((x, y) => x.cor.localeCompare(y.cor, 'pt') || x.h.localeCompare(y.h) || RD_SER.indexOf(x.a.s) - RD_SER.indexOf(y.a.s) || 0);
 }
+/* cada unidade tem a sua lista; quem é de uma unidade só recebe do banco os alunos dela */
+function rdUni(u) { rdState.uni = u; RD.alunos = RD.todos.filter(a => a.u === u); }
 async function rdCarregar(force) {
   if (RD && !force) return;
-  if (!RD_P) RD_P = Promise.all([rdCal(), rpc('red_dados')]).then(([, r]) => { RD = r; RD.M = rdMapa(r); RD_ERR = ''; }).catch(e => { RD_ERR = e.message; }).finally(() => { RD_P = null; });
+  if (!RD_P) RD_P = Promise.all([rdCal(), rpc('red_dados')]).then(([, r]) => { RD = r; RD.M = rdMapa(r); RD.todos = r.alunos; rdUni(RD.eu.unidade || rdState.uni || 'Bessa'); RD_ERR = ''; }).catch(e => { RD_ERR = e.message; }).finally(() => { RD_P = null; });
   return RD_P;
 }
 const rdSeg = (id, L, v) => `<div class="cg-seg" id="${id}">${L.map(([k, n]) => `<button data-v="${esc(k)}" class="${String(v) === String(k) ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>`;
 const rdOn = (w, id, fn) => { const e = w.querySelector('#' + id); if (e) e.querySelectorAll('button').forEach(b => b.onclick = () => fn(b.dataset.v)); };
 function tabLaboratorio(root) {
   if (!RD) { root.appendChild(el('div', {class: 'notice'}, RD_ERR ? 'Não foi possível carregar o laboratório: ' + esc(RD_ERR) : 'Carregando os alunos e as notas…')); if (!RD_ERR) rdCarregar().then(() => state.tab === 'laboratorio' && render()); return; }
-  const w = el('div', {class: 'cg rd'});
-  w.innerHTML = `<div class="cg-tools">${rdSeg('rdAba', [['lancar', 'Lançar'], ['notas', 'Notas'], ['resumo', 'Resumo da semana'], ['grupos', 'Alunos e grupos'], ['cal', 'Calendário']], rdState.aba)}<button class="cg-btn" id="rdRec">Atualizar</button><span class="rd-sv" id="rdSv">${esc(rdState.msg)}</span></div><div id="rdCorpo"></div>`;
+  const w = el('div', {class: 'cg rd'}), sul = rdState.uni === 'Sul', un = RD.eu.unidade ? '' : rdSeg('rdUn', [['Bessa', 'Bessa'], ['Sul', 'Sul']], rdState.uni);
+  w.innerHTML = `<div class="cg-tools">${un}${sul ? '' : rdSeg('rdAba', [['lancar', 'Lançar'], ['notas', 'Notas'], ['resumo', 'Resumo da semana'], ['grupos', 'Alunos e grupos'], ['cal', 'Calendário']], rdState.aba)}<button class="cg-btn" id="rdRec">Atualizar</button><span class="rd-sv" id="rdSv">${esc(rdState.msg)}</span></div><div id="rdCorpo"></div>`;
   root.appendChild(w);
+  rdOn(w, 'rdUn', async v => { await rdSalvarJa(); rdUni(v); rdState.al = null; rdState.cor = ''; render(); });
   rdOn(w, 'rdAba', v => { rdSalvarJa(); rdState.aba = v; rdState.al = null; render(); });
   w.querySelector('#rdRec').onclick = async () => { await rdSalvarJa(); await rdCarregar(true); render(); };
-  ({lancar: rdLancar, notas: rdNotas, resumo: rdResumo, grupos: rdGruposTela, cal: rdCalTela})[rdState.aba](w.querySelector('#rdCorpo'));
+  (sul ? rdSulTela : {lancar: rdLancar, notas: rdNotas, resumo: rdResumo, grupos: rdGruposTela, cal: rdCalTela}[rdState.aba])(w.querySelector('#rdCorpo'));
+}
+/* Sul (Arthur, 23/12/2026): laboratório só para o integral; dias e corretores ainda não definidos. Por enquanto, marca quem é do integral */
+function rdSulTela(w) {
+  const s = rdState.serie, L = RD.alunos.filter(a => a.s === s && a.at), ed = RD.eu.edita, n = x => RD.alunos.filter(a => a.at && a.s === x && a.int).length;
+  w.innerHTML = `<div class="notice">No Sul, o laboratório atende os alunos do integral. As notas e presenças entram aqui quando Arthur definir os dias e os corretores da unidade. Até lá, marque quem é do integral.</div>
+    <div class="cg-cards">${RD_SER.map(x => `<div class="cg-card"><span>${x}</span><b>${n(x)}</b><small>do integral, de ${RD.alunos.filter(a => a.at && a.s === x).length} alunos</small></div>`).join('')}</div>
+    <div class="cg-tools">${rdSeg('rdSer', RD_SER.map(x => [x, rdCurta(x)]), s)}</div>
+    <div class="cg-scroll"><table class="cg-tab"><thead><tr><th>Aluno</th><th>Integral</th></tr></thead><tbody>${L.map(a => `<tr><td class="b">${esc(a.n)}</td><td><label class="at-ck"><input type="checkbox" data-int="${a.id}"${a.int ? ' checked' : ''}${ed ? '' : ' disabled'}> ${a.int ? 'sim' : 'não'}</label></td></tr>`).join('')}</tbody></table></div>`;
+  rdFiltroST(w);
+  w.querySelectorAll('[data-int]').forEach(x => x.onchange = async () => { const a = RD.alunos.find(y => y.id === x.dataset.int), y = scrollY; a.int = x.checked; rdMsg('Salvando…'); try { await rpc('red_aluno_config', {p: [{a: a.id, int: x.checked}]}); rdMsg('Tudo salvo ✓'); } catch (e) { a.int = !a.int; rdMsg('Não salvou: ' + e.message, true); } render(); scrollTo(0, y); });
 }
 /* ---------- salvamento automático ---------- */
 let RD_TM = null;
@@ -325,7 +339,7 @@ function atFila(w) {
   const e = $w('#atEnc'); if (e) e.onclick = () => atAcao({acao: 'encaminhar', ids: enc.map(t => t.id)}, 'Encaminhado à supervisão ✓');
   w.querySelectorAll('[data-pdf]').forEach(b => { const id = +b.closest('article').dataset.id; b.onclick = () => { if (b.dataset.pdf === 'abrir') return atAbrirPdf(id); const i = el('input', {type: 'file', accept: 'application/pdf,.pdf', style: 'display:none'}); document.body.appendChild(i); i.onchange = () => { const a = i.files[0]; i.remove(); if (a) atEnviarPdf(id, a); }; i.oncancel = () => i.remove(); i.click(); }; });
   w.querySelectorAll('[data-ac]').forEach(b => { const id = +b.closest('article').dataset.id, t = AT.atestados.find(x => x.id === id), ac = b.dataset.ac;
-    b[b.type === 'checkbox' ? 'onchange' : 'onclick'] = () => { if (ac === 'cancelar' && !confirm('Excluir este atestado?' + (t.pdf ? ' O PDF continua guardado no Drive.' : ''))) return; const p = {acao: ac, id}; if (b.type === 'checkbox') p.v = b.checked; if (ac === 'aplicar') { const a = AT.alunos.find(x => x.id === t.aluno); p.provas = a ? atProvas(a, t.de, t.ate) : []; } atAcao(p, {aplicar: 'Aplicado: as notas de Redação já saem sem essas datas ✓'}[ac]); }; });
+    b[b.type === 'checkbox' ? 'onchange' : 'onclick'] = () => { if (ac === 'cancelar' && !confirm('Excluir este atestado?' + (t.pdf ? ' O PDF continua guardado no Drive.' : ''))) return; const p = {acao: ac, id}; if (b.type === 'checkbox') p.v = b.checked; if (ac === 'aplicar') { const a = AT.alunos.find(x => x.id === t.aluno); p.provas = a ? atProvas(a, t.de, t.ate) : []; } atAcao(p, {aplicar: t.u === 'Bessa' && RD_SER.includes(t.s) ? 'Aplicado: as notas de Redação já saem sem essas datas ✓' : 'Aplicado ✓'}[ac]); }; });
 }
 function atRep(w) {
   const r = atState.rep, eu = AT.eu, al = AT.alunos.find(a => a.id === r.aluno), P = al && r.data ? atProvas(al, r.data, r.data) : [], sel = P.filter(p => r.sel[p.prova] !== false);
@@ -346,13 +360,14 @@ function atRep(w) {
 }
 const atGrupos = L => { const m = {}; L.forEach(r => { (m[r.aluno] = m[r.aluno] || []).push(r); }); return Object.values(m); };
 const atAviso = L => 'Provas a repor sem atestado, R$ 50,00 cada:\n' + atGrupos(L).map(G => `\n${G[0].n} (${G[0].s}, ${G[0].u}): ${G.map(r => r.disciplina + ' · ' + r.tipo).join('; ')}. Total R$ ${rdF(G.length * 50, 2)}${G[0].data_reposicao ? ', reposição a partir de ' + rdBr(G.map(r => r.data_reposicao).filter(Boolean).sort()[0]) : ''}.`).join('') + '\n\nDepois do pagamento, confirme no app Atestados do Painel para liberar o aluno.';
+const AT_TES = [['jucimara', 'Jucimara Siqueira', 'Bessa'], ['mariaeduarda', 'Maria Eduarda Gouveia', 'Sul']];
 function atTes(w) {
   const P = AT.repos.filter(r => !r.isento && r.situacao === 'pendente'), F = [['Gerar boleto', r => !r.boleto && !r.pago, 'rep_boleto', 'Marcar boleto gerado'], ['Aguardando pagamento', r => r.boleto && !r.pago, 'rep_pago', 'Confirmar pagamento e liberar'], ['Aptos, pagamento confirmado', r => r.pago, null, '']];
   w.innerHTML = `<p class="cg-nota">A supervisão informa o aluno e as provas. Gere um boleto por aluno e, quando o pagamento cair, confirme aqui: a supervisão vê na hora que ele está apto.</p>${F.map(([t, f, ac, bt], k) => { const G = atGrupos(P.filter(f)); return `<h3 class="cg-h3">${t} <small class="muted">${G.length} aluno(s)</small></h3><div class="at-lista">${G.map(g => { const ids = g.map(r => r.id).join(','), rp = g.map(r => r.data_reposicao).filter(Boolean).sort()[0]; return `<article class="panel"><div class="at-top"><div><b>${esc(g[0].n)}</b><span>${g[0].s} · ${g[0].u}${rp ? ` · reposição a partir de ${rdBr(rp)}` : ''}</span></div><b>R$ ${rdF(g.reduce((s, r) => s + +r.valor, 0), 2)}</b></div><ul class="at-ef">${g.map(r => `<li>${esc(r.disciplina)} (${esc(r.tipo)}), prova de ${rdBr(r.data_prova)}</li>`).join('')}</ul><div class="at-bt">${ac ? `<button class="cg-btn rd-pri" data-te="${ac}" data-v="1" data-ids="${ids}">${bt}</button>` : ''}${k ? `<button class="cg-btn" data-te="${k === 1 ? 'rep_boleto' : 'rep_pago'}" data-v="" data-ids="${ids}">Desfazer</button>` : ''}</div></article>`; }).join('') || '<p class="ac-nada">Ninguém aqui.</p>'}</div>`; }).join('')}
-    ${AT.eu.excecao ? `<h3 class="cg-h3">Acesso da Tesouraria ao Painel</h3><p class="cg-nota">Esse perfil só enxerga esta aba: aluno, prova, valor e pagamento. Não vê atestados nem notas.</p>${(AT.tes_login || []).map(t => `<p><b>${esc(t.nome)}</b> · ${t.u} · usuário <code>${esc(t.login)}</code>${t.ativo ? '' : ' (desativado)'} <button class="cg-btn" data-tl="${esc(t.login)}">Nova senha</button></p>`).join('')}${atState.senha ? `<div class="notice"><b>Acesso de ${esc(atState.senha.nome)}</b>: usuário <code>${esc(atState.senha.login)}</code>, senha provisória <code>${esc(atState.senha.senha)}</code>. Anote e envie agora: ela não aparece de novo. No primeiro acesso, a pessoa cria a própria senha.</div>` : ''}${(AT.tes_login || []).some(t => t.u === 'Bessa') ? '' : '<button class="cg-btn rd-pri" id="teN">Criar acesso de Jucimara (Bessa)</button>'}` : ''}`;
+    ${AT.eu.excecao ? `<h3 class="cg-h3">Acesso da Tesouraria ao Painel</h3><p class="cg-nota">Esse perfil só enxerga esta aba: aluno, prova, valor e pagamento. Não vê atestados nem notas.</p>${(AT.tes_login || []).map(t => `<p><b>${esc(t.nome)}</b> · ${t.u} · usuário <code>${esc(t.login)}</code>${t.ativo ? '' : ' (desativado)'} <button class="cg-btn" data-tl="${esc(t.login)}">Nova senha</button></p>`).join('')}${atState.senha ? `<div class="notice"><b>Acesso de ${esc(atState.senha.nome)}</b>: usuário <code>${esc(atState.senha.login)}</code>, senha provisória <code>${esc(atState.senha.senha)}</code>. Anote e envie agora: ela não aparece de novo. No primeiro acesso, a pessoa cria a própria senha.</div>` : ''}${AT_TES.filter(([, , u]) => !(AT.tes_login || []).some(t => t.u === u)).map(([l, n, u]) => `<button class="cg-btn rd-pri" data-tn="${l}">Criar acesso de ${n.split(' ').slice(0, -1).join(' ')} (${u})</button>`).join(' ')}` : ''}`;
   w.querySelectorAll('[data-te]').forEach(b => b.onclick = () => atAcao({acao: b.dataset.te, v: !!b.dataset.v, ids: b.dataset.ids.split(',').map(Number)}, b.dataset.v && b.dataset.te === 'rep_pago' ? 'Pagamento confirmado: aluno apto ✓' : 'Salvo ✓'));
   const cria = async (login, nome, u) => { try { atState.senha = await rpc('at_acesso_tesouraria', {p_login: login, p_nome: nome, p_unidade: u}); await atCarregar(true); atState.err = ''; } catch (e) { atState.err = e.message; } render(); };
-  const n = w.querySelector('#teN'); if (n) n.onclick = () => cria('jucimara', 'Jucimara Siqueira', 'Bessa');
+  w.querySelectorAll('[data-tn]').forEach(b => b.onclick = () => cria(...AT_TES.find(t => t[0] === b.dataset.tn)));
   w.querySelectorAll('[data-tl]').forEach(b => b.onclick = () => { const t = AT.tes_login.find(x => x.login === b.dataset.tl); if (confirm('Gerar uma senha nova para ' + t.nome + '?')) cria(t.login, t.nome, t.u); });
 }
 function atComo(w) {
