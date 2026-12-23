@@ -238,14 +238,32 @@ function rdCalTela(w) {
 }
 
 /* ===================================================================== ATESTADOS */
-const atState = {aba: 'fila', f: {aluno: '', de: '', ate: '', entregue: '', obs: ''}, rep: {aluno: '', data: '', sel: {}}, q: '', st: 'Todos', msg: '', err: ''};
+const atState = {aba: 'fila', f: {aluno: '', de: '', ate: '', entregue: '', obs: '', pdf: null}, rep: {aluno: '', data: '', sel: {}}, q: '', st: 'Todos', msg: '', err: ''};
 const AT_ST = {registrado: ['warn', 'Registrado'], encaminhado: ['neutral', 'Com a supervisão'], aplicado: ['ok', 'Aplicado']};
 async function atCarregar(force) {
   if (AT && !force) return;
   if (!AT_P) AT_P = Promise.all([rdCal(), rpc('at_dados')]).then(([, r]) => { AT = r; AT_ERR = ''; }).catch(e => { AT_ERR = e.message; }).finally(() => { AT_P = null; });
   return AT_P;
 }
-async function atAcao(p, ok) { atState.err = ''; try { AT = await rpc('at_acao', {p}); atState.msg = ok || 'Salvo ✓'; if (RD) RD = null; } catch (e) { atState.err = e.message; atState.msg = ''; } render(); }
+async function atAcao(p, ok) { let bom = false; atState.err = ''; try { AT = await rpc('at_acao', {p}); atState.msg = ok || 'Salvo ✓'; if (RD) RD = null; bom = true; } catch (e) { atState.err = e.message; atState.msg = ''; } render(); return bom; }
+/* PDF do atestado: sai daqui direto para a pasta restrita do Drive (função de borda atestado-drive); no banco fica só quem enviou e quando */
+const AT_MB = 8, atDrive = c => fetch(SB_URL + '/functions/v1/atestado-drive', {method: 'POST', headers: authHeaders(SESSION && SESSION.access_token), body: JSON.stringify(c)});
+async function atLerPdf(f) {
+  if (f.size > AT_MB * 1048576) throw new Error(`o arquivo tem ${rdF(f.size / 1048576, 1)} MB e o limite é ${AT_MB} MB`);
+  const b = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(new Error('não consegui ler o arquivo')); r.readAsDataURL(f); });
+  if (!b.startsWith('JVBERi')) throw new Error('o arquivo precisa ser um PDF'); return b;
+}
+async function atEnviarPdf(id, f) {
+  const t = AT.atestados.find(x => x.id === id); if (!t || atState.envia) return; atState.envia = id; atState.err = ''; atState.msg = 'Enviando o PDF ao Drive…'; render();
+  try { const pdf = await atLerPdf(f), r = await atDrive({id, pdf}), j = await r.json().catch(() => ({})); if (!r.ok || !j.ok) throw new Error(j.erro || 'sem resposta do Drive'); await atCarregar(true); atState.msg = 'PDF guardado no Drive ✓'; }
+  catch (e) { atState.msg = ''; atState.err = 'O PDF não foi enviado: ' + e.message + '.'; }
+  atState.envia = null; render();
+}
+async function atAbrirPdf(id) {
+  const j = window.open('', '_blank'); if (j) j.document.body.textContent = 'Abrindo o atestado…'; atState.err = '';
+  try { const r = await atDrive({id, abrir: true}); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erro || 'sem resposta do Drive'); const u = URL.createObjectURL(await r.blob()); if (j) j.location.replace(u); else { const a = el('a', {href: u, download: 'atestado.pdf'}); a.click(); } setTimeout(() => URL.revokeObjectURL(u), 6e4); }
+  catch (e) { if (j) j.close(); atState.msg = ''; atState.err = 'Não consegui abrir o PDF: ' + e.message + '.'; render(); }
+}
 /* provas perdidas no período: AE1 por disciplina; simulado (AE2 e Evolucional) por dia */
 function atProvas(al, de, ate) {
   const I = avBuild().filter(o => o.unidade === al.u && o.turma === al.s), out = [];
@@ -284,24 +302,30 @@ function atFila(w) {
   const L = AT.atestados.filter(t => (atState.st === 'Todos' || t.status === atState.st) && (!atState.q || normName(t.n).includes(normName(atState.q))));
   const enc = AT.atestados.filter(t => t.status === 'registrado');
   w.innerHTML = `${eu.registra ? `<details class="panel at-novo"${f.aluno || !AT.atestados.length ? ' open' : ''}><summary>Registrar atestado</summary><div class="at-form">
-      <label class="g2">Aluno<select id="atAl">${atOpc(f.aluno)}</select></label><label>Faltou de<input type="date" id="atDe" value="${f.de}"></label><label>até<input type="date" id="atAte" value="${f.ate}"></label><label>Entregue em<input type="date" id="atEnt" max="${hoje}" value="${f.entregue || hoje}"></label><label class="g2">Observação, sem o motivo médico<input type="text" id="atObs" maxlength="200" value="${esc(f.obs)}" placeholder="Ex.: entregue pela mãe"></label><button class="cg-btn rd-pri" id="atReg">Registrar</button></div>
+      <label class="g2">Aluno<select id="atAl">${atOpc(f.aluno)}</select></label><label>Faltou de<input type="date" id="atDe" value="${f.de}"></label><label>até<input type="date" id="atAte" value="${f.ate}"></label><label>Entregue em<input type="date" id="atEnt" max="${hoje}" value="${f.entregue || hoje}"></label><label class="g2">Observação, sem o motivo médico<input type="text" id="atObs" maxlength="200" value="${esc(f.obs)}" placeholder="Ex.: entregue pela mãe"></label>${eu.anexa && AT.drive ? (f.pdf ? `<div class="at-arq g2"><span>${esc(f.pdf.name)}</span><button class="cg-btn" id="atPdfX">Tirar</button></div>` : '<label class="g2">Atestado em PDF, até 8 MB<input type="file" id="atPdf" accept="application/pdf,.pdf"></label>') : ''}<button class="cg-btn rd-pri" id="atReg">${f.pdf ? 'Registrar e enviar o PDF' : 'Registrar'}</button></div>
+      ${eu.anexa && !AT.drive ? `<p class="cg-nota">O envio do PDF começa quando o Google Drive for ligado ao Painel${eu.excecao ? ': app Assessoria, aba Google Drive' : ' por Arthur'}. Até lá, registre o atestado e anexe depois.</p>` : ''}
       ${completo ? `<h4>O que este atestado resolve</h4>${atHtmlEf({de: f.de, ate: f.ate, entregue: f.entregue || hoje}, al)}` : '<p class="cg-nota">Escolha o aluno e as datas para ver o que o atestado abona.</p>'}</details>` : ''}
     <div class="cg-tools"><input type="search" id="atQ" placeholder="Buscar aluno" value="${esc(atState.q)}">${rdSeg('atSt', [['Todos', 'Todos'], ['registrado', 'A encaminhar'], ['encaminhado', 'A aplicar'], ['aplicado', 'Aplicados']], atState.st)}${eu.encaminha && enc.length ? `<button class="cg-btn rd-pri" id="atEnc">Encaminhar ${enc.length} à supervisão</button>` : ''}</div>
     <div class="at-lista">${L.map(t => { const a = AT.alunos.find(x => x.id === t.aluno) || {u: t.u, s: t.s}, [c, n] = AT_ST[t.status], nm = l => esc(String(AT.nomes[l] || l || '').split(' ')[0]);
       return `<article class="panel" data-id="${t.id}"><div class="at-top"><div><b>${esc(t.n)}</b><span>${t.s} · ${t.u} · faltou ${t.de === t.ate ? 'em ' + rdBr(t.de) : 'de ' + rdBr(t.de) + ' a ' + rdBr(t.ate)} · entregue em ${rdBr(t.entregue)}</span></div><span class="badge ${c}">${n}</span></div>${t.obs ? `<p>${esc(t.obs)}</p>` : ''}${atHtmlEf(t, a)}
-        <div class="at-bt">${eu.aplica && t.status === 'encaminhado' ? '<button class="cg-btn rd-pri" data-ac="aplicar">Aplicar</button>' : ''}${eu.aplica && t.status === 'aplicado' ? `<label class="at-ck"><input type="checkbox" data-ac="active"${t.active ? ' checked' : ''}> Presença justificada na Active</label><button class="cg-btn" data-ac="desfazer">Desfazer</button>` : ''}${eu.excecao ? `<label class="at-ck"><input type="checkbox" data-ac="excecao"${t.excecao ? ' checked' : ''}> Aceitar fora do prazo</label>` : t.excecao ? '<span class="badge neutral">exceção autorizada</span>' : ''}${t.status !== 'aplicado' && eu.registra ? '<button class="cg-btn" data-ac="cancelar">Excluir</button>' : ''}</div>
-        <small class="muted">Registrado por ${nm(t.criado_por)}${t.encaminhado_por ? ', encaminhado por ' + nm(t.encaminhado_por) : ''}${t.aplicado_por ? ', aplicado por ' + nm(t.aplicado_por) : ''}</small></article>`; }).join('') || '<p class="ac-nada">Nenhum atestado aqui.</p>'}</div>`;
+        <div class="at-bt">${t.pdf ? '<button class="cg-btn" data-pdf="abrir">Abrir PDF</button>' : '<span class="badge neutral">sem PDF</span>'}${eu.anexa && AT.drive ? `<button class="cg-btn" data-pdf="anexar"${atState.envia ? ' disabled' : ''}>${atState.envia === t.id ? 'Enviando…' : t.pdf ? 'Trocar PDF' : 'Anexar PDF'}</button>` : ''}${eu.aplica && t.status === 'encaminhado' ? '<button class="cg-btn rd-pri" data-ac="aplicar">Aplicar</button>' : ''}${eu.aplica && t.status === 'aplicado' ? `<label class="at-ck"><input type="checkbox" data-ac="active"${t.active ? ' checked' : ''}> Presença justificada na Active</label><button class="cg-btn" data-ac="desfazer">Desfazer</button>` : ''}${eu.excecao ? `<label class="at-ck"><input type="checkbox" data-ac="excecao"${t.excecao ? ' checked' : ''}> Aceitar fora do prazo</label>` : t.excecao ? '<span class="badge neutral">exceção autorizada</span>' : ''}${t.status !== 'aplicado' && eu.registra ? '<button class="cg-btn" data-ac="cancelar">Excluir</button>' : ''}</div>
+        <small class="muted">Registrado por ${nm(t.criado_por)}${t.encaminhado_por ? ', encaminhado por ' + nm(t.encaminhado_por) : ''}${t.aplicado_por ? ', aplicado por ' + nm(t.aplicado_por) : ''}${t.pdf ? ', PDF enviado por ' + nm(t.pdf_por) + ' em ' + new Date(t.pdf_em).toLocaleDateString('pt-BR') : ''}</small></article>`; }).join('') || '<p class="ac-nada">Nenhum atestado aqui.</p>'}</div>`;
   const $w = s => w.querySelector(s);
   if (eu.registra) {
     const up = () => { Object.assign(f, {aluno: $w('#atAl').value, de: $w('#atDe').value, ate: $w('#atAte').value || $w('#atDe').value, entregue: $w('#atEnt').value, obs: $w('#atObs').value}); };
     ['#atAl', '#atDe', '#atAte', '#atEnt'].forEach(s => $w(s).onchange = () => { up(); render(); }); $w('#atObs').onchange = up;
-    $w('#atReg').onclick = () => { up(); if (!f.aluno || !f.de || !f.entregue) { atState.err = 'Preencha o aluno, as datas da falta e a data de entrega.'; return render(); } const p = {acao: 'registrar', ...f}; atState.f = {aluno: '', de: '', ate: '', entregue: '', obs: ''}; atAcao(p, 'Atestado registrado ✓'); };
+    $w('#atReg').onclick = () => { up(); if (!f.aluno || !f.de || !f.entregue) { atState.err = 'Preencha o aluno, as datas da falta e a data de entrega.'; return render(); } const {pdf, ...d} = f, limpa = () => { atState.f = {aluno: '', de: '', ate: '', entregue: '', obs: '', pdf: null}; };
+      (async () => { if (pdf) { try { await atLerPdf(pdf); } catch (e) { atState.msg = ''; atState.err = 'Confira o PDF: ' + e.message + '.'; return render(); } }
+        if (!await atAcao({acao: 'registrar', ...d}, 'Atestado registrado ✓')) return; limpa(); render();
+        const novo = AT.atestados.find(t => t.aluno === d.aluno && t.criado_por === eu.login && !t.pdf); if (pdf && novo) atEnviarPdf(novo.id, pdf); })(); };
+    const ar = $w('#atPdf'); if (ar) ar.onchange = () => { up(); f.pdf = ar.files[0] || null; render(); }; const ax = $w('#atPdfX'); if (ax) ax.onclick = () => { up(); f.pdf = null; render(); };
   }
   const q = $w('#atQ'); q.oninput = () => { atState.q = q.value; const p = q.selectionStart; render(); const n = document.querySelector('#atQ'); n.focus(); n.setSelectionRange(p, p); };
   rdOn(w, 'atSt', v => { atState.st = v; render(); });
   const e = $w('#atEnc'); if (e) e.onclick = () => atAcao({acao: 'encaminhar', ids: enc.map(t => t.id)}, 'Encaminhado à supervisão ✓');
+  w.querySelectorAll('[data-pdf]').forEach(b => { const id = +b.closest('article').dataset.id; b.onclick = () => { if (b.dataset.pdf === 'abrir') return atAbrirPdf(id); const i = el('input', {type: 'file', accept: 'application/pdf,.pdf', style: 'display:none'}); document.body.appendChild(i); i.onchange = () => { const a = i.files[0]; i.remove(); if (a) atEnviarPdf(id, a); }; i.oncancel = () => i.remove(); i.click(); }; });
   w.querySelectorAll('[data-ac]').forEach(b => { const id = +b.closest('article').dataset.id, t = AT.atestados.find(x => x.id === id), ac = b.dataset.ac;
-    b[b.type === 'checkbox' ? 'onchange' : 'onclick'] = () => { if (ac === 'cancelar' && !confirm('Excluir este atestado?')) return; const p = {acao: ac, id}; if (b.type === 'checkbox') p.v = b.checked; if (ac === 'aplicar') { const a = AT.alunos.find(x => x.id === t.aluno); p.provas = a ? atProvas(a, t.de, t.ate) : []; } atAcao(p, {aplicar: 'Aplicado: as notas de Redação já saem sem essas datas ✓'}[ac]); }; });
+    b[b.type === 'checkbox' ? 'onchange' : 'onclick'] = () => { if (ac === 'cancelar' && !confirm('Excluir este atestado?' + (t.pdf ? ' O PDF continua guardado no Drive.' : ''))) return; const p = {acao: ac, id}; if (b.type === 'checkbox') p.v = b.checked; if (ac === 'aplicar') { const a = AT.alunos.find(x => x.id === t.aluno); p.provas = a ? atProvas(a, t.de, t.ate) : []; } atAcao(p, {aplicar: 'Aplicado: as notas de Redação já saem sem essas datas ✓'}[ac]); }; });
 }
 function atRep(w) {
   const r = atState.rep, eu = AT.eu, al = AT.alunos.find(a => a.id === r.aluno), P = al && r.data ? atProvas(al, r.data, r.data) : [], sel = P.filter(p => r.sel[p.prova] !== false);
@@ -333,7 +357,7 @@ function atTes(w) {
 }
 function atComo(w) {
   const p = (n, t, x, c) => `<div class="as-passo" style="--c:${c}"><b>${n}</b><div><strong>${t}</strong><span>${x}</span></div></div>`;
-  w.innerHTML = `<div class="as-passos">${p(1, 'A família entrega', 'Até 48 horas depois da falta, na coordenação. Se o prazo cair em dia sem aula, vale o próximo dia letivo.', '#3a3a40')}${p(2, 'A coordenação registra', 'Aluno, datas e dia da entrega. O motivo médico não entra no app; o papel fica guardado na coordenação.', '#fbb030')}${p(3, 'Uma vez por semana, encaminha', 'Toda sexta, até 11h30, um botão manda todos para a supervisão.', '#fbb030')}${p(4, 'A supervisão aplica', 'Texto e laboratório saem da conta da AE1 e da AQ. As provas perdidas entram na lista de reposição, sem custo.', '#a53692')}${p(5, 'Presença e assessoria', 'A supervisão justifica a falta na Active e avisa o assessor.', '#51a8b1')}</div>
+  w.innerHTML = `<div class="as-passos">${p(1, 'A família entrega', 'Até 48 horas depois da falta, na coordenação. Se o prazo cair em dia sem aula, vale o próximo dia letivo.', '#3a3a40')}${p(2, 'A coordenação registra', 'Aluno, datas, dia da entrega e o atestado em PDF, que vai direto para uma pasta restrita no Drive. O motivo médico não é digitado no app.', '#fbb030')}${p(3, 'Uma vez por semana, encaminha', 'Toda sexta, até 11h30, um botão manda todos para a supervisão.', '#fbb030')}${p(4, 'A supervisão aplica', 'Texto e laboratório saem da conta da AE1 e da AQ. As provas perdidas entram na lista de reposição, sem custo.', '#a53692')}${p(5, 'Presença e assessoria', 'A supervisão justifica a falta na Active e avisa o assessor.', '#51a8b1')}</div>
     <h3 class="cg-h3">Sem atestado</h3><ul><li>Texto não feito vale zero, e falta ao laboratório conta na AQ.</li><li>Prova perdida pode ser reposta por R$ 50,00 cada. Na AE1, cada disciplina é uma prova. No simulado, cada dia é uma prova.</li><li>A supervisão registra o aluno e as provas, e a Tesouraria já recebe aqui no app.</li><li>A Tesouraria gera o boleto e, depois do pagamento, confirma. Só então o aluno fica apto à prova.</li><li>Atestado fora do prazo só vale se Arthur marcar "Aceitar fora do prazo".</li></ul>`;
 }
 (function rdCss() {
@@ -349,6 +373,7 @@ function atComo(w) {
   .rd-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}.rd-res .panel{margin:0}.rd-res h3{margin-top:0}
   .rd-comp div{display:grid;grid-template-columns:28px 1fr 40px;gap:8px;align-items:center;font-size:.84rem;margin:5px 0}.rd-comp i{height:9px;background:var(--surface-2);border-radius:4px;overflow:hidden}.rd-comp u{display:block;height:100%;background:#a53692;border-radius:0 4px 4px 0}.rd-comp b{text-align:right}
   .at-form{align-items:end;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:10px 0}.at-form .g2{grid-column:span 2}.at-form label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;font-weight:600;color:var(--ink-2)}.at-form input,.at-form select,.cg-tab select,.cg-tab input[type=date]{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:.9rem;min-width:0;width:100%}
+  .at-arq{display:flex;align-items:center;gap:10px;font-size:.88rem;min-width:0}.at-arq span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
   .at-novo summary{cursor:pointer;font-weight:700}.at-lista{display:flex;flex-direction:column;gap:10px}.at-lista .panel{margin:0}.at-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.at-top div{display:flex;flex-direction:column}.at-top div span{font-size:.84rem;color:var(--ink-2)}.at-ef{margin:8px 0;padding-left:18px;font-size:.88rem;line-height:1.5}.at-bt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}.at-ck{display:flex;gap:7px;align-items:center;font-size:.88rem;padding:5px 0}.at-ck input{width:18px;height:18px}
   .as-passos{display:grid;gap:10px}.as-passo{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.as-passo>b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}.as-passo strong{display:block}.as-passo span{font-size:.88rem;color:var(--ink-2)}
   @media(max-width:640px){.at-form .g2{grid-column:1/-1}.rd .cg-seg,.as .cg-seg{max-width:100%;overflow-x:auto}.rd .cg-seg button,.as .cg-seg button{white-space:nowrap}.rd select{max-width:100%}}

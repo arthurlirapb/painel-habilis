@@ -8,7 +8,7 @@
    cópia no Drive pela função de borda "cronograma-drive".
    ===================================================================== */
 let AS = null, AS_ERR = '', AS_P = null, AS_J = null, AS_AL = {};
-const AS_PASTA = '1Jdd4gqTRcJm03f5OAzwMaj8VsdnKkU3h';
+const AS_PASTA = '1Jdd4gqTRcJm03f5OAzwMaj8VsdnKkU3h', AT_PASTA = '1D50BkxNxB9TSqEmZG_HeGhWv6G_tnTO2';
 const AS_PROVA_TARDE = ['14:30', '16:30'];   /* AE1 é à tarde; ajustar aqui quando o horário for definido */
 const asState = {aba: 'mapa', ass: '', al: null, sub: 'notas', sem: null, B: null, sujo: false, val: null, msg: '', err: '', ed: null, serie: 'Todas', drive: null, senha: null, at: null};
 const AS_DN = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
@@ -309,32 +309,46 @@ function asEquipe(w) {
 }
 
 /* ---------- GOOGLE DRIVE (Arthur) ---------- */
-const asScript = t => `// Guarda os cronogramas da Assessoria no Drive, em pastas por turma e por aluno
+const asScript = t => `// Guarda no Drive os cronogramas da Assessoria e os atestados, em pastas por turma e por aluno
 const CODIGO = '${t}';
 const PASTA = '${AS_PASTA}';
+const PASTA_ATESTADOS = '${AT_PASTA}';
 function doPost(e) {
   const p = JSON.parse(e.postData.contents), r = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
   if (p.codigo !== CODIGO) return r({ok: false, erro: 'código inválido'});
-  const raiz = DriveApp.getFolderById(PASTA);
-  if (p.teste) return r({ok: true, pasta: raiz.getName()});
+  const at = p.tipo === 'atestado', raiz = DriveApp.getFolderById(at ? PASTA_ATESTADOS : PASTA);
+  if (p.teste) return r({ok: true, pasta: raiz.getName() + ' e ' + DriveApp.getFolderById(PASTA_ATESTADOS).getName()});
+  // só mexe em arquivo que está dentro da pasta de atestados
+  const atestado = id => {
+    const f = DriveApp.getFileById(id);
+    let d = f, dentro = false;
+    for (let n = 0; n < 4 && !dentro; n++) { const q = d.getParents(); if (!q.hasNext()) break; d = q.next(); dentro = d.getId() === PASTA_ATESTADOS; }
+    return dentro && !f.isTrashed() ? f : null;
+  };
+  if (at && p.ler) {
+    const f = atestado(p.ler);
+    if (!f) return r({ok: false, erro: 'o arquivo não está mais na pasta de atestados'});
+    return r({ok: true, pdf: Utilities.base64Encode(f.getBlob().getBytes())});
+  }
   const trava = LockService.getScriptLock(); trava.waitLock(25000);
   try {
     const sub = (f, n) => { const i = f.getFoldersByName(n); return i.hasNext() ? i.next() : f.createFolder(n); };
-    const a = sub(sub(raiz, p.turma), p.aluno), velho = a.getFilesByName(p.arquivo);
-    while (velho.hasNext()) velho.next().setTrashed(true);
+    const a = sub(sub(raiz, p.turma), p.aluno);
+    if (!at) { const velho = a.getFilesByName(p.arquivo); while (velho.hasNext()) velho.next().setTrashed(true); }
     const f = a.createFile(Utilities.newBlob(Utilities.base64Decode(p.pdf), 'application/pdf', p.arquivo));
-    return r({ok: true, url: f.getUrl()});
+    if (at && p.antigo) { const v = atestado(p.antigo); if (v) v.setTrashed(true); }
+    return r({ok: true, id: f.getId(), url: f.getUrl()});
   } finally { trava.releaseLock(); }
 }`;
 function asDrive(w) {
   if (!asState.drive) { w.innerHTML = '<div class="notice">Carregando…</div>'; rpc('as_drive_config', {p_url: ''}).then(r => { asState.drive = r; render(); }).catch(e => { w.innerHTML = `<div class="notice">${esc(e.message)}</div>`; }); return; }
   const d = asState.drive, pd = AS.cronos.filter(c => ['pendente', 'erro'].includes(c.drv)), p = (n, t, x) => `<div class="as-passo" style="--c:#a53692"><b>${n}</b><div><strong>${t}</strong><span>${x}</span></div></div>`;
-  w.innerHTML = `<div class="cg-cards"><div class="cg-card"><span>Drive</span><b>${d.ligado ? 'Ligado' : 'Desligado'}</b><small>${d.ligado ? 'cada PDF é guardado sozinho' : 'faça os 5 passos uma única vez, no computador'}</small></div><div class="cg-card"><span>Cópias pendentes</span><b>${pd.length}</b><small>última semana de cada aluno</small></div></div>
-    <div class="at-bt"><a class="cg-btn" href="https://drive.google.com/drive/folders/${AS_PASTA}" target="_blank" rel="noopener">Abrir a pasta no Drive</a>${d.ligado ? '<button class="cg-btn" id="dvT">Testar</button>' : ''}${d.ligado && pd.length ? '<button class="cg-btn rd-pri" id="dvP">Enviar pendentes</button>' : ''}</div>
-    <h3 class="cg-h3">${d.ligado ? 'Refazer a ligação' : 'Ligar o Drive'}</h3><div class="as-passos">${p(1, 'Abra o Google Apps Script', '<a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a>, com a conta arthurlira45@gmail.com, dona da pasta.')}${p(2, 'Cole o código', 'Apague o que estiver lá e cole o código abaixo. <button class="cg-btn" id="dvC">Copiar código</button>')}${p(3, 'Implante', 'Botão Implantar, Nova implantação, tipo App da Web. Executar como: Eu. Quem tem acesso: Qualquer pessoa. O código secreto barra quem não for o Painel.')}${p(4, 'Autorize', 'O Google pede acesso ao seu Drive para o seu próprio código. Avançado, Acessar, Permitir.')}${p(5, 'Cole o endereço aqui', '<input type="url" id="dvU" class="as-in" placeholder="https://script.google.com/macros/s/…/exec"> <button class="cg-btn rd-pri" id="dvS">Ligar</button>')}</div><pre class="as-pre">${esc(asScript('••••••'))}</pre>`;
+  w.innerHTML = `<div class="cg-cards"><div class="cg-card"><span>Drive</span><b>${d.ligado ? 'Ligado' : 'Desligado'}</b><small>${d.ligado ? 'cronogramas e atestados' : 'faça os 5 passos uma única vez, no computador'}</small></div><div class="cg-card"><span>Cópias pendentes</span><b>${pd.length}</b><small>última semana de cada aluno</small></div></div>
+    <div class="at-bt"><a class="cg-btn" href="https://drive.google.com/drive/folders/${AS_PASTA}" target="_blank" rel="noopener">Abrir a pasta dos cronogramas</a><a class="cg-btn" href="https://drive.google.com/drive/folders/${AT_PASTA}" target="_blank" rel="noopener">Abrir a pasta dos atestados</a>${d.ligado ? '<button class="cg-btn" id="dvT">Testar</button>' : ''}${d.ligado && pd.length ? '<button class="cg-btn rd-pri" id="dvP">Enviar pendentes</button>' : ''}</div>
+    <h3 class="cg-h3">${d.ligado ? 'Refazer a ligação' : 'Ligar o Drive'}</h3><p class="cg-nota" style="margin:0 0 12px">A mesma ligação serve para os cronogramas da Assessoria e para os atestados em PDF. A pasta dos atestados é só sua: a coordenação e a supervisão abrem os arquivos pelo Painel, sem precisar de acesso ao Drive.</p><div class="as-passos">${p(1, 'Abra o Google Apps Script', '<a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a>, com a conta arthurlira45@gmail.com, dona das pastas.')}${p(2, 'Cole o código', 'Apague o que estiver lá e cole o código abaixo. <button class="cg-btn" id="dvC">Copiar código</button>')}${p(3, 'Implante', 'Botão Implantar, Nova implantação, tipo App da Web. Executar como: Eu. Quem tem acesso: Qualquer pessoa. O código secreto barra quem não for o Painel.')}${p(4, 'Autorize', 'O Google pede acesso ao seu Drive para o seu próprio código. Avançado, Acessar, Permitir.')}${p(5, 'Cole o endereço aqui', '<input type="url" id="dvU" class="as-in" placeholder="https://script.google.com/macros/s/…/exec"> <button class="cg-btn rd-pri" id="dvS">Ligar</button>')}</div><pre class="as-pre">${esc(asScript('••••••'))}</pre>`;
   const q = s => w.querySelector(s), on = (s, f) => { const e = q(s); if (e) e.onclick = f; };
   on('#dvC', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(asScript(d.token)); b.textContent = 'Copiado ✓'; } catch (_) { prompt('Copie o código:', asScript(d.token)); } });
-  const testar = async () => { asMsg('Testando…'); try { const r = await fetch(SB_URL + '/functions/v1/cronograma-drive', {method: 'POST', headers: authHeaders(SESSION && SESSION.access_token), body: JSON.stringify({teste: true})}), j = await r.json(); if (!j.ok) throw new Error(j.erro || 'sem resposta'); asMsg('Ligação funcionando: pasta “' + j.pasta + '” ✓'); } catch (e) { asMsg('', 'O teste falhou: ' + e.message); } };
+  const testar = async () => { asMsg('Testando…'); try { const r = await fetch(SB_URL + '/functions/v1/cronograma-drive', {method: 'POST', headers: authHeaders(SESSION && SESSION.access_token), body: JSON.stringify({teste: true})}), j = await r.json(); if (!j.ok) throw new Error(j.erro || 'sem resposta'); asMsg('Ligação funcionando: ' + j.pasta + ' ✓'); } catch (e) { asMsg('', 'O teste falhou: ' + e.message); } };
   on('#dvT', testar); on('#dvS', async () => { try { asState.drive = await rpc('as_drive_config', {p_url: q('#dvU').value.trim()}); render(); if (asState.drive.ligado) testar(); } catch (e) { asMsg('', e.message); } });
   on('#dvP', async () => { let n = 0; for (const c of pd) { const a = AS.by[c.a]; asMsg(`Enviando ${++n} de ${pd.length}…`); try { const D = await asAluno(a.id, true), C = D.cronos.find(x => x.id === c.id), FX = asFixos(a, D, C.semana); const doc = await cronogramaPdf({nome: a.n, turma: `${a.s}, Habilis ${a.u}`, assessor: C.assessor_nome, semana: C.semana, frase: AS_J.frases[C.frase % AS_J.frases.length], geekie: C.geekie, criadoPor: C.assessor_nome, criadoEm: new Date(C.atualizado_em), dias: FX.map((d2, k) => ({...d2, aviso: d2.banner, blocos: C.blocos.filter(b => b.d === k).map(b => ({...b, disc: asDn(b.disc), f: asH(asMin(b.i) + 45)}))}))}); await asEnviarDrive(C.id, doc); } catch (e) { asMsg('', a.n + ': ' + e.message); return; } } await asCarregar(true); asMsg('Tudo no Drive ✓'); render(); });
 }
