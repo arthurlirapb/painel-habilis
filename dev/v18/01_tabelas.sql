@@ -8,7 +8,7 @@ create table if not exists public.rt_base(k text primary key, ts timestamptz, in
 create table if not exists public.rt_notas(aid int not null, ano int not null, unidade text not null, serie text not null, did int not null, disc text not null, tri int not null,
   ae1 numeric, ae2 numeric, aq numeric, media numeric, rec numeric, primary key(aid,ano,did,tri,unidade,serie));
 create table if not exists public.rt_freq(aid int not null, ano int not null, unidade text not null, serie text not null, disc text not null, tri int not null, p int, f int, j int, primary key(aid,ano,unidade,serie,disc,tri));
-create table if not exists public.rt_geekie(gid text not null, ano int not null, unidade text not null, serie text not null, semana date not null, disc text not null, atrib int, fez int, resp int, acertos int, primary key(gid,ano,unidade,serie,semana,disc));
+create table if not exists public.rt_geekie(gid text not null, ano int not null, unidade text not null, serie text not null, semana date not null, disc text not null, atrib int, fez int, resp int, acertos numeric, primary key(gid,ano,unidade,serie,semana,disc));
 create table if not exists public.rt_gk_nomes(gid text primary key, nome text not null);
 create index if not exists rt_geekie_grp on public.rt_geekie(ano,serie,unidade,semana);
 

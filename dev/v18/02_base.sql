@@ -9,7 +9,7 @@ create or replace function public.rt_tokens(t text) returns text[] language sql 
 
 -- lê o retrato (ActiveSoft + Geekie) e guarda em tabelas prontas para consulta por aluno; só refaz quando o retrato muda
 create or replace function public.rt_atualizar() returns boolean language plpgsql security definer set search_path to 'public' as $$
-declare v_ts timestamptz; v_hoje date; v_ex_a jsonb; v_ex_g jsonb;
+declare v_ts timestamptz; v_hoje date; v_ex_a jsonb; v_ex_g jsonb; v_ck text;
 begin
   select max(updated_at) into v_ts from habilis_painel_dados where source in ('activesoft_all','geekieone_all') or (source='config' and chunk_key='inativos');
   if v_ts is null or v_ts is not distinct from (select ts from rt_base where k='base') then return false; end if;
@@ -42,12 +42,17 @@ begin
     where h.source='activesoft_all' and h.chunk_key like 'freq_v1%' and d->>'fl' ~ '^[123]' and not v_ex_a @> to_jsonb(a.key::int) group by 1,2,3,4,5,6;
   -- Geekie: por aluno, semana (segunda do prazo) e disciplina; só atividades com prazo encerrado contam no engajamento
   delete from rt_geekie where ano in (select ano from rt_turmas where fonte='gk' and tid in (select g->>'id' from habilis_painel_dados h, jsonb_array_elements(h.payload->'groups') g where h.source='geekieone_all' and h.chunk_key='meta_v2'));
-  insert into rt_geekie
-    select s->>'m', t.ano, t.unidade, t.serie, date_trunc('week', q.fim)::date, trim(q.disc), count(*) filter (where q.fim<=v_hoje), count(*) filter (where q.fim<=v_hoje and (s->>'d')='1'), sum(coalesce((s->>'a')::int,0)), sum(coalesce((s->>'k')::int,0))
-    from (select a->>'grp' grp, a->>'disc' disc, substr(coalesce(a->>'end',a->>'start',a->>'created'),1,10)::date fim, a->'students' st
-          from habilis_painel_dados h, jsonb_array_elements(h.payload->'acts') a where h.source='geekieone_all' and h.chunk_key like 'acts_v2%') q
-      join rt_turmas t on t.fonte='gk' and t.tid=q.grp, jsonb_array_elements(q.st) s
-    where not v_ex_g @> to_jsonb(s->>'m') group by 1,2,3,4,5,6;
+  -- um bloco por vez, já só com os campos usados: agrupar tudo de uma vez derrubou o banco em 23/12
+  for v_ck in select chunk_key from habilis_painel_dados where source='geekieone_all' and chunk_key like 'acts_v2%' order by 1 loop
+    insert into rt_geekie
+      select z.m, z.ano, z.unidade, z.serie, z.sem, z.disc, count(*) filter (where z.fim<=v_hoje), count(*) filter (where z.fim<=v_hoje and z.d='1'), sum(z.a), sum(z.k)
+      from (select s->>'m' m, q.ano, q.unidade, q.serie, date_trunc('week', q.fim)::date sem, q.disc, q.fim, s->>'d' d, coalesce((s->>'a')::int,0) a, coalesce((s->>'k')::numeric,0) k
+            from (select t.ano, t.unidade, t.serie, trim(a->>'disc') disc, substr(coalesce(a->>'end',a->>'start',a->>'created'),1,10)::date fim, a->'students' st
+                  from habilis_painel_dados h, jsonb_array_elements(h.payload->'acts') a join rt_turmas t on t.fonte='gk' and t.tid=(a->>'grp')
+                  where h.source='geekieone_all' and h.chunk_key=v_ck offset 0) q, jsonb_array_elements(q.st) s offset 0) z
+      where not v_ex_g @> to_jsonb(z.m) group by 1,2,3,4,5,6
+    on conflict (gid,ano,unidade,serie,semana,disc) do update set atrib=rt_geekie.atrib+excluded.atrib, fez=rt_geekie.fez+excluded.fez, resp=rt_geekie.resp+excluded.resp, acertos=rt_geekie.acertos+excluded.acertos;
+  end loop;
   insert into rt_gk_nomes select s.key, s.value#>>'{}' from habilis_painel_dados h, jsonb_each(h.payload->'students') s where h.source='geekieone_all' and h.chunk_key='meta_v2'
     on conflict (gid) do update set nome=excluded.nome;
   insert into rt_base values('base', v_ts, jsonb_build_object('extraido_em', v_hoje)) on conflict (k) do update set ts=excluded.ts, info=excluded.info;
@@ -56,6 +61,7 @@ end $$;
 
 -- alunos de 2027 = turmas do CRM; liga cada um ao ActiveSoft (matrícula) e à Geekie (nome, na mesma turma)
 create or replace function public.esc_sync() returns void language plpgsql security definer set search_path to 'public' as $$
+declare v_sig text;
 begin
   insert into esc_alunos(id,unidade,serie,nome,matricula)
     select 'B'||id,'Bessa',serie,trim(regexp_replace(nome,'\s+',' ','g')),nullif(trim(matricula),'') from crm_bessa_turmas_2027 where coalesce(trim(nome),'')<>'' and serie is not null
@@ -63,19 +69,23 @@ begin
   on conflict (id) do update set serie=excluded.serie, nome=excluded.nome, matricula=excluded.matricula, ativo=true, atualizado_em=now()
     where (esc_alunos.serie,esc_alunos.nome,esc_alunos.matricula,esc_alunos.ativo) is distinct from (excluded.serie,excluded.nome,excluded.matricula,true);
   update esc_alunos e set ativo=false, atualizado_em=now() where e.ativo and not exists (select 1 from crm_bessa_turmas_2027 c where 'B'||c.id=e.id) and not exists (select 1 from crm_turmas_2027 c where 'S'||c.id=e.id);
+  -- o cruzamento com ActiveSoft e Geekie só roda quando o retrato ou a lista de alunos muda
+  select coalesce((select ts::text from rt_base where k='base'),'')||'|'||count(*)||'|'||coalesce(max(atualizado_em)::text,'') into v_sig from esc_alunos;
+  if v_sig = (select info->>'sig' from rt_base where k='liga') then return; end if;
   update esc_alunos e set aid=m.aid from (select key::int aid, value->>'m' mat from habilis_painel_dados, jsonb_each(payload->'alunos') where source='activesoft_all' and chunk_key='meta_v2') m
     where e.matricula=m.mat and e.aid is distinct from m.aid;
   -- novatos já lançados no ActiveSoft sem matrícula no CRM: nome idêntico e único
   update esc_alunos e set aid=m.aid from (select min(key::int) aid, rt_norm(value->>'n') n from habilis_painel_dados, jsonb_each(payload->'alunos') where source='activesoft_all' and chunk_key='meta_v2' group by 2 having count(*)=1) m
     where e.aid is null and e.ativo and rt_norm(e.nome)=m.n and not exists (select 1 from esc_alunos o where o.aid=m.aid);
-  if exists (select 1 from esc_alunos where ativo and gid is null) then
+  if exists (select 1 from esc_alunos where ativo and gid is null and not gid_manual) then
     with t as (select distinct on (aid) aid, ano, unidade, serie from rt_notas order by aid, ano desc),
-    e as (select e.id, t.ano, t.unidade, t.serie, rt_norm(e.nome) n, rt_tokens(e.nome) k from esc_alunos e join t on t.aid=e.aid where e.ativo and e.gid is null),
-    g as (select distinct r.gid, r.ano, r.unidade, r.serie, rt_norm(n.nome) n, rt_tokens(n.nome) k from rt_geekie r join rt_gk_nomes n using(gid) where not exists (select 1 from esc_alunos o where o.gid=r.gid)),
+    e as (select e.id, t.ano, t.unidade, t.serie, rt_norm(e.nome) n, rt_tokens(e.nome) k from esc_alunos e join t on t.aid=e.aid where e.ativo and e.gid is null and not e.gid_manual),
+    g as (select r.gid, r.ano, r.unidade, r.serie, rt_norm(n.nome) n, rt_tokens(n.nome) k from (select distinct gid, ano, unidade, serie from rt_geekie offset 0) r join rt_gk_nomes n using(gid) where not exists (select 1 from esc_alunos o where o.gid=r.gid)),
     c as (select e.id, g.gid, (e.n=g.n) exato from e join g on (g.ano,g.unidade,g.serie)=(e.ano,e.unidade,e.serie) and e.k[1]=g.k[1] and (e.n=g.n or e.k<@g.k or g.k<@e.k)),
     u as (select id, gid from c where exato union select c.id, c.gid from c where not exato and not exists (select 1 from c x where x.id=c.id and x.gid<>c.gid) and not exists (select 1 from c x where x.gid=c.gid and x.id<>c.id))
     update esc_alunos e set gid=u.gid from u where e.id=u.id and (select count(*) from u z where z.gid=u.gid)=1 and (select count(*) from u z where z.id=u.id)=1;
   end if;
+  insert into rt_base values('liga', now(), jsonb_build_object('sig',v_sig)) on conflict (k) do update set ts=excluded.ts, info=excluded.info;
 end $$;
 
 -- assessor nunca recebe a chave que abre os dados de todos
