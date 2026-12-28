@@ -281,6 +281,7 @@ function avPode(k, o) {
   if (k === 'correcao' && !o.abertas) return false;
   if (m.papel === 'admin') return true;
   if (m.papel === 'supervisao_geral') return k !== 'parametrizacao';
+  if (m.papel === 'coord_desempenho') return ['elaboracao','edicao','correcao','validacao'].includes(k) || (k === 'revisao' && o.area === 'Natureza');
   if (m.papel === 'aux_supervisao') return ['config','gabarito','digitalizacao','notas'].includes(k) && (!m.unidade || m.unidade === o.unidade);
   return false;
 }
@@ -512,5 +513,5 @@ function avFluxo(root) {
     step('#a53692', '+2 úteis', 'Parametrização', 'Direção de Desempenho calcula a nota.'),
     step('#0b7a3e', '+2 úteis', 'Notas na Active', 'Auxiliares de supervisão lançam.')].join(arw)));
   root.appendChild(el('div', {class:'av-note'}, `<b>Dia de cada prova.</b> AE1, reposições, recuperação e finais: na semana do calendário. A AE1 é à tarde, no dia da aula do professor (Matemática do 6º–8º na sexta). Reposição, recuperação e finais: um dia por área (1º Linguagens, 2º Humanas, 3º Natureza, 4º Matemática). Na reposição da 1ª e 2ª séries são 5 dias: Natureza tem dois, cada frente no seu dia de aula. Na 3ª série a reposição é única (Reposição Unificada). AE2: sextas, Linguagens e Humanas no 1º dia, Natureza e Matemática no 2º. Finais: mesmo formato da recuperação. Sem prova: Redação (terá app próprio; a redação semanal poderá ser uma avaliação aberta na Lize), Produção Textual Assistida, Escola da Inteligência, Educação Física, Empreendedorismo, Educação Digital e Revisão de Física.`));
-  root.appendChild(el('div', {class:'av-note'}, `<b>Quem marca cada etapa.</b> Direção de Desempenho: todas. Supervisão (Emilly): envio, revisão, edição, gabarito, correção e validação de recursos (e as demais quando preciso). Auxiliares (Lorenna e Taciana): configuração técnica, digitalização e notas na Active. Direção das unidades: só consulta. Na Lize não há separação por unidade (as auxiliares veem as duas e usam os filtros); a divisão por unidade existe só aqui no Painel. Quando a revisão é aprovada sem ajustes, a edição sai como "não se aplica"; nas provas só objetivas, a correção é marcada sozinha junto com a digitalização.`));
+  root.appendChild(el('div', {class:'av-note'}, `<b>Quem marca cada etapa.</b> Direção de Desempenho: todas. Coordenação de Desempenho (Emilly): envio, revisão de Natureza, edição, correção das abertas e validação de recursos. Auxiliares (Taciana e Lorenna): configuração técnica, digitalização e notas na Active, cada uma na sua unidade. As outras revisões ficam com a Direção de Desempenho. Direção das unidades: só consulta. Na Lize não há separação por unidade (as auxiliares veem as duas e usam os filtros); a divisão por unidade existe só aqui no Painel. Quando a revisão é aprovada sem ajustes, a edição sai como "não se aplica"; nas provas só objetivas, a correção é marcada sozinha junto com a digitalização.`));
 }

@@ -348,7 +348,7 @@
 <div class="tooltip" id="tooltip"></div>
 <script id="DATA" type="application/json"></script>
 <script src="olimpico.js?v=13"></script>
-<script src="avaliacoes.js?v=9"></script>
+<script src="avaliacoes.js?v=10"></script>
 <script src="carga.js?v=4"></script>
 <script src="funcionarios.js?v=2"></script>
 <script src="acompanhamento.js?v=1"></script>
@@ -1203,7 +1203,7 @@ function renderHome() {
   const LINHAS = [
     ['Geral', ['visao', 'calendario', 'horarios', 'raiox']],
     ['Coordenação', ['busca', 'desempenho', 'engajamento', 'presenca', 'atestados', 'ocorrencias', 'trimestral']],
-    ['Supervisão', ['professores', 'avaliacoes', 'acompanhamento', 'laboratorio', 'notas', 'aq', 'recuperacao', 'assessoria', 'assessores', 'olimpico']],
+    ['Desempenho', ['professores', 'avaliacoes', 'acompanhamento', 'laboratorio', 'notas', 'aq', 'recuperacao', 'assessoria', 'assessores', 'olimpico']],
     ['Financeiro', ['carga', 'funcionarios']],
     ['Administrador', ['cadastro']]];
   const SOON = {};
@@ -1214,7 +1214,7 @@ function renderHome() {
   const linhas = LINHAS.map(([nome, ids]) => {
     const lst = ids.filter(id => meus.has(id)).map(id => { usados.add(id); return APPS.find(a => a.id === id); });
     if (!lst.length) return '';
-    if (nome === 'Supervisão') ids.filter(id => SOON[id]).forEach(id => lst.push(SOON[id]));
+    if (nome === 'Desempenho') ids.filter(id => SOON[id]).forEach(id => lst.push(SOON[id]));
     return `<section class="home-row"><h2>${nome}</h2><div class="apps">${lst.map(tile).join('')}</div></section>`;
   });
   const outros = APPS.filter(a => !usados.has(a.id));
