@@ -85,6 +85,9 @@ const OL_MESABR = ['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','
   .ol-tbl td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
   .ol-tbl td.n,.ol-tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
   .ol-tbl tr.hl td{background:color-mix(in srgb,#fbb030 9%,transparent)}
+  .ol-tbl tr.hl5 td{background:color-mix(in srgb,#c0392b 11%,transparent)}
+  .ol-chip.warn2{background:#fbb030;color:#3a3a3a}
+  .ol-ult{margin:0 0 14px;padding:11px 15px;border-radius:12px;border-left:5px solid #c0392b;background:color-mix(in srgb,#c0392b 10%,var(--card));font-size:.92rem}
   .ol-sel{padding:3px 6px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-size:.8rem}
   .ol-hor{display:grid;grid-template-columns:70px repeat(5,minmax(0,1fr));gap:4px;font-size:.8rem}
   .ol-hor .h{font-weight:800;text-align:center;padding:4px;color:var(--ink-2);font-size:.72rem;text-transform:uppercase}
@@ -278,6 +281,9 @@ function tabOlimpico(root) {
   ({visao:olVisao, trilhas:olTrilhas, calendario:olCalendario, acomp:olAcompOlimp, alunos:olAlunos, aluno:olAluno, medalhei:olMedalheiTab}[olState.sub] || olVisao)(root);
 }
 
+/* régua de inscrições do plano de Emilly: 60 dias, conferir a data oficial; 15, inscrever; 5, último alerta, que vai a Arthur */
+const olRegua = d => d <= 5 ? ['bad', 'Último alerta', 'hl5'] : d <= 15 ? ['warn2', 'Inscrever agora', 'hl'] : d <= 60 ? ['muted', 'Conferir a data', ''] : null;
+
 /* ---------- visão geral ---------- */
 function olVisao(root) {
   const it = OLIMP.itens || [], hoje = olHoje(), time = olAlunosDoTime().filter(st => UNITS.includes(st.unit));
@@ -286,23 +292,26 @@ function olVisao(root) {
   const prazos = comInsc.map(i => ({i, p: olPrazoInsc(i)})).filter(x => x.p && x.p.dias <= 120).sort((a, b) => a.p.fim.localeCompare(b.p.fim));
   root.appendChild(el('h2', {}, 'Time Olímpico Habilis 2027'));
   root.appendChild(el('p', {class:'hint'}, `Preparação para as olimpíadas do conhecimento em ${(OLIMP.trilhas||[]).length} trilhas, com 1 h-aula por semana e professor responsável. Direção de Desempenho: Arthur Lira · Coordenação de Desempenho: Emilly Duarte.`));
+  const pendAte = n => prazos.filter(x => x.p.dias <= n && olInscStatus(x.i) === 'pendente').length;
   const cards = el('div', {class:'cards'});
   cards.innerHTML = `<div class="card"><div class="k">Olimpíadas</div><div class="v">${it.length}</div><div class="d">em ${(OLIMP.trilhas||[]).length} trilhas de preparação</div></div>
     <div class="card" style="border-top-color:#a53692"><div class="k">Alunos no Time</div><div class="v">${time.length}</div><div class="d">${(OLIMP.alunos||[]).filter(a=>a.ativo).length} vínculos aluno–trilha</div></div>
     <div class="card" style="border-top-color:#3fa96b"><div class="k">Inscrições ${OL_ANO} feitas</div><div class="v">${feitas}</div><div class="d">de ${comInsc.length} olimpíadas com inscrição da escola</div></div>
-    <div class="card" style="border-top-color:#d98f12"><div class="k">Inscrições pendentes</div><div class="v">${pend}</div><div class="d">${prazos.filter(x => x.p.dias <= 30 && olInscStatus(x.i) === 'pendente').length} com prazo nos próximos 30 dias</div></div>`;
+    <div class="card" style="border-top-color:#d98f12"><div class="k">Inscrições pendentes</div><div class="v">${pend}</div><div class="d">vencem em 60 dias: ${pendAte(60)} · em 15: ${pendAte(15)} · em 5: ${pendAte(5)}</div></div>`;
   root.appendChild(cards);
+  const ult = prazos.filter(x => x.p.dias <= 5 && olInscStatus(x.i) === 'pendente');
+  if (ult.length) root.appendChild(el('div', {class:'ol-ult'}, `<b>Último alerta de inscrição:</b> ${ult.map(x => `${esc(x.i.sigla)} (${x.p.dias === 0 ? 'vence hoje' : x.p.dias === 1 ? 'falta 1 dia' : 'faltam ' + x.p.dias + ' dias'})`).join(', ')}. O que não sair a tempo vai para Arthur hoje.`));
 
   /* inscrições abertas e prazos próximos */
   const pI = el('div', {class:'panel'});
-  const linhaI = ({i, p}) => { const t = olTrilha(i.trilha_id) || {}; const urg = olInscStatus(i) === 'pendente' && p.dias <= 30;
-    return `<tr class="${urg ? 'hl' : ''}"><td><b>${esc(i.sigla)}</b> <span class="muted" style="font-size:.76rem">· ${esc(t.nome||'')}</span></td>
+  const linhaI = ({i, p}) => { const t = olTrilha(i.trilha_id) || {}; const rg = olInscStatus(i) === 'pendente' ? olRegua(p.dias) : null;
+    return `<tr class="${rg ? rg[2] : ''}"><td><b>${esc(i.sigla)}</b> <span class="muted" style="font-size:.76rem">· ${esc(t.nome||'')}</span></td>
       <td>${p.aberta ? `aberta até <b>${olDataBR(p.fim)}</b>` : `<b>${olDataBR(p.fim)}</b> · ${esc(p.e.titulo)}`}${p.e.confirmado ? '' : ' <span class="ol-chip warn">previsão</span>'}</td>
-      <td class="n">${p.dias === 0 ? '<b>hoje</b>' : p.dias + ' dia' + (p.dias === 1 ? '' : 's')}</td><td>${olInscSel(i)}</td>
+      <td class="n">${p.dias === 0 ? '<b>hoje</b>' : p.dias + ' dia' + (p.dias === 1 ? '' : 's')}${rg ? `<br><span class="ol-chip ${rg[0]}">${rg[1]}</span>` : ''}</td><td>${olInscSel(i)}</td>
       <td>${i.site ? `<a href="${esc(i.site)}" target="_blank" rel="noopener">site ↗</a>` : ''}</td></tr>`; };
   const todas = comInsc.slice().sort((a, b) => { const pa = olPrazoInsc(a), pb = olPrazoInsc(b); return (pa ? pa.fim : '9999').localeCompare(pb ? pb.fim : '9999') || a.sigla.localeCompare(b.sigla); });
   pI.innerHTML = `<h3 style="margin-top:0">Olimpíadas com inscrições abertas ou com prazo nos próximos 4 meses</h3>
-    ${olEditor() ? '<p class="hint" style="margin-top:-4px">Marque cada inscrição como feita assim que ela for concluída. As linhas em amarelo estão pendentes e vencem em até 30 dias.</p>' : ''}
+    ${olEditor() ? '<p class="hint" style="margin-top:-4px">Marque cada inscrição como feita assim que ela for concluída. Pendentes: a 60 dias do prazo, conferir a data no site oficial; a 15, fazer a inscrição (amarelo); a 5, último alerta, que também vai para Arthur (vermelho).</p>' : ''}
     ${prazos.length ? `<table class="ol-tbl"><thead><tr><th>Olimpíada</th><th>Prazo de inscrição</th><th class="n">Faltam</th><th>Situação</th><th></th></tr></thead><tbody>${prazos.map(linhaI).join('')}</tbody></table>` : '<p class="muted">Nenhum prazo de inscrição nos próximos 4 meses.</p>'}
     <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Todas as inscrições de ${OL_ANO} (${feitas} feitas · ${pend} pendentes)</summary>
     <table class="ol-tbl" style="margin-top:8px"><thead><tr><th>Olimpíada</th><th>Trilha</th><th>Próximo prazo</th><th>Situação</th></tr></thead><tbody>
@@ -361,10 +370,10 @@ function olVisao(root) {
   root.appendChild(pC);
 
   /* próximas datas */
-  const lim = new Date(Date.now() + 45 * 864e5).toISOString().slice(0, 10);
+  const lim = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10);
   const prox = (OLIMP.eventos || []).filter(e => (e.data_fim || e.data_ini) >= hoje && e.data_ini <= lim).sort((a, b) => a.data_ini.localeCompare(b.data_ini));
   const p1 = el('div', {class:'panel'});
-  p1.innerHTML = `<h3 style="margin-top:0">Próximas datas (45 dias)</h3>` + (prox.length ? prox.map(e => olEvLinha(e, false)).join('') : '<p class="muted">Nenhum prazo ou prova nos próximos 45 dias.</p>');
+  p1.innerHTML = `<h3 style="margin-top:0">Próximas datas (60 dias)</h3>` + (prox.length ? prox.map(e => olEvLinha(e, false)).join('') : '<p class="muted">Nenhum prazo ou prova nos próximos 60 dias.</p>');
   root.appendChild(p1);
 
   const g = el('div', {class:'ol-grid'});

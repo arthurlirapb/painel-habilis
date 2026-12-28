@@ -347,7 +347,7 @@
 <main id="main"></main>
 <div class="tooltip" id="tooltip"></div>
 <script id="DATA" type="application/json"></script>
-<script src="olimpico.js?v=13"></script>
+<script src="olimpico.js?v=14"></script>
 <script src="avaliacoes.js?v=10"></script>
 <script src="carga.js?v=4"></script>
 <script src="funcionarios.js?v=2"></script>
@@ -1181,18 +1181,34 @@ function clickUpd(k) {
   if (k === 'lize') { if (typeof avModalLize === 'function') avModalLize(); return; }
   if (confirm('Atualizar o Painel Active?\n\n' + FONTES.active.aviso + '\n\nNada roda sem você: em seguida você abre o ActiveSoft e clica no favorito.')) openUpdateModal('active');
 }
+/* ---- rotina de atualização dos planos de trabalho 2027: 8h e 17h30 (Taciana), 15h (Lorenna), em dia útil ----
+   Depois de cada horário, o dado fica pendente até alguém atualizar. Vale o que foi feito até 30 minutos antes. */
+const ROTINA_H = [['17:30', '17h30'], ['15:00', '15h'], ['08:00', '8h']];
+let ROTINA_K = '';
+function ultimaRotina(agora = Date.now()) {
+  const util = iso => { const w = new Date(iso + 'T12:00:00Z').getUTCDay(); return typeof avUtil === 'function' ? avUtil(iso) : w > 0 && w < 6; };
+  let d = new Date(agora - 3 * 36e5).toISOString().slice(0, 10);   /* dia em João Pessoa (UTC-3) */
+  for (let n = 0; n < 60; n++) {
+    if (util(d)) for (const [h, txt] of ROTINA_H) { const t = Date.parse(d + 'T' + h + ':00-03:00'); if (t <= agora) return {t, txt, k: d + h, dia: d.slice(8, 10) + '/' + d.slice(5, 7)}; }
+    d = new Date(Date.parse(d + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+  }
+  return null;
+}
+const dadoVelho = iso => { const r = ultimaRotina(); return !iso || (!!r && Date.parse(iso) < r.t - 30 * 6e4); };
+const rotinaTxt = () => { const r = ultimaRotina(); return r ? 'pendente da atualização das ' + r.txt + ' de ' + r.dia : 'pendente de atualização'; };
 /* ---- data e hora da última atualização de cada fonte (tela inicial) ---- */
 async function preencherSync() {
   const box = $('#homeSync'); if (!box) return;
-  const F = [['Geekie', 'geekieone_all', 'geekie', 24], ['Active', 'activesoft_all', 'active', 24], ['Lize', 'lize', 'lize', 24], ['Medalhei', 'medalhei', 'medalhei', 24]];
+  const F = [['Geekie', 'geekieone_all', 'geekie'], ['Active', 'activesoft_all', 'active'], ['Lize', 'lize', 'lize'], ['Medalhei', 'medalhei', 'medalhei']];
+  ROTINA_K = (ultimaRotina() || {}).k || '';
   const isos = await Promise.all(F.map(([, src]) => src ? retratoDe(src) : Promise.resolve(null)));
   const fm = (iso, src) => !src ? 'em breve' : !iso ? 'sem registro' : new Date(iso).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}) + ' às ' + new Date(iso).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
   const el2 = $('#homeSync'); if (!el2) return;
   const pode = USER && USER.pode_atualizar;
-  el2.innerHTML = F.map(([n, src, act, h], k) => {
-    const velho = !isos[k] || (Date.now() - new Date(isos[k]).getTime()) > h * 36e5;
-    const bt = pode ? `<button class="sy-up${velho ? ' old' : ''}" data-upd="${act}" title="Atualizar ${n}${velho ? ' · pendente de atualização' : ''}">Atualizar</button>` : '';
-    return `<span class="sy"><span><b>${n}</b> ${fm(isos[k], src)}</span>${bt}</span>`;
+  el2.innerHTML = F.map(([n, src, act], k) => {
+    const velho = dadoVelho(isos[k]);
+    const bt = pode ? `<button class="sy-up${velho ? ' old' : ''}" data-upd="${act}" title="Atualizar ${n}${velho ? ' · ' + rotinaTxt() : ''}">Atualizar</button>` : '';
+    return `<span class="sy" title="Rotina de atualização: 8h, 15h e 17h30, em dia útil${velho ? ' · ' + rotinaTxt() : ' · em dia'}"><span><b>${n}</b> ${fm(isos[k], src)}</span>${bt}</span>`;
   }).join('');
   el2.querySelectorAll('.sy-up').forEach(b => b.onclick = () => clickUpd(b.dataset.upd));
 }
@@ -1240,7 +1256,8 @@ function renderHome() {
   });
   const tick = () => { const d = new Date(); const h = $('#clockH'), dd = $('#clockD'); if (!h) { clearInterval(CLOCK_TIMER); return; }
     h.textContent = d.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
-    dd.textContent = d.toLocaleDateString('pt-BR', {weekday: 'long', day: 'numeric', month: 'long'}); };
+    dd.textContent = d.toLocaleDateString('pt-BR', {weekday: 'long', day: 'numeric', month: 'long'});
+    if (((ultimaRotina() || {}).k || '') !== ROTINA_K) preencherSync();   /* chegou um novo horário da rotina */ };
   clearInterval(CLOCK_TIMER); CLOCK_TIMER = setInterval(tick, 15000); tick();
 }
 /* ---- barra do app (telas internas) ---- */
@@ -3067,16 +3084,16 @@ async function marcarRetratos() {
     const dot = $(k==='geekie' ? '#dotGeekie' : '#dotActive');
     const btn = $(k==='geekie' ? '#updGeekieBtn' : '#updActiveBtn');
     if (!dot || !btn) continue;
-    const velho = !iso || (Date.now() - new Date(iso).getTime()) > 24*36e5;
+    const velho = dadoVelho(iso);
     dot.classList.toggle('old', velho);
-    btn.title = f.nome + ' — última atualização ' + desdeTexto(iso) + (velho ? ' · vale atualizar' : '');
+    btn.title = f.nome + ' — última atualização ' + desdeTexto(iso) + (velho ? ' · ' + rotinaTxt() : '');
   }
   const isoM = await retratoDe('medalhei'), dotM = $('#dotMedalhei'), btnM = $('#updMedalheiBtn');
-  if (dotM) { const velho = !isoM || (Date.now() - new Date(isoM).getTime()) > 24*36e5; dotM.classList.toggle('old', velho);
-    if (btnM) btnM.title = 'Medalhei — última atualização ' + desdeTexto(isoM) + (velho ? ' · vale atualizar' : ''); }
+  if (dotM) { const velho = dadoVelho(isoM); dotM.classList.toggle('old', velho);
+    if (btnM) btnM.title = 'Medalhei — última atualização ' + desdeTexto(isoM) + (velho ? ' · ' + rotinaTxt() : ''); }
   const isoL = await retratoDe('lize'), dotL = $('#dotLize'), btnL = $('#updLizeBtn');
-  if (dotL) { const velho = !isoL || (Date.now() - new Date(isoL).getTime()) > 24*36e5; dotL.classList.toggle('old', velho);
-    if (btnL) btnL.title = 'Lize — última atualização ' + desdeTexto(isoL) + (velho ? ' · vale atualizar' : ''); }
+  if (dotL) { const velho = dadoVelho(isoL); dotL.classList.toggle('old', velho);
+    if (btnL) btnL.title = 'Lize — última atualização ' + desdeTexto(isoL) + (velho ? ' · ' + rotinaTxt() : ''); }
 }
 
 function openUpdateModal(chave) {
