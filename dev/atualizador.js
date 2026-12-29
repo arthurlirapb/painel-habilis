@@ -3,8 +3,10 @@
    Ano letivo em ANO. Turmas, alunos, fases e disciplinas são descobertos no ActiveSoft (nada fixo por ano). */
 (function () {
   'use strict';
-  var ANO = 2027, TRI = {default: ['2027-04-25', '2027-08-29'], '3ª série': ['2027-04-11', '2027-06-20']}, INICIO = '2027-01-18', SB = 'https://lnwkkomjfidfqqsxtznd.supabase.co', K = '__ANON__', TK = '__TOKEN__';
+  var ANO = 2027, TRI = {default: ['2027-04-25', '2027-08-29'], '3ª série': ['2027-04-11', '2027-06-20']}, INICIO = '2027-01-18', SB = 'https://lnwkkomjfidfqqsxtznd.supabase.co', K = '__ANON__', TK = '';
   if (window.__habilisRodando) { alert('A atualizacao ja esta rodando nesta aba.'); return; }
+  TK = (prompt('Cole o código gerado no Painel (botão Atualizar):') || '').trim();
+  if (!TK) return;
   window.__habilisRodando = true;
   var box = document.createElement('div');
   box.setAttribute('style', 'position:fixed;right:16px;bottom:16px;z-index:2147483647;width:330px;max-width:calc(100vw - 32px);background:#11161d;color:#e7edf5;font:13px/1.45 system-ui,sans-serif;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.45);overflow:hidden');
@@ -22,15 +24,15 @@
   function cab(x) { return Object.assign({apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json'}, x || {}); }
   async function rpc(fn, a) { var r = await fetch(SB + '/rest/v1/rpc/' + fn, {method: 'POST', headers: cab(), body: JSON.stringify(a)}), t = await r.text(), j = null; try { j = JSON.parse(t); } catch (e) {} if (!r.ok) throw new Error((j && j.message) || fn + ': ' + t.slice(0, 160)); return j; }
   async function envia(src, linhas, de, larg) {
-    await rpc('habilis_preparar_staging', {p_source: src, p_token: TK});
+    await rpc('atualizacao_preparar', {p_source: src, p_codigo: TK});
     for (var i = 0; i < linhas.length; i++) {
       var ok = false;
-      for (var t = 0; t < 3 && !ok; t++) { try { ok = (await fetch(SB + '/rest/v1/habilis_staging', {method: 'POST', headers: cab({Prefer: 'return=minimal'}), body: JSON.stringify({source: src, chunk_key: linhas[i][0], payload: linhas[i][1]})})).ok; } catch (e) {} if (!ok) await espera(1000); }
+      for (var t = 0; t < 3 && !ok; t++) { try { await rpc('atualizacao_enviar', {p_source: src, p_codigo: TK, p_key: linhas[i][0], p_payload: linhas[i][1]}); ok = true; } catch (e) { if (/Código/.test(e.message)) throw e; } if (!ok) await espera(1000); }
       if (!ok) throw new Error('falha ao enviar ' + linhas[i][0]);
       bar(de + larg * (i + 1) / linhas.length);
     }
-    fase('Criptografando…');
-    var r = await rpc('habilis_promover_retrato', {p_source: src, p_data: hoje(), p_token: TK});
+    fase('Publicando…');
+    var r = await rpc('atualizacao_publicar', {p_source: src, p_codigo: TK, p_data: hoje()});
     log('Retrato de ' + (r.extraido_em || hoje()) + ' gravado (' + r.chunks + ' blocos).');
     if (falhas.length) log('Avisos: ' + falhas.length + ' consultas falharam.');
   }
@@ -169,5 +171,5 @@
   if (!f) { fim(false, 'Abra o GeekieOne ou o ActiveSoft primeiro.'); log('Este favorito só funciona dentro de one.geekie.com.br ou siga02.activesoft.com.br.'); return; }
   /* antes da troca de ano o Painel ainda guarda o ano anterior: não lê nem grava nada até a troca ser liberada (habilis_ano_liberado) */
   fase('Conferindo o Painel…');
-  rpc('habilis_ano_liberado', {}).then(function (n) { if (!(n >= ANO)) throw new Error('O Painel ainda está em ' + n + '. Este favorito é de ' + ANO + ' e só funciona depois da troca de ano. Nada foi lido nem gravado.'); return f(); }).catch(function (e) { fim(false, 'Não deu certo.'); log(String(e && e.message ? e.message : e).slice(0, 300)); });
+  rpc('habilis_ano_liberado', {}).then(function (n) { if (!(n >= ANO)) throw new Error('O Painel ainda está em ' + n + '. Este favorito é de ' + ANO + ' e só funciona depois da troca de ano. Nada foi lido nem gravado.'); return rpc('atualizacao_conferir', {p_source: f === geekie ? 'geekieone_all' : 'activesoft_all', p_codigo: TK}); }).then(function () { return f(); }).catch(function (e) { fim(false, 'Não deu certo.'); log(String(e && e.message ? e.message : e).slice(0, 300)); });
 })();

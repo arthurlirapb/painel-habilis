@@ -1,7 +1,8 @@
 (function(){'use strict';
-var SB='https://lnwkkomjfidfqqsxtznd.supabase.co',K='__ANON__',T='__TOKEN__';
+var SB='https://lnwkkomjfidfqqsxtznd.supabase.co',K='__ANON__',T='';
 if(!/medalhei\.com$/i.test(location.hostname)){alert('Este favorito funciona dentro do Medalhei Escolas (escolas.medalhei.com). Abra o Medalhei Escolas logado e clique de novo.');return;}
 if(window.__habMedRodando){alert('A atualização já está rodando nesta aba.');return;}
+T=(prompt('Cole o código gerado no Painel (botão Atualizar):')||'').trim();if(!T)return;
 window.__habMedRodando=true;
 var box=document.createElement('div');
 box.setAttribute('style','position:fixed;right:16px;bottom:16px;z-index:2147483647;width:330px;background:#11161d;color:#e7edf5;font:13px/1.45 system-ui,sans-serif;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.45);overflow:hidden');
@@ -16,11 +17,12 @@ function hoje(){return new Date(Date.now()-108e5).toISOString().slice(0,10);}
 async function api(p){var last=null;for(var i=0;i<3;i++){try{var r=await fetch('https://api.medalhei.com/schools/'+p,{credentials:'include'});if(r.ok)return await r.json();last='HTTP '+r.status;if(r.status===401||r.status===403)break;}catch(e){last=String(e).slice(0,80);}await sleep(700*(i+1));}throw new Error(last||'falha');}
 function hdr(x){var h={apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'};for(var k in x||{})h[k]=x[k];return h;}
 async function rpcSB(fn,args){var r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:hdr(),body:JSON.stringify(args)});var t=await r.text();if(!r.ok)throw new Error(fn+': '+t.slice(0,160));try{return JSON.parse(t);}catch(e){return t;}}
-async function up(row){for(var i=0;i<3;i++){try{var r=await fetch(SB+'/rest/v1/habilis_staging',{method:'POST',headers:hdr({Prefer:'return=minimal'}),body:JSON.stringify(row)});if(r.ok)return;}catch(e){}await sleep(1000);}throw new Error('falha ao enviar '+row.chunk_key);}
+async function up(row){for(var i=0;i<3;i++){try{await rpcSB('atualizacao_enviar',{p_source:'medalhei',p_codigo:T,p_key:row.chunk_key,p_payload:row.payload});return;}catch(e){if(/Código/.test(e.message))throw e;}await sleep(1000);}throw new Error('falha ao enviar '+row.chunk_key);}
 function porMes(data){var out={};Object.keys(data||{}).forEach(function(area){var m={};Object.keys(data[area]||{}).forEach(function(d){var k=d.slice(0,7);m[k]=(m[k]||0)+(+data[area][d]||0);});out[area]=m;});return out;}
 async function pool(items,n,fn){var i=0;await Promise.all(Array.from({length:n},async function(){while(i<items.length){var idx=i++;try{await fn(items[idx]);}catch(e){erros.push(String(e&&e.message||e).slice(0,100));}}}));}
 var erros=[];
 (async function(){
+  await rpcSB('atualizacao_conferir',{p_source:'medalhei',p_codigo:T});
   fase('Conferindo a sessão do Medalhei Escolas…');bar(3);
   var ESC=163;
   var lista=[],pag=1,tot=1;
@@ -39,11 +41,11 @@ var erros=[];
   });
   var acertos=await api('users/correct-questions/?period=year&school='+ESC).catch(function(){return null;});
   fase('Enviando para o painel…');bar(88);
-  await rpcSB('habilis_preparar_staging',{p_source:'medalhei',p_token:T});
+  await rpcSB('atualizacao_preparar',{p_source:'medalhei',p_codigo:T});
   var partes=[],cur=[],len=2;alunos.forEach(function(a){var s=JSON.stringify(a).length+1;if(len+s>170000&&cur.length){partes.push(cur);cur=[];len=2;}cur.push(a);len+=s;});if(cur.length)partes.push(cur);
   for(var i=0;i<partes.length;i++){await up({source:'medalhei',chunk_key:i?('m_v1_'+i):'m_v1',payload:i?{alunos:partes[i]}:{extraido_em:hoje(),escola:ESC,acertos_escola:acertos&&acertos.data||null,alunos:partes[i]}});}
-  fase('Criptografando…');bar(95);
-  var res=await rpcSB('habilis_promover_retrato',{p_source:'medalhei',p_data:hoje(),p_token:T});
+  fase('Publicando…');bar(95);
+  var res=await rpcSB('atualizacao_publicar',{p_source:'medalhei',p_codigo:T,p_data:hoje()});
   log('Retrato de '+(res.extraido_em||hoje())+' gravado ('+res.chunks+' bloco(s)).');
   if(erros.length)log('Avisos: '+erros.length+' consultas falharam.');
   fim(true,'Medalhei atualizado: '+alunos.length+' alunos.');
