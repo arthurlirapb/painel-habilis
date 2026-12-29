@@ -357,6 +357,7 @@
 <script src="apoio.js?v=2"></script>
 <script src="boletos.js?v=1"></script>
 <script src="contas.js?v=1"></script>
+<script src="inadimplencia.js?v=1"></script>
 <script src="faltas.js?v=3"></script>
 <script src="comercial.js?v=1"></script>
 <script src="acompanhamento.js?v=1"></script>
@@ -1098,6 +1099,7 @@ const ICON = {
   calendario: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><rect x="7" y="12.5" width="3.5" height="3.5" rx=".6"/>',
   horarios: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
   apoio: '<path d="M3 8.500l9-4 9 4-9 4z"/><path d="M7 10.500v4.500c0 1.500 2.200 2.800 5 2.800s5-1.300 5-2.800v-4.500"/><path d="M21 8.500v5.500"/>',
+  inadimplencia: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.500l3.500 2"/><path d="M4 20l16-16" opacity=".55"/>',
   contas: '<path d="M5 3h14v18l-2.300-1.600L14.300 21 12 19.400 9.700 21l-2.400-1.600L5 21z"/><path d="M8.500 8v5M11 8v5M13 8v5M15.500 8v5M8.500 16h7"/>',
   faltas: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.6 3.1-5.5 6-5.5 1.6 0 3 .6 4 1.6"/><rect x="14" y="13" width="7.5" height="8" rx="1.5"/><path d="M16 12v2M19.500 12v2M16 17.500l1.300 1.300 2.400-2.600"/>',
   carga: '<rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><circle cx="16.5" cy="14.5" r="1.6"/><path d="M6 14.5h5"/>',
@@ -1143,6 +1145,7 @@ const TABS = [
   {id:'funcionarios', label:'Folha de Funcionários', color:C.teal},
   {id:'apoio',       label:'Folha de Assessores e Monitores', color:C.amb},
   {id:'contas',      label:'Contas a Pagar', color:C.verm},
+  {id:'inadimplencia', label:'Inadimplência', color:C.verm},
   {id:'faltas',      label:'Faltas e Aulas Extras', color:C.mag},
   {id:'acompanhamento', label:'Acompanhamento de Aulas', color:C.teal},
   {id:'assessores',  label:'Seleção de Assessores', color:C.mag},
@@ -3009,13 +3012,13 @@ function render() {
   if (!USER) return;
   if (state.tab==='home') { renderHome(); return; }
   hideScreens(); renderTabs(); renderFilters();
-  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico' || state.tab==='avaliacoes' || state.tab==='carga' || state.tab==='funcionarios' || state.tab==='acompanhamento' || state.tab==='assessores' || ['laboratorio', 'atestados', 'assessoria', 'faltas', 'apoio', 'contas', 'crm_bessa', 'crm_sul'].includes(state.tab)) ? 'none' : '';
+  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico' || state.tab==='avaliacoes' || state.tab==='carga' || state.tab==='funcionarios' || state.tab==='acompanhamento' || state.tab==='assessores' || ['laboratorio', 'atestados', 'assessoria', 'faltas', 'apoio', 'contas', 'inadimplencia', 'crm_bessa', 'crm_sul'].includes(state.tab)) ? 'none' : '';
   const main = $('#main'); main.innerHTML='';
   const sec = el('section',{class:'tab active', style:'display:block'});
   const vazio = semDados(state.tab);
   try {
     if (vazio) telaVazia(sec, vazio); else ({visao:tabVisao, notas:tabNotas, desempenho:tabDesempenho, engajamento:tabEngajamento,
-      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico, avaliacoes:tabAvaliacoes, carga:tabCarga, funcionarios:tabFuncionarios, faltas:tabFaltas, apoio:tabApoio, contas:tabContas, acompanhamento:tabAcompanhamento, assessores:tabAssessores, laboratorio:tabLaboratorio, atestados:tabAtestados, assessoria:tabAssessoria, crm_bessa:tabCrm, crm_sul:tabCrm}[state.tab])(sec);
+      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico, avaliacoes:tabAvaliacoes, carga:tabCarga, funcionarios:tabFuncionarios, faltas:tabFaltas, apoio:tabApoio, contas:tabContas, inadimplencia:tabInadimplencia, acompanhamento:tabAcompanhamento, assessores:tabAssessores, laboratorio:tabLaboratorio, atestados:tabAtestados, assessoria:tabAssessoria, crm_bessa:tabCrm, crm_sul:tabCrm}[state.tab])(sec);
   } catch (e) { sec.appendChild(el('div',{class:'notice'}, 'Erro ao montar a aba: '+esc(String(e)))); console.error(e); }
   main.appendChild(sec);
   bindTips(main);
@@ -3158,7 +3161,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-29-0830';
+const BUILD = '2026-12-29-0900';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);
