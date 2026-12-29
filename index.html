@@ -1143,7 +1143,7 @@ const TABS = [
   {id:'avaliacoes',  label:'Esteira de Avaliações',          color:C.teal},
   {id:'carga',       label:'Folha de Professores',  color:C.teal},
   {id:'funcionarios', label:'Folha de Funcionários', color:C.teal},
-  {id:'apoio',       label:'Folha de Assessores e Monitores', color:C.amb},
+  {id:'apoio',       label:'Folha de Assessores e Monitores', color:C.teal},
   {id:'contas',      label:'Contas a Pagar', color:C.verm},
   {id:'inadimplencia', label:'Inadimplência', color:C.verm},
   {id:'faltas',      label:'Faltas e Aulas Extras', color:C.mag},
@@ -3161,10 +3161,10 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-29-0900';
+const BUILD = '2026-12-29-0915';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
-  const m = t.match(/const BUILD = '([^']+)'/);
+  const m = t.match(/const BUILD = '2026-12-29-0915']+)'/);
   if (m && m[1] !== BUILD && sessionStorage.getItem('habilisBuild') !== m[1]) { sessionStorage.setItem('habilisBuild', m[1]); location.reload(); }
 } catch (e) {} })();
 (async () => {
