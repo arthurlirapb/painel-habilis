@@ -1201,11 +1201,13 @@ async function preencherSync() {
 let CLOCK_TIMER = null;
 function renderHome() {
   const u = USER;
+  /* linha Financeiro: só Tesouraria e sócios (Arthur, Max, Thiago e Diego). Para a Supervisão, Faltas fica em Desempenho */
+  const soFin = (u.apps || []).includes('carga');
   const LINHAS = [
     ['Geral', ['visao', 'calendario', 'horarios', 'raiox']],
     ['Coordenação', ['busca', 'desempenho', 'engajamento', 'presenca', 'atestados', 'ocorrencias', 'trimestral']],
-    ['Desempenho', ['professores', 'avaliacoes', 'acompanhamento', 'laboratorio', 'notas', 'aq', 'recuperacao', 'assessoria', 'assessores', 'olimpico']],
-    ['Financeiro', ['carga', 'funcionarios', 'apoio', 'faltas', 'contas']],
+    ['Desempenho', ['professores', 'avaliacoes', 'acompanhamento', 'laboratorio', 'notas', 'aq', 'recuperacao', 'assessoria', 'assessores', 'olimpico'].concat(soFin ? [] : ['faltas'])],
+    ['Financeiro', soFin ? ['carga', 'funcionarios', 'apoio', 'faltas', 'contas', 'inadimplencia'] : []],
     ['Comercial', ['crm_bessa', 'crm_sul']],
     ['Administrador', ['cadastro']]];
   const SOON = {};
@@ -3156,7 +3158,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-29-0800';
+const BUILD = '2026-12-29-0830';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);
