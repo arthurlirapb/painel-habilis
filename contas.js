@@ -7,7 +7,7 @@
    Banco: cp_fornecedores, cp_contas, nt_feitos; arquivos no bucket privado
    "financeiro" (migração v21_contas_a_pagar).
    ===================================================================== */
-const CTP_CAT = ['Aluguel', 'Água', 'Energia', 'Internet e telefone', 'Impostos e taxas', 'Material didático', 'Sistemas', 'Contabilidade e jurídico', 'Marketing', 'Limpeza e materiais', 'Manutenção', 'Outros'];
+const CTP_CAT = ['Aluguel', 'Água', 'Energia', 'Internet e telefone', 'Impostos e taxas', 'Material didático', 'Sistemas', 'Contabilidade e jurídico', 'Marketing', 'Limpeza e materiais', 'Manutenção', 'Encargos da folha', 'Tarifas bancárias', 'Empréstimos', 'Pró-labore', 'Outros'];
 const CTP_FORMA = {boleto: 'Boleto', pix: 'Pix ou transferência', debito: 'Débito automático'}, CTP_AVISO = 10;
 const ctpNovo = () => ({nome:'', categoria:'', bessa:false, sul:false, fixo:true, valor:'', forma:'boleto', chave:'', rep:'mes', dia:'', unica:'', de:+fiMesAtual().slice(5), ate:12, obs:''});
 let CTP = null, CTP_ERR = '', CTP_P = null;
@@ -87,7 +87,7 @@ function ctpLinha(r, us, ed) {
       <label class="fp-pdf">Comprovante (PDF, PNG ou JPG, até 8 MB)<input id="cpPa" type="file" accept="application/pdf,image/png,image/jpeg"></label>${ctpState.pag.arq ? `<p class="cg-nota">Escolhido: <b>${esc(ctpState.pag.arq.name)}</b></p>` : ''}<div class="cp-ac"><button class="cg-btn fp-go" data-ac="psalvar"${ctpState.env ? ' disabled' : ''}>Confirmar pagamento</button><button class="cg-btn" data-ac="fechar">Cancelar</button></div></div>`;
   return `<article class="panel cp-it st-${r.st}" data-f="${f.id}"><div class="cp-top"><div><b>${esc(f.nome)}</b><small>${esc(f.categoria)} · ${ctpUn(f)} · ${CTP_FORMA[f.forma]}${f.obs ? ' · ' + esc(f.obs) : ''}</small></div><div class="cp-v"><b>${r.valor == null ? 'valor a informar' : fiBRL(r.valor)}</b>${r.est && r.valor != null ? '<small>valor previsto</small>' : ''}${dir && r.valor != null ? `<small>${fiBRL(ctpParte(r, us))} desta unidade</small>` : ''}</div><div class="cp-q"><span class="badge ${S[0]}">${S[1]}</span><small>vence ${ctpBr(r.venc)} · ${quando}</small></div></div>
     ${!r.pago && c.linha ? cod('Código de barras', c.linha, 'linha') : ''}${!r.pago && c.pix ? cod('Pix copia e cola', c.pix, 'pix') : ''}${!r.pago && f.forma === 'pix' && f.chave ? cod('Chave Pix ou conta', f.chave, 'chave') : ''}
-    ${form || `<div class="cp-ac">${pend && f.forma !== 'debito' ? `<button class="cg-btn${r.cod ? '' : ' cp-pri'}" data-ac="boleto">${c.boleto || c.linha || c.pix ? 'Trocar boleto' : f.forma === 'pix' ? 'Lançar cobrança em PDF' : 'Inserir boleto'}</button>` : ''}${pend ? `<button class="cg-btn${r.cod ? ' cp-pri' : ''}" data-ac="pagar">Marcar como paga</button>` : ''}${c.boleto ? '<button class="cg-btn" data-ac="verb">Ver boleto</button>' : ''}${c.comp ? '<button class="cg-btn" data-ac="verc">Ver comprovante</button>' : ''}${r.pago && ed ? '<button class="cg-btn" data-ac="desfazer">Desfazer pagamento</button>' : ''}</div>`}</article>`;
+    ${form || `<div class="cp-ac">${pend && f.forma !== 'debito' ? `<button class="cg-btn${r.cod ? '' : ' cp-pri'}" data-ac="boleto">${c.boleto || c.linha || c.pix ? 'Trocar boleto' : f.forma === 'pix' ? 'Lançar cobrança em PDF' : 'Inserir boleto'}</button>` : ''}${pend ? `<button class="cg-btn${r.cod ? ' cp-pri' : ''}" data-ac="pagar">Marcar como paga</button>` : ''}${c.boleto ? '<button class="cg-btn" data-ac="verb">Ver boleto</button>' : ''}${c.comp ? '<button class="cg-btn" data-ac="verc">Ver comprovante</button>' : ''}${r.pago && !c.comp ? '<small class="muted">Pagamento lido no extrato</small>' : ''}${r.pago && ed && c.comp ? '<button class="cg-btn" data-ac="desfazer">Desfazer pagamento</button>' : ''}</div>`}</article>`;
 }
 function ctpLigaIt(it, r) {
   const $w = s => it.querySelector(s), X = ctpState.lido, fecha = () => Object.assign(ctpState, {abre: null, lido: null, col: '', pag: {}});
@@ -158,13 +158,14 @@ function ntLista() {
   if (n.supervisao && FI_MES.includes(h.slice(0, 7)) && typeof avUtil === 'function' && avUtil(h) && h >= '2027-01-18') { const k = `professores|${h}|${USER.login}`; if (!F[k]) L.push(['Supervisão', 1, 'Confirmar os professores do dia', 'Se alguém faltou ou foi substituído, lance em Faltas e Aulas Extras', 'faltas', null, k]); }
   if (n.at_aplicar) L.push(['Supervisão', 1, pl(n.at_aplicar, 'Aplicar 1 atestado', 'Aplicar # atestados'), 'Encaminhados pela coordenação', 'atestados']);
   if (n.at_encaminhar) L.push(['Coordenação', 2, pl(n.at_encaminhar, 'Encaminhar 1 atestado à supervisão', 'Encaminhar # atestados à supervisão'), 'Registrados e ainda não enviados', 'atestados']);
+  if (typeof scAvisos === 'function') L.push(...scAvisos());
   return L.sort((a, b) => a[1] - b[1]);
 }
-async function ntCarregar() { const p = [rpc('nt_dados').then(r => { NT = r; }).catch(() => {})]; if (APPS.some(a => a.id === 'contas')) p.push(ctpCarregar(true)); await Promise.all(p); }
+async function ntCarregar() { const p = [rpc('nt_dados').then(r => { NT = r; }).catch(() => {})]; if (APPS.some(a => a.id === 'contas')) p.push(ctpCarregar(true)); if (['arthur', 'max'].includes(USER.login) && APPS.some(a => a.id === 'socios')) p.push(scTudo(true).catch(() => {})); await Promise.all(p); }
 /* desenha as abas da tela inicial; os apps ficam em .home-rows */
 function ntHome(s) {
   const rows = s.querySelector('.home-rows'), bar = el('div', {class: 'nt-abas', role: 'tablist'}), box = el('div', {class: 'nt-box'}); rows.before(bar, box);
-  const des = () => { if (!bar.isConnected) return; const L = ntLista(), nt = ntState.aba === 'nt', S = ['Financeiro', 'Supervisão', 'Coordenação'].filter(x => L.some(y => y[0] === x)), U = [['Atrasado', '#ff6b6b'], ['Hoje', '#fbb030'], ['Em breve', '#7fc3ca']];
+  const des = () => { if (!bar.isConnected) return; const L = ntLista(), nt = ntState.aba === 'nt', S = ['Sócios', 'Financeiro', 'Supervisão', 'Coordenação'].filter(x => L.some(y => y[0] === x)), U = [['Atrasado', '#ff6b6b'], ['Hoje', '#fbb030'], ['Em breve', '#7fc3ca']];
     bar.innerHTML = `<button role="tab" aria-selected="${!nt}" data-k="apps">Aplicativos</button><button role="tab" aria-selected="${nt}" data-k="nt">Notificações${L.length ? `<b>${L.length}</b>` : ''}</button>`; rows.style.display = nt ? 'none' : ''; box.style.display = nt ? '' : 'none';
     box.innerHTML = !NT ? '<p class="nt-v">Carregando…</p>' : S.map(x => `<section><h2>${x}</h2>${L.map((y, i) => y[0] !== x ? '' : `<div class="nt-i"><i style="background:${U[y[1]][1]}"></i><div><strong>${esc(y[2])}</strong><span>${U[y[1]][0]} · ${esc(y[3])}</span></div>${y[6] ? `<button data-f="${i}">Marcar como feito</button>` : ''}<button data-i="${i}">Abrir</button></div>`).join('')}</section>`).join('') || '<p class="nt-v">Tudo em dia. Nada pendente para hoje.</p>';
     bar.onclick = e => { const b = e.target.closest('button'); if (b) { ntState.aba = b.dataset.k; des(); } };

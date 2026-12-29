@@ -21,6 +21,7 @@
   function fim(ok, t) { window.__habilisRodando = true; fase(t); B.style.background = ok ? '#3fa96b' : '#d64545'; bar(100); window.__habilisRodando = false; if (ok) setTimeout(function () { box.remove(); }, 60000); }
   function espera(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function num(v) { var n = typeof v === 'number' ? v : parseFloat(String(v == null ? '' : v).replace(/^(\d{1,3}(\.\d{3})*),(\d+)$/, function (a) { return a.replace(/\./g, '').replace(',', '.'); })); return isFinite(n) ? n : null; }
+  function serv(x) { return (x.servicos || []).map(function (z) { return ((z.nome_servico || '') + ' ' + String(z.parcela || '').trim()).trim(); }).join(' + '); }
   function reais(v) { return v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'}); }
   async function rpc(fn, a) { var r = await fetch(SB + '/rest/v1/rpc/' + fn, {method: 'POST', headers: {apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json'}, body: JSON.stringify(a)}), t = await r.text(), j = null; try { j = JSON.parse(t); } catch (e) {} if (!r.ok) throw new Error((j && j.message) || fn + ': ' + t.slice(0, 160)); return j; }
   async function J(u) { var ult = ''; for (var t = 0; t < 4; t++) { try { var r = await fetch(u, {credentials: 'include', headers: {Accept: 'application/json'}}); if (r.status === 401 || r.status === 403) throw new Error('SESSAO'); if (r.ok && /json/.test(r.headers.get('content-type') || '')) return await r.json(); ult = 'http ' + r.status; } catch (e) { if (e.message === 'SESSAO') throw new Error('O ActiveSoft não aceitou a consulta. Entre de novo e confira se o seu usuário vê o financeiro.'); ult = String(e).slice(0, 60); } await espera(900 * (t + 1)); } throw new Error('O ActiveSoft não respondeu (' + ult + ') em ' + u.split('?')[0]); }
@@ -40,7 +41,7 @@
         if (!v || (!v.u && un) || (un && esc && !v.e)) a.t[ano] = {u: un, s: t.serie_nome || t.nome, st: x.situacao_aluno_turma_nome || '', e: esc}; });
       bar(3 + 17 * ++k / tur.length);
     });
-    var ids = Object.keys(AL), T = [], n = 0, semValor = 0, antes = 0;
+    var ids = Object.keys(AL), T = [], G = [], VK = {}, campos = null, n = 0, semValor = 0, pagoZero = 0, antes = 0;
     log(ids.length + ' alunos em ' + tur.length + ' turmas.');
     if (ids.length < 200) throw new Error('Só ' + ids.length + ' alunos encontrados. Nada foi gravado.');
     await pool(ids, 6, async function (id) {
@@ -48,16 +49,17 @@
       l.forEach(function (x) {
         if (x.id_aluno != null && String(x.id_aluno) !== String(id)) throw new Error('O ActiveSoft mudou o filtro dos títulos. Nada foi gravado.');
         if (!('situacao_titulo_cobranca' in x) || !('valor_a_receber' in x) || !('data_vencimento' in x)) throw new Error('O ActiveSoft mudou os campos dos títulos. Nada foi gravado.');
-        var s = String(x.situacao_titulo_cobranca || '').toUpperCase(), v = String(x.data_vencimento || '').slice(0, 10); if (s === 'LIQ' || s === 'CAN' || !/^\d{4}-\d\d-\d\d$/.test(v) || v >= hoje) return;
+        var s = String(x.situacao_titulo_cobranca || '').toUpperCase(), pg = String(x.data_pagamento || '').slice(0, 10); if (s === 'LIQ' && pg >= '2026-12-01') { if (!campos) campos = Object.keys(x); var w = num(x.valor_recebido); if (w > 0) { var z0 = a.t[pg.slice(0, 4)] || a.t['2027'] || a.t['2026'] || {}, kk = x.id != null ? 't' + x.id : [id, x.data_vencimento, x.valor_servico, pg].join('|'); VK[kk] = (VK[kk] || 0) + 1; G.push({k: kk + (VK[kk] > 1 ? '#' + VK[kk] : ''), a: +id, n: a.n || x.nome_aluno || 'Sem nome', r: x.responsavel || '', u: z0.u || (a.t['2026'] || {}).u || (a.t['2027'] || {}).u || null, d: pg, v: w, sv: serv(x)}); } else pagoZero++; } var v = String(x.data_vencimento || '').slice(0, 10); if (s === 'LIQ' || s === 'CAN' || !/^\d{4}-\d\d-\d\d$/.test(v) || v >= hoje) return;
         var j = num(x.valor_a_receber), o = num(x.valor_servico); if (!(j > 0)) { semValor++; return; } if (v < ANOS[0]) antes++;
         var y = a.t[v.slice(0, 4)] || a.t['2026'] || a.t['2027'] || {};
-        T.push({a: +id, m: a.m == null ? '' : String(a.m), n: a.n || x.nome_aluno || 'Sem nome', r: x.responsavel || '', u: y.u || (a.t['2027'] || {}).u || (a.t['2026'] || {}).u || null, s: y.s || '', st: y.st || '', v: v, sv: (x.servicos || []).map(function (z) { return ((z.nome_servico || '') + ' ' + String(z.parcela || '').trim()).trim(); }).join(' + '), o: o == null ? j : o, j: j});
+        T.push({a: +id, m: a.m == null ? '' : String(a.m), n: a.n || x.nome_aluno || 'Sem nome', r: x.responsavel || '', u: y.u || (a.t['2027'] || {}).u || (a.t['2026'] || {}).u || null, s: y.s || '', st: y.st || '', v: v, sv: serv(x), o: o == null ? j : o, j: j});
       });
       n++; bar(20 + 72 * n / ids.length); if (n % 10 === 0 || n === ids.length) fase('Lendo os títulos… ' + n + '/' + ids.length);
     });
-    fase('Gravando no Painel…'); var r = await rpc('in_enviar', {p_codigo: TK, p: {alunos: ids.length, titulos: T}});
+    fase('Gravando no Painel…'); var r = await rpc('in_enviar', {p_codigo: TK, p: {alunos: ids.length, titulos: T, pagos: G, campos: campos}});
     var tot = {}; T.forEach(function (x) { var a = x.v.slice(0, 4); tot[a] = (tot[a] || 0) + x.j; }); Object.keys(tot).sort().forEach(function (a) { log(a + ': ' + reais(tot[a])); });
     if (semValor) log('Títulos em aberto sem valor a receber, deixados de fora: ' + semValor);
+    log('Pagamentos recebidos desde dezembro: ' + G.length + ' (' + reais(G.reduce(function (s, x) { return s + x.v; }, 0)) + ')'); if (pagoZero) log('Pagos com valor zero, deixados de fora: ' + pagoZero);
     log('Pode voltar para o Painel.'); fim(true, 'Pronto: ' + r.parcelas + ' parcelas em atraso.');
   })().catch(function (e) { fim(false, 'Não deu certo. Nada foi gravado.'); log(String(e && e.message ? e.message : e).slice(0, 300)); });
 })();
