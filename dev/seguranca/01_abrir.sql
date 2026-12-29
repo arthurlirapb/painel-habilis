@@ -12,7 +12,7 @@ create or replace function public.pn_geral() returns public.painel_usuarios lang
 declare r public.painel_usuarios := public.pn_user();
 begin
   if r.id is null then raise exception 'acesso negado'; end if;
-  if r.papel in ('assessor','tesouraria') then raise exception 'perfil sem acesso aos dados gerais'; end if;
+  if r.papel in ('assessor','tesouraria','comercial') then raise exception 'perfil sem acesso aos dados gerais'; end if;
   -- papel de unidade sem unidade definida: recusa em vez de liberar tudo
   if r.unidade is null and r.papel in ('coordenacao','aux_supervisao') then raise exception 'usuário sem unidade definida'; end if;
   return r;

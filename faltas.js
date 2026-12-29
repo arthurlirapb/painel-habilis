@@ -80,7 +80,7 @@ function fpFormApoio(c, seg, liga) {
 }
 const FP_TIPOS = [['falta', 'O professor faltou'], ['extra', 'O professor deu aula extra'], ['apoio', 'Assessor, monitor ou laboratório faltou']];
 const FP_SEMPDF = 'Anexe o atestado em PDF. Se ele ainda não chegou, marque Não e anexe depois em Lançamentos.';
-const fpCampoPdf = () => FP.drive ? `<label class="fp-pdf">Atestado em PDF, até 8 MB <input id="fpPdf" type="file" accept="application/pdf,.pdf"></label>${fpState.f.pdf ? `<p class="cg-nota">Escolhido: <b>${esc(fpState.f.pdf.name)}</b></p>` : ''}` : '<div class="cg-aviso">O Google Drive não está ligado. Arthur liga na aba Google Drive do app Assessoria.</div>';
+const fpCampoPdf = () => FP.drive ? `<label class="fp-pdf">Atestado em PDF, até 8 MB <input id="fpPdf" type="file" accept="application/pdf,.pdf"></label>${fpState.f.pdf ? `<p class="cg-nota">Escolhido: <b>${esc(fpState.f.pdf.name)}</b></p>` : ''}` : '<div class="cg-aviso">O envio de PDF está indisponível no momento. Registre a falta e anexe depois.</div>';
 function fpForm(c) {
   const f = fpState.f, X = fpEscolha(), falta = f.tipo === 'falta', P = CG_DATA.professores.map(p => p.nome).sort((a, b) => a.localeCompare(b, 'pt'));
   const daU = P.filter(n => { const p = CG_DATA.professores.find(x => x.nome === n); return X.u && p.sem[X.u] > 0; });

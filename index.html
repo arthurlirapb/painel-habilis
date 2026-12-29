@@ -354,13 +354,14 @@
 <script src="financeiro.js?v=3"></script>
 <script src="carga.js?v=6"></script>
 <script src="funcionarios.js?v=4"></script>
-<script src="apoio.js?v=1"></script>
-<script src="faltas.js?v=2"></script>
+<script src="apoio.js?v=2"></script>
+<script src="faltas.js?v=3"></script>
+<script src="comercial.js?v=1"></script>
 <script src="acompanhamento.js?v=1"></script>
 <script src="selecao.js?v=1"></script>
-<script src="redacao.js?v=7"></script>
+<script src="redacao.js?v=8"></script>
 <script src="cronograma-pdf.js?v=2"></script>
-<script src="assessoria.js?v=5"></script>
+<script src="assessoria.js?v=6"></script>
 <script>
 "use strict";
 /* ============ carga de dados: embutida (arquivo local) ou remota (Supabase) ============ */
@@ -655,7 +656,7 @@ function aplicarPerfil() {
   }
   if (!APPS.some(a => a.id === state.tab)) state.tab = 'home';
 }
-const restrito = () => !!USER && ['assessor', 'tesouraria'].includes(USER.papel);
+const restrito = () => !!USER && ['assessor', 'tesouraria', 'comercial'].includes(USER.papel);
 async function loadData() {
   const inline = document.getElementById('DATA');
   const txt = inline ? inline.textContent.trim() : '';
@@ -1112,6 +1113,7 @@ ICON.avaliacoes = '<path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d=
 ICON.laboratorio = '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/><path d="M12 20h8"/>';
 ICON.atestados = '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/>';
 ICON.assessoria = '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M7 13h4M7 17h7M15 13h2"/>';
+ICON.crm_bessa = ICON.crm_sul = '<path d="M3 12l4-4 4 1.5L14 7l7 5"/><path d="M7 8L3 12l3.5 3.5L12 20l7-6"/><path d="M10.5 13.5l2 2M13 11.5l2.5 2.5"/>';
 const svgIcon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 /* cores dos ícones: paleta da escola (âmbar, magenta, teal) em dois tons + grafite; vermelho só no Atestados, a pedido do Arthur (23/12/2026) */
 const C = {verm:'#c0392b', amb:'#fbb030', amb2:'#d98f12', mag:'#a53692', mag2:'#c45bb0', teal:'#51a8b1', teal2:'#2f8a93', graf:'#3a3a40'};
@@ -1142,7 +1144,9 @@ const TABS = [
   {id:'assessores',  label:'Seleção de Assessores', color:C.mag},
   {id:'laboratorio', label:'Laboratório de Redação', color:C.teal},
   {id:'atestados',   label:'Atestados',             color:C.verm},
-  {id:'assessoria',  label:'Assessoria',            color:C.amb}
+  {id:'assessoria',  label:'Assessoria',            color:C.amb},
+  {id:'crm_bessa',   label:'CRM Bessa',             color:C.amb},
+  {id:'crm_sul',     label:'CRM Sul',               color:C.mag}
 ];
 const firstName = () => String((USER && USER.nome) || '').split(' ')[0];
 const initials = () => String((USER && USER.nome) || '?').split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
@@ -1198,6 +1202,7 @@ function renderHome() {
     ['Coordenação', ['busca', 'desempenho', 'engajamento', 'presenca', 'atestados', 'ocorrencias', 'trimestral']],
     ['Desempenho', ['professores', 'avaliacoes', 'acompanhamento', 'laboratorio', 'notas', 'aq', 'recuperacao', 'assessoria', 'assessores', 'olimpico']],
     ['Financeiro', ['carga', 'funcionarios', 'apoio', 'faltas']],
+    ['Comercial', ['crm_bessa', 'crm_sul']],
     ['Administrador', ['cadastro']]];
   const SOON = {};
   const meus = new Set(APPS.map(a => a.id)), usados = new Set();
@@ -2998,13 +3003,13 @@ function render() {
   if (!USER) return;
   if (state.tab==='home') { renderHome(); return; }
   hideScreens(); renderTabs(); renderFilters();
-  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico' || state.tab==='avaliacoes' || state.tab==='carga' || state.tab==='funcionarios' || state.tab==='acompanhamento' || state.tab==='assessores' || ['laboratorio', 'atestados', 'assessoria', 'faltas', 'apoio'].includes(state.tab)) ? 'none' : '';
+  $('#filters').style.display = (state.tab==='calendario' || state.tab==='horarios' || state.tab==='olimpico' || state.tab==='avaliacoes' || state.tab==='carga' || state.tab==='funcionarios' || state.tab==='acompanhamento' || state.tab==='assessores' || ['laboratorio', 'atestados', 'assessoria', 'faltas', 'apoio', 'crm_bessa', 'crm_sul'].includes(state.tab)) ? 'none' : '';
   const main = $('#main'); main.innerHTML='';
   const sec = el('section',{class:'tab active', style:'display:block'});
   const vazio = semDados(state.tab);
   try {
     if (vazio) telaVazia(sec, vazio); else ({visao:tabVisao, notas:tabNotas, desempenho:tabDesempenho, engajamento:tabEngajamento,
-      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico, avaliacoes:tabAvaliacoes, carga:tabCarga, funcionarios:tabFuncionarios, faltas:tabFaltas, apoio:tabApoio, acompanhamento:tabAcompanhamento, assessores:tabAssessores, laboratorio:tabLaboratorio, atestados:tabAtestados, assessoria:tabAssessoria}[state.tab])(sec);
+      busca:tabBusca, aq:tabAQ, recuperacao:tabRecuperacao, professores:tabProfessores, presenca:tabPresenca, ocorrencias:tabOcorrencias, cadastro:tabCadastro, raiox:tabRelatorio, trimestral:tabFamilia, calendario:tabCalendario, horarios:tabHorarios, olimpico:tabOlimpico, avaliacoes:tabAvaliacoes, carga:tabCarga, funcionarios:tabFuncionarios, faltas:tabFaltas, apoio:tabApoio, acompanhamento:tabAcompanhamento, assessores:tabAssessores, laboratorio:tabLaboratorio, atestados:tabAtestados, assessoria:tabAssessoria, crm_bessa:tabCrm, crm_sul:tabCrm}[state.tab])(sec);
   } catch (e) { sec.appendChild(el('div',{class:'notice'}, 'Erro ao montar a aba: '+esc(String(e)))); console.error(e); }
   main.appendChild(sec);
   bindTips(main);
@@ -3036,6 +3041,9 @@ const FONTES = {
 };
 
 /* a janela de atualização fica aberta por muito tempo: renova a sessão antes que ela vença */
+let RENOVANDO = null;
+/* o CRM roda num quadro dentro do Painel e pede o acesso atual a cada chamada */
+async function tokenPainel() { if (SESSION && SESSION.expires_at - 120 < Date.now()/1000) { RENOVANDO = RENOVANDO || renovarSessao().finally(() => { RENOVANDO = null; }); await RENOVANDO; } return SESSION ? SESSION.access_token : null; }
 async function renovarSessao() { if (SESSION && SESSION.expires_at - 120 < Date.now()/1000) { const s = await refreshSession(SESSION); if (s) saveSession(s); } }
 /* código temporário do favorito: 60 minutos, um sistema, um uso (atualizacao_codigo no banco) */
 const CODIGO_HTML = '<div class="codbox" style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code class="cod" style="font-size:1.05rem;padding:6px 10px;border:1px dashed var(--line);border-radius:8px;user-select:all">gerando…</code><button type="button" class="ghost codcop">Copiar</button></div>';
@@ -3144,7 +3152,7 @@ function openUpdateModal(chave) {
 
 
 /* versão publicada: se o navegador abriu uma cópia antiga do painel (cache), recarrega uma vez */
-const BUILD = '2026-12-29-0600';
+const BUILD = '2026-12-29-0700';
 (async () => { try {
   const t = await (await fetch('index.html?nc=' + Date.now(), {cache:'no-store'})).text();
   const m = t.match(/const BUILD = '([^']+)'/);

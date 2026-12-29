@@ -1,11 +1,11 @@
 /* =====================================================================
    App "Folha de Assessores e Monitores" do Painel Habilis (v1 · 29/12/2026)
-   Assessoria, Monitoria e Laboratório de Redação. Valor fixo por mês (padrão
-   R$ 700), nos 12 meses, sem 13º, férias ou 1/3. Falta sem atestado desconta
+   Assessoria, Monitoria e Laboratório de Redação. Valor fixo por mês (R$ 700;
+   Laboratório, R$ 800), nos 12 meses, sem 13º, férias ou 1/3. Falta sem atestado desconta
    valor × horas perdidas ÷ carga do mês (semanal × 4); é lançada no app
    Faltas e Aulas Extras. Tabelas ap_pessoas e ap_faltas (migração v21_folha_apoio).
    ===================================================================== */
-const AP_FUN = ['Assessoria', 'Monitoria', 'Laboratório de Redação'], AP_CARGA = {'Assessoria': 7, 'Monitoria': '', 'Laboratório de Redação': 4.17};
+const AP_FUN = ['Assessoria', 'Monitoria', 'Laboratório de Redação'], AP_CARGA = {'Assessoria': 7, 'Monitoria': '', 'Laboratório de Redação': 4.17}, AP_VALOR = {'Assessoria': '700,00', 'Monitoria': '700,00', 'Laboratório de Redação': '800,00'};
 const apNovo = () => ({nome:'', funcao:'', bessa:false, sul:false, carga:'', valor:'700,00', de:1});
 let AP = null, AP_ERR = '', AP_P = null;
 const apState = {mes:null, uni:'Ambas', fun:'Todas', q:'', del:null, novo:apNovo(), msg:''};
@@ -66,7 +66,7 @@ function tabApoio(root) {
   if (!edita) return;
   const ler = () => { N.nome = $w('#apN').value; N.funcao = $w('#apF').value; N.carga = $w('#apC').value; N.valor = $w('#apV').value; N.de = +$w('#apD').value; if (UNITS.length === 2) { N.bessa = $w('#apBessa').checked; N.sul = $w('#apSul').checked; } else { N.bessa = UNITS[0] === 'Bessa'; N.sul = UNITS[0] === 'Sul'; } };
   w.querySelectorAll('#apForm input,#apForm select').forEach(x => x.addEventListener(x.type === 'text' ? 'input' : 'change', ler));
-  $w('#apF').addEventListener('change', () => { N.carga = N.funcao && AP_CARGA[N.funcao] ? AP_CARGA[N.funcao].toLocaleString('pt-BR') : ''; render(); });
+  $w('#apF').addEventListener('change', () => { N.carga = N.funcao && AP_CARGA[N.funcao] ? AP_CARGA[N.funcao].toLocaleString('pt-BR') : ''; if (AP_VALOR[N.funcao]) N.valor = AP_VALOR[N.funcao]; render(); });
   const salvar = async (p, ok) => { const er = !p.nome.trim() ? 'Digite o nome.' : !p.funcao ? 'Escolha a função.' : !(p.bessa || p.sul) ? 'Marque a unidade.' : !(p.carga > 0) ? 'Digite as horas por semana.' : p.valor == null || !(p.valor >= 0) ? 'Digite o valor por mês.' : p.ate < p.de ? 'O mês de saída vem antes do de entrada.' : '';
     if (er) { ok(er); return; } try { AP = await rpc('ap_salvar', {p: {...p, mes: m}}); FP = null; ok(''); } catch (e) { ok('Não foi possível salvar: ' + e.message); } };
   $w('#apAdd').onclick = () => { ler(); salvar({nome: N.nome, funcao: N.funcao, bessa: N.bessa, sul: N.sul, carga: fiNum(N.carga), valor: fiNum(N.valor), de: N.de, ate: 12}, er => { apState.msg = er; if (!er) apState.novo = apNovo(); render(); }); };

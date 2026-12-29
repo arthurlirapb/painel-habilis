@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://lnwkkomjfidfqqsxtznd.supabase.co wss://lnwkkomjfidfqqsxtznd.supabase.co; frame-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM de Matrículas · Habilis</title>
+<link rel="icon" id="favicon" href="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+  --amarelo:#FBB033; --magenta:#A4378C; --turquesa:#52A7B0; --grafite:#3B3B3B;
+  --bg:#FAF7F1; --surface:#FFFFFF; --line:#E8E1D4; --line2:#F1ECE2;
+  --text:#2B2B2B; --muted:#7B756B;
+  --verde:#2E9E5B; --vermelho:#D6453A; --cinza:#8E8A84;
+  --amarelo-bg:#FFF3DC; --magenta-bg:#F6E4F1; --turquesa-bg:#E1F2F3; --verde-bg:#E2F4E9; --vermelho-bg:#FBE4E1; --cinza-bg:#EEECE8;
+  --radius:10px; --shadow:0 1px 2px rgba(59,59,59,.06),0 4px 14px rgba(59,59,59,.06);
+  --font-d:"Nunito","Nunito Sans",system-ui,sans-serif; --font-b:"Nunito Sans","Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:14px;line-height:1.45}
+h1,h2,h3{font-family:var(--font-d);margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--turquesa)}
+.stripe{display:grid;grid-template-columns:1fr 1fr 1fr;height:6px}
+.stripe i:nth-child(1){background:var(--amarelo)}.stripe i:nth-child(2){background:var(--magenta)}.stripe i:nth-child(3){background:var(--turquesa)}
+
+/* ---------- login ---------- */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.card-login{width:min(420px,100%);background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.card-login .stripe{height:8px}
+.card-login .body{padding:32px 32px 28px;display:grid;gap:14px}
+.card-login img{width:96px;justify-self:center;margin-bottom:4px}
+.card-login h1{font-size:22px;text-align:center;color:var(--grafite)}
+.card-login p.sub{margin:-6px 0 6px;text-align:center;color:var(--muted)}
+label.f{display:grid;gap:5px;font-weight:600;color:var(--grafite)}
+label.f span{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.inp{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;width:100%}
+.inp:focus{outline:none;border-color:var(--turquesa);box-shadow:0 0 0 3px var(--turquesa-bg)}
+.btn{border:none;border-radius:8px;padding:10px 16px;font-weight:700;font-family:var(--font-d);background:var(--line2);color:var(--grafite);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{filter:brightness(.97)}
+.btn:focus-visible{outline:3px solid var(--turquesa-bg)}
+.btn.p{background:var(--amarelo);color:var(--grafite)}
+.btn.t{background:var(--turquesa);color:#fff}
+.btn.m{background:var(--magenta);color:#fff}
+.btn.g{background:transparent;border:1.5px solid var(--line)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:7px}
+.btn.danger{background:var(--vermelho-bg);color:#9B2C22}
+.err{background:var(--vermelho-bg);color:#9B2C22;border-radius:8px;padding:8px 12px;font-weight:600}
+.hint{color:var(--muted);font-size:12px;text-align:center}
+
+/* ---------- app shell ---------- */
+#app{display:none;min-height:100vh}
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .in{max-width:1500px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top img{height:48px;width:auto}
+.top .ttl h1{font-size:19px;color:var(--grafite);line-height:1.1}
+.top .ttl small{display:block;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-top:3px}
+.top .sp{flex:1}
+.user{display:flex;align-items:center;gap:10px}
+.user .who{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:999px;padding:6px 12px 6px 6px;font-weight:700;color:var(--grafite)}
+.user .who b{width:26px;height:26px;border-radius:50%;background:var(--magenta);color:#fff;display:grid;place-items:center;font-family:var(--font-d);font-size:12px}
+nav.tabs{max-width:1500px;margin:0 auto;padding:14px 24px 0;display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-family:var(--font-d);font-weight:800;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+nav.tabs button .n{background:var(--line2);border-radius:999px;padding:1px 8px;font-size:12px;color:var(--grafite);font-variant-numeric:tabular-nums}
+nav.tabs button .n.pend{background:var(--amarelo);color:var(--grafite)}
+nav.tabs button .n.pend.zero{background:var(--verde-bg);color:#1F7A44}
+nav.tabs button .tot{font-size:11px;color:var(--muted);font-weight:600;margin-left:-2px}
+nav.tabs button.on{color:var(--grafite);border-color:var(--grafite)}
+nav.tabs button.on[data-tab=rem]{border-color:var(--turquesa);background:var(--turquesa-bg)}
+nav.tabs button.on[data-tab=novas]{border-color:var(--magenta);background:var(--magenta-bg)}
+nav.tabs button.on[data-tab=turmas]{border-color:var(--amarelo);background:var(--amarelo-bg)}
+nav.tabs button.on[data-tab=reneg]{border-color:var(--vermelho);background:var(--vermelho-bg)}
+main{max-width:1500px;margin:0 auto;padding:16px 24px 60px}
+section.tab{display:none}section.tab.on{display:block}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;border-left:5px solid var(--line)}
+.tile .v{font-family:var(--font-d);font-size:26px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--grafite)}
+.tile .l{font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}
+.tile.ok{border-left-color:var(--verde)}.tile.bad{border-left-color:var(--vermelho)}.tile.wait{border-left-color:var(--amarelo)}.tile.t{border-left-color:var(--turquesa)}.tile.m{border-left-color:var(--magenta)}.tile.g{border-left-color:var(--grafite)}
+
+/* toolbar */
+.bar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:12px}
+.bar label.f{min-width:150px}
+.bar label.f.grow{flex:1;min-width:200px}
+.bar .inp{padding:8px 10px}
+select.inp{appearance:auto}
+
+/* table */
+.tbl-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:auto;max-height:calc(100vh - 300px);box-shadow:var(--shadow)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px}
+th{position:sticky;top:0;z-index:2;background:var(--grafite);color:#fff;font-family:var(--font-d);font-weight:800;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:10px 10px;white-space:nowrap}
+th.c,td.c{text-align:center}
+td{padding:6px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tbody tr:hover td{background:#FCFAF6}
+tbody tr.hl td{background:var(--amarelo-bg);transition:background .4s}
+tbody tr.des td{background:#FBE4E1!important;color:#7A2219}
+tbody tr.des td.name{color:#9B2C22}
+tbody tr.des .cell{background:transparent}
+.ck.des{accent-color:var(--vermelho)}
+.just{font-size:11.5px;color:#9B2C22;margin:0 0 4px;min-width:220px;max-width:320px;white-space:normal;line-height:1.3}
+tr.grp td{background:var(--line2);font-family:var(--font-d);font-weight:800;color:var(--grafite);padding:6px 10px;position:sticky;top:37px;z-index:1}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.name{font-weight:700;color:var(--grafite);white-space:nowrap}
+td.muted,.muted{color:var(--muted);font-size:12px}
+td.dt{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
+.cell{border:1px solid transparent;border-radius:6px;padding:5px 7px;background:transparent;width:100%;min-width:120px}
+.cell:hover{border-color:var(--line)}
+.cell:focus{outline:none;border-color:var(--turquesa);background:#fff;box-shadow:0 0 0 3px var(--turquesa-bg)}
+textarea.cell{min-width:220px;min-height:34px;resize:vertical;font-size:13px}
+input.cell[type=date],input.cell[type=datetime-local]{min-width:150px}
+input.cell[type=number]{min-width:100px;text-align:right}
+select.cell{min-width:120px;appearance:auto;background:#fff;border-color:var(--line)}
+.ck{width:20px;height:20px;cursor:pointer;vertical-align:middle}
+.ck.ok{accent-color:var(--verde)}.ck.bad{accent-color:var(--vermelho)}.ck.doc{accent-color:var(--turquesa)}.ck.ag{accent-color:var(--magenta)}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap;font-family:var(--font-d)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.b-ok{background:var(--verde-bg);color:#1F7A44}.b-bad{background:var(--vermelho-bg);color:#9B2C22}.b-wait{background:var(--amarelo-bg);color:#8A5A00}
+.b-t{background:var(--turquesa-bg);color:#2C6F76}.b-m{background:var(--magenta-bg);color:#7A2566}.b-g{background:var(--cinza-bg);color:#5C5852}
+.bstack{display:flex;gap:4px;flex-wrap:wrap}
+/* status select colors */
+select.st{font-weight:700;font-family:var(--font-d);border-radius:999px;padding:5px 10px;border:1.5px solid}
+select.st.s-efetivada{background:var(--verde-bg);color:#1F7A44;border-color:var(--verde)}
+select.st.s-fechando{background:var(--turquesa-bg);color:#2C6F76;border-color:var(--turquesa)}
+select.st.s-analise{background:var(--amarelo-bg);color:#8A5A00;border-color:var(--amarelo)}
+select.st.s-interesse{background:var(--magenta-bg);color:#7A2566;border-color:var(--magenta)}
+select.st.s-desistente{background:var(--cinza-bg);color:#5C5852;border-color:var(--cinza)}
+select.st.r-pendente{background:var(--vermelho-bg);color:#9B2C22;border-color:var(--vermelho)}
+select.st.r-negociacao{background:var(--amarelo-bg);color:#8A5A00;border-color:var(--amarelo)}
+select.st.r-acordo{background:var(--turquesa-bg);color:#2C6F76;border-color:var(--turquesa)}
+select.st.r-quitado{background:var(--verde-bg);color:#1F7A44;border-color:var(--verde)}
+.sug{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap}
+.sug.warn{color:#9B2C22;font-weight:700}
+.heat{display:inline-flex;gap:2px;margin-left:6px;vertical-align:middle}
+.heat i{width:6px;height:10px;border-radius:2px;background:var(--line)}
+.heat i.on{background:var(--turquesa)}
+/* docs progress */
+.prog{display:inline-flex;gap:3px;align-items:center}
+.prog i{width:14px;height:8px;border-radius:2px;background:var(--line)}
+.prog i.on{background:var(--verde)}
+.prog b{font-size:11px;color:var(--muted);margin-left:4px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-weight:700;font-family:var(--font-d);color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.chips button .n{font-size:11px;background:var(--line2);border-radius:999px;padding:0 7px;color:var(--grafite)}
+.chips button.on{border-color:var(--amarelo);background:var(--amarelo-bg);color:var(--grafite)}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(43,43,43,.45);display:none;place-items:center;z-index:50;padding:20px}
+.modal.on{display:grid}
+.modal .box{background:var(--surface);border-radius:14px;width:min(640px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden;max-height:calc(100vh - 40px);overflow-y:auto}
+.modal .box .stripe{height:6px}
+.modal .box .body{padding:22px 24px;display:grid;gap:12px}
+.modal h2{font-size:18px;color:var(--grafite)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+.row-end{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+/* toast */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--grafite);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;font-family:var(--font-d)}
+#toast.on{opacity:1}#toast.err{background:var(--vermelho)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+.legend span.l{font-size:12px;color:var(--muted);font-weight:600}
+/* relatório */
+.modal .box.wide{width:min(980px,100%)}
+.rel-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+.rel-bar .vagas{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.rel-bar .vagas label.f{min-width:0}
+.rel-bar .vagas input{width:64px;padding:6px 6px;text-align:center}
+.rel-bar .sp{flex:1}
+#relWrap{padding:20px 24px;background:#DDD8CF;overflow-x:auto}
+.rel{width:190mm;min-width:190mm;margin:0 auto;background:#fff;color:var(--text);padding:12mm 12mm 10mm;box-shadow:0 2px 12px rgba(0,0,0,.12);font-size:11.5px;line-height:1.4}
+.rel *{box-sizing:border-box}
+.rel .hd{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:3px solid var(--amarelo);margin-bottom:6px}
+.rel .hd img{height:44px}
+.rel .hd h1{font-size:19px;margin:0;color:var(--grafite)}
+.rel .hd small{display:block;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:10px;margin-top:2px}
+.rel .stripe3{display:grid;grid-template-columns:1fr 1fr 1fr;height:5px;margin-bottom:10px}
+.rel .stripe3 i:nth-child(1){background:var(--amarelo)}.rel .stripe3 i:nth-child(2){background:var(--magenta)}.rel .stripe3 i:nth-child(3){background:var(--turquesa)}
+.rel .gen{display:flex;justify-content:space-between;gap:10px;background:var(--amarelo-bg);border-left:4px solid var(--amarelo);padding:7px 10px;border-radius:6px;margin-bottom:12px;font-weight:700;color:var(--grafite)}
+.rel .gen span{font-weight:600;color:var(--muted)}
+.rel h2{font-size:14px;margin:14px 0 8px;color:var(--grafite);display:flex;align-items:center;gap:8px}
+.rel h2::before{content:"";width:8px;height:18px;border-radius:3px;background:var(--turquesa)}
+.rel h2.m::before{background:var(--magenta)}.rel h2.y::before{background:var(--amarelo)}
+.rel .tiles{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
+.rel .tile{padding:8px 10px;border-left-width:4px}
+.rel .tile .v{font-size:20px}.rel .tile .l{font-size:10px;margin-top:2px}
+.rel .row{display:grid;grid-template-columns:150px 1fr 190px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line2);page-break-inside:avoid}
+.rel .row.total{background:var(--bg);border-radius:6px;padding:8px 8px;margin-bottom:4px;font-weight:700}
+.rel .row b{font-family:var(--font-d);font-size:12px;color:var(--grafite)}
+.rel .row small{display:block;color:var(--muted);font-weight:600;font-size:10px}
+.rel .pb{height:16px;border-radius:8px;background:var(--line2);overflow:hidden;display:flex;position:relative}
+.rel .pb i{height:100%;display:block}
+.rel .pb i.ok{background:var(--verde)}.rel .pb i.bad{background:var(--vermelho)}.rel .pb i.wait{background:var(--amarelo)}.rel .pb i.t{background:var(--turquesa)}.rel .pb i.m{background:var(--magenta)}.rel .pb i.g{background:var(--cinza)}.rel .pb i.ok2{background:#7CC59A}.rel .pb i.t2{background:#A9D3D8}
+.rel .pb i.over{background:repeating-linear-gradient(45deg,var(--vermelho),var(--vermelho) 4px,#F09A92 4px,#F09A92 8px)}
+.rel .pct{position:absolute;right:6px;top:0;line-height:16px;font-size:10px;font-weight:800;color:var(--grafite);font-family:var(--font-d)}
+.rel .kv{font-size:10.5px;line-height:1.35;color:var(--text);font-variant-numeric:tabular-nums}
+.rel .kv em{font-style:normal;display:inline-flex;align-items:center;gap:4px;margin-right:6px;white-space:nowrap}
+.rel .kv em::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--line)}
+.rel .kv em.ok::before{background:var(--verde)}.rel .kv em.bad::before{background:var(--vermelho)}.rel .kv em.wait::before{background:var(--amarelo)}.rel .kv em.t::before{background:var(--turquesa)}.rel .kv em.m::before{background:var(--magenta)}.rel .kv em.g::before{background:var(--cinza)}.rel .kv em.ok2::before{background:#7CC59A}.rel .kv em.t2::before{background:#A9D3D8}
+.rel .legend{margin:2px 0 6px;gap:6px}
+.rel .legend .badge{font-size:10px;padding:2px 8px}
+.rel .foot{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:9.5px;display:flex;justify-content:space-between}
+.rel .sec{page-break-inside:avoid}
+@media print{ body *{visibility:hidden} #mRel,#mRel *{visibility:visible} #mRel{position:static;background:#fff;padding:0;display:block} #mRel .box{box-shadow:none;max-height:none;width:100%;border-radius:0} .rel-bar,#mRel .stripe{display:none!important} #relWrap{padding:0;background:#fff} .rel{box-shadow:none;width:100%;padding:0} }
+/* financeiro (Active) */
+details.tit summary{cursor:pointer;white-space:nowrap;list-style:none}
+details.tit summary::before{content:"▸ ";color:var(--muted)}details.tit[open] summary::before{content:"▾ "}
+details.tit ul{margin:6px 0 0;padding-left:14px;font-size:12px;white-space:nowrap}
+details.tit li{margin:2px 0}
+td.fin{white-space:nowrap}td.fin b{font-family:var(--font-d);font-size:14px;color:#9B2C22}
+/* indicadores */
+nav.tabs button[data-tab=ind]{color:var(--magenta);border-color:var(--magenta)}
+nav.tabs button.on[data-tab=ind]{color:#fff;background:var(--magenta);border-color:var(--magenta)}
+.ind .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);cursor:help}
+.kpi .ring{width:84px;height:84px;flex:none}
+.kpi .kl{font-family:var(--font-d);font-weight:800;color:var(--grafite);font-size:14px;line-height:1.15}
+.kpi .ks{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.3}
+.kpi .ks b{color:var(--grafite)}
+.ind .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(430px,1fr));gap:12px;margin-bottom:12px}
+@media(max-width:560px){.ind .panels{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.panel.wide{grid-column:1/-1}
+.panel h3{font-size:15px;color:var(--grafite);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.panel h3::before{content:"";width:8px;height:18px;border-radius:3px;background:var(--turquesa);flex:none}
+.panel h3.m::before{background:var(--magenta)}.panel h3.y::before{background:var(--amarelo)}.panel h3.r::before{background:var(--vermelho)}.panel h3.g::before{background:var(--grafite)}.panel h3.ok::before{background:var(--verde)}
+.panel h3 small{font-weight:600;color:var(--muted);font-size:12px;margin-left:auto;text-align:right}
+.brow{display:grid;grid-template-columns:150px 1fr 150px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line2)}
+.brow:last-child{border-bottom:none}
+.brow .bl b{font-family:var(--font-d);font-size:13px;color:var(--grafite);display:block}
+.brow .bl small{color:var(--muted);font-size:11px}
+.brow .bv{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;line-height:1.3}
+.brow .bv b{color:var(--grafite);font-family:var(--font-d);font-size:14px}
+.sb{height:16px;border-radius:8px;background:var(--line2);overflow:hidden;display:flex}
+.sb i{height:100%;display:block;min-width:0;transition:width .4s}
+.sb i.over{background:repeating-linear-gradient(45deg,var(--vermelho),var(--vermelho) 4px,#F09A92 4px,#F09A92 8px)}
+.lg{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--muted);font-weight:600}
+.lg span{display:inline-flex;align-items:center;gap:5px}.lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.donut{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.donut svg{width:124px;height:124px;flex:none}
+.donut .dl{display:grid;gap:4px;font-size:12.5px;color:var(--text)}
+.donut .dl span{display:flex;align-items:center;gap:6px}.donut .dl i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}.donut .dl b{font-family:var(--font-d)}.donut .dl small{color:var(--muted)}
+.cols{width:100%;height:auto;display:block}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.mini.c5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.mini.c5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.mini div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.mini .v{font-family:var(--font-d);font-size:20px;font-weight:900;color:var(--grafite);line-height:1}
+.mini .l{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.25}
+.cmp-row{display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2)}
+.cmp-row .bl b{font-family:var(--font-d);font-size:13px;color:var(--grafite);display:block}.cmp-row .bl small{color:var(--muted);font-size:11px}
+.cmp-bars{display:grid;gap:4px}
+.cmp-bar{display:grid;grid-template-columns:56px 1fr 120px;gap:8px;align-items:center;font-size:12px}
+.cmp-bar .u{font-weight:800;font-family:var(--font-d);color:var(--muted)}.cmp-bar .u.me{color:var(--grafite)}
+.cmp-bar .bv{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}.cmp-bar .bv b{color:var(--grafite);font-family:var(--font-d)}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.4}
+@media(max-width:700px){.brow{grid-template-columns:1fr;gap:4px}.brow .bv{text-align:left}.cmp-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- o acesso é o do Painel: esta página só funciona dentro dele -->
+<div id="login"><div class="card-login"><div class="stripe"><i></i><i></i><i></i></div><div class="body"><img class="logo" alt="Habilis Escola e Curso"><h1>CRM de Matrículas</h1><p class="sub" id="aviso">Carregando…</p></div></div></div>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <header class="top">
+    <div class="in">
+      <img class="logo" alt="Habilis">
+      <div class="ttl"><h1>CRM de Matrículas</h1><small></small></div>
+      <div class="sp"></div>
+      <div class="user">
+        <span class="who"><b id="uini"></b><span id="uname"></span></span>
+        <button class="btn t sm" id="btnRel">Gerar Relatório</button>
+        <button class="btn m sm" id="btnReset" hidden title="Somente o administrador do CRM">Redefinir senha de usuário</button>
+        <button class="btn g sm" id="btnPwd">Trocar senha</button>
+        <button class="btn g sm" id="btnOut">Sair</button>
+      </div>
+    </div>
+    <div class="stripe"><i></i><i></i><i></i></div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="rem" class="on" title="Pendentes de rematrícula (sem contar rematriculados e desistentes) · total de alunos">Rematrículas <span class="n pend" id="n-rem">0</span><span class="tot" id="n-rem-tot"></span></button>
+    <button data-tab="novas" title="Leads em andamento (sem contar matrículas efetivadas e desistentes) · total de leads">Novas Matrículas <span class="n pend" id="n-novas">0</span><span class="tot" id="n-novas-tot"></span></button>
+    <button data-tab="turmas">Turmas 2027 <span class="n" id="n-turmas">0</span></button>
+    <button data-tab="reneg">Renegociação <span class="n" id="n-reneg">0</span></button>
+    <button data-tab="ind" title="Indicadores e gráficos da campanha">Indicadores</button>
+  </nav>
+
+  <main>
+    <!-- ---------- REMATRÍCULAS ---------- -->
+    <section class="tab on" id="tab-rem">
+      <div class="tiles" id="rem-tiles"></div>
+      <div class="bar">
+        <label class="f grow"><span>Localizar aluno (lista atual 2026)</span><select class="inp" id="rem-jump"><option value="">Selecione um aluno…</option></select></label>
+        <label class="f"><span>Série 2026</span><select class="inp" id="rem-serie"><option value="">Todas</option></select></label>
+        <label class="f"><span>Situação</span><select class="inp" id="rem-sit"><option value="">Todas</option><option>Aguardando</option><option>Rematriculado</option><option>Inadimplente</option><option>Desistente</option></select></label>
+        <label class="f grow"><span>Buscar</span><input class="inp" id="rem-q" placeholder="nome ou matrícula"></label>
+        <button class="btn g" id="rem-csv">Exportar CSV</button>
+      </div>
+      <div class="legend"><span class="l">Legenda:</span><span class="badge b-ok">Rematriculado</span><span class="badge b-bad">Inadimplente</span><span class="badge b-wait">Aguardando</span><span class="badge b-g" style="background:#7A2219;color:#fff">Desistente</span></div>
+      <div class="tbl-wrap"><table id="rem-tbl"><thead><tr>
+        <th>Matrícula</th><th>Aluno</th><th>Série 2026</th><th>Série 2027</th>
+        <th class="c">Rematriculado</th><th>Data / hora</th><th class="c">Inadimplente</th><th class="c">Desistente</th><th>Situação</th><th>Observação</th><th>Atualizado por</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ---------- NOVAS MATRÍCULAS ---------- -->
+    <section class="tab" id="tab-novas">
+      <div class="tiles" id="nv-tiles"></div>
+      <div class="bar">
+        <button class="btn m" id="nv-add">+ Novo contato</button>
+        <label class="f"><span>Andamento</span><select class="inp" id="nv-st"><option value="">Todos</option></select></label>
+        <label class="f"><span>Turma de interesse</span><select class="inp" id="nv-turma"><option value="">Todas</option></select></label>
+        <label class="f"><span>Atendente</span><select class="inp" id="nv-at"><option value="">Todos</option></select></label>
+        <label class="f grow"><span>Buscar</span><input class="inp" id="nv-q" placeholder="aluno, responsável ou contato"></label>
+        <button class="btn g" id="nv-csv">Exportar CSV</button>
+      </div>
+      <div class="legend"><span class="l">Escala:</span><span class="badge b-ok">Matrícula efetivada</span><span class="badge b-t">Fechando</span><span class="badge b-wait">Em análise</span><span class="badge b-m">Interesse</span><span class="badge b-g">Desistente</span></div>
+      <div class="tbl-wrap"><table id="nv-tbl"><thead><tr>
+        <th>Turma de interesse</th><th>Aluno</th><th>Responsável</th><th>Contato</th><th>1º contato</th>
+        <th class="c">Agendamento</th><th>Data do atendimento</th><th>Atendente</th>
+        <th class="c">Atendido</th><th class="c">Visitou a escola</th><th class="c">Proposta enviada</th><th>Histórico do atendimento</th><th>Próximo retorno</th>
+        <th>Avaliação</th><th class="c">Matrícula fechada</th><th></th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ---------- TURMAS 2027 ---------- -->
+    <section class="tab" id="tab-turmas">
+      <div class="tiles" id="tm-tiles"></div>
+      <div class="chips" id="tm-chips"></div>
+      <div class="bar">
+        <label class="f"><span>Origem</span><select class="inp" id="tm-orig"><option value="">Todas</option><option>Rematrícula</option><option>Novato</option></select></label>
+        <label class="f"><span>Documentação</span><select class="inp" id="tm-doc"><option value="">Todas</option><option value="completa">Completa</option><option value="pendente">Pendente</option></select></label>
+        <label class="f grow"><span>Buscar</span><input class="inp" id="tm-q" placeholder="nome ou matrícula"></label>
+        <button class="btn g" id="tm-csv">Exportar CSV</button>
+      </div>
+      <div class="tbl-wrap"><table id="tm-tbl"><thead><tr>
+        <th>Série 2027</th><th>Aluno</th><th>Matrícula</th><th>Origem</th>
+        <th class="c">Contrato assinado</th><th class="c">Documentos pessoais</th><th class="c">Comprovante de residência</th><th class="c">Histórico escolar</th><th>Documentação</th><th>Observação</th><th>Atualizado por</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ---------- RENEGOCIAÇÃO ---------- -->
+    <section class="tab" id="tab-reneg">
+      <div class="tiles" id="rg-tiles"></div>
+      <div class="bar">
+        <label class="f"><span>Situação</span><select class="inp" id="rg-sit"><option value="">Todas</option><option>Pendente</option><option>Em negociação</option><option>Acordo firmado</option><option>Quitado</option></select></label>
+        <label class="f grow"><span>Buscar</span><input class="inp" id="rg-q" placeholder="nome ou matrícula"></label>
+        <button class="btn g" id="rg-csv">Exportar CSV</button>
+      </div>
+      <p class="muted" style="margin:0 0 10px">Alunos marcados como <b>inadimplentes</b> na aba Rematrículas entram aqui automaticamente para o financeiro. As colunas <b>Active</b> trazem os títulos vencidos e em aberto no ActiveSoft (valor a receber já com juros e multa); clique nas parcelas para ver o detalhe. <span id="rg-active-upd"></span></p>
+      <div class="tbl-wrap"><table id="rg-tbl"><thead><tr>
+        <th>Aluno</th><th>Matrícula</th><th>Série 2026</th><th>Inadimplente desde</th><th>Rematrícula</th><th>Parcelas em atraso (Active)</th><th>Débito em atraso (Active)</th><th>Situação</th><th>Valor devido (R$)</th><th>Proposta / acordo</th><th>Observação</th><th>Atualizado por</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <!-- ---------- INDICADORES ---------- -->
+    <section class="tab ind" id="tab-ind">
+      <div class="bar" style="align-items:center">
+        <p class="muted" style="margin:0;flex:1;min-width:240px">Indicadores calculados ao vivo a partir das outras abas — atualizam sozinhos sempre que alguém altera um dado no CRM. Passe o mouse sobre um indicador para ver a fórmula.</p>
+        <span class="muted" id="ind-upd" style="font-size:12px"></span>
+        <button class="btn g sm" id="ind-cmp-btn">Comparar Sul × Bessa</button>
+      </div>
+      <div class="kpis" id="ind-kpis"></div>
+      <div class="panels"><div class="panel wide" id="ind-cmp" hidden></div></div>
+      <div class="panels" id="ind-panels"></div>
+    </section>
+  </main>
+</div>
+
+<!-- modal novo contato -->
+<div class="modal" id="mPwd">
+  <form class="box" id="pwdForm">
+    <div class="stripe"><i></i><i></i><i></i></div>
+    <div class="body">
+      <h2>Trocar minha senha</h2>
+      <label class="f"><span>Nova senha (mín. 8 caracteres)</span><input class="inp" name="p1" type="password" minlength="8" required autocomplete="new-password"></label>
+      <label class="f"><span>Repetir nova senha</span><input class="inp" name="p2" type="password" minlength="8" required autocomplete="new-password"></label>
+      <div class="err" id="perr" hidden></div>
+      <div class="row-end"><button type="button" class="btn g" id="pwdCancel">Cancelar</button><button class="btn t" type="submit">Salvar senha</button></div>
+    </div>
+  </form>
+</div>
+
+<!-- modal redefinir senha (admin) -->
+<div class="modal" id="mReset">
+  <form class="box" id="resetForm">
+    <div class="stripe"><i></i><i></i><i></i></div>
+    <div class="body">
+      <h2>Redefinir senha de um usuário</h2>
+      <p class="muted" style="margin:0">Use quando alguém da equipe perder o acesso. A pessoa entra com a senha nova e pode trocá-la depois em “Trocar senha”.</p>
+      <label class="f"><span>Usuário (login)</span><input class="inp" name="login" list="resetUsers" required autocomplete="off" placeholder="ex.: placido"><datalist id="resetUsers"></datalist></label>
+      <label class="f"><span>Nova senha (mín. 8 caracteres)</span><input class="inp" name="p1" type="text" minlength="8" required autocomplete="off" placeholder="anote para repassar à pessoa"></label>
+      <div class="err" id="rerr" hidden></div>
+      <div class="row-end"><button type="button" class="btn g" id="resetCancel">Cancelar</button><button class="btn m" type="submit">Redefinir senha</button></div>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="mLead">
+  <form class="box" id="leadForm">
+    <div class="stripe"><i></i><i></i><i></i></div>
+    <div class="body">
+      <h2>Novo contato — Novas Matrículas 2027</h2>
+      <div class="grid2">
+        <label class="f"><span>Turma de interesse *</span><select class="inp" name="turma_interesse" required></select></label>
+        <label class="f"><span>Nome do aluno *</span><input class="inp" name="nome_aluno" required></label>
+        <label class="f"><span>Nome do responsável</span><input class="inp" name="nome_responsavel"></label>
+        <label class="f"><span>Contato do responsável</span><input class="inp" name="contato_responsavel" placeholder="(83) 9 9999-9999"></label>
+        <label class="f"><span>Data e hora do 1º contato *</span><input class="inp" name="primeiro_contato" type="datetime-local" required></label>
+        <label class="f"><span>Responsável pelo atendimento</span><select class="inp" name="atendente"><option value="">—</option></select></label>
+        <label class="f"><span>Agendou atendimento?</span><select class="inp" name="agendamento"><option value="false">Não</option><option value="true">Sim</option></select></label>
+        <label class="f"><span>Data do atendimento</span><input class="inp" name="data_agendamento" type="datetime-local"></label>
+      </div>
+      <label class="f"><span>Observações iniciais</span><textarea class="inp" name="historico" rows="2"></textarea></label>
+      <div class="row-end"><button type="button" class="btn g" id="leadCancel">Cancelar</button><button class="btn m" type="submit">Salvar contato</button></div>
+    </div>
+  </form>
+</div>
+
+<!-- modal senha -->
+<div class="modal" id="mRel">
+  <div class="box wide">
+    <div class="stripe"><i></i><i></i><i></i></div>
+    <div class="rel-bar">
+      <div class="vagas" id="relVagas"></div>
+      <button class="btn g sm" id="relSalvarVagas">Salvar vagas</button>
+      <div class="sp"></div>
+      <button class="btn g sm" id="relAtualizar">Atualizar</button>
+      <button class="btn t sm" id="relPdf">Baixar PDF</button>
+      <button class="btn g sm" id="relFechar">Fechar</button>
+    </div>
+    <div id="relWrap"><div class="rel" id="relatorio"></div></div>
+  </div>
+</div>
+
+<!-- modal desistência -->
+<div class="modal" id="mDes">
+  <form class="box" id="desForm">
+    <div class="stripe"><i></i><i></i><i></i></div>
+    <div class="body">
+      <h2>Registrar desistência</h2>
+      <p class="muted" style="margin:0" id="desNome"></p>
+      <label class="f"><span>Justificativa (obrigatória)</span><textarea class="inp" name="just" rows="3" required minlength="5" placeholder="Ex.: mudança de cidade, transferência para outra escola, motivo financeiro…"></textarea></label>
+      <p class="muted" style="margin:0;font-size:12px">O aluno sai de "Aguardando rematrícula", entra na estatística de desistentes e não vai para a turma de 2027. Se estiver rematriculado, a rematrícula é desfeita.</p>
+      <div class="row-end"><button type="button" class="btn g" id="desCancel">Cancelar</button><button class="btn danger" type="submit">Confirmar desistência</button></div>
+    </div>
+  </form>
+</div>
+<div id="toast"></div>
+
+<script src="vendor/supabase.js"></script>
+<script src="vendor/html2pdf.bundle.min.js"></script>
+<script>
+// ===================== CONFIGURAÇÃO =====================
+const LOGO = 'data:image/png;base64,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';
+document.querySelectorAll('img.logo').forEach(i=>i.src=LOGO); document.getElementById('favicon').href=LOGO;
+const SB_URL = 'https://lnwkkomjfidfqqsxtznd.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxud2trb21qZmlkZnFxc3h0em5kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUyNDgwODcsImV4cCI6MjEwMDgyNDA4N30.pyIKIqe_VuJIjJ-eD_12ugAVygvALy21IA9f1GRwyso';
+const UNIDADE = new URLSearchParams(location.search).get('un') === 'bessa' ? 'bessa' : 'sul';
+const PRE = UNIDADE === 'bessa' ? 'crm_bessa_' : 'crm_';   // as tabelas são as mesmas de antes
+const NOVA = UNIDADE === 'bessa' ? '9º ano' : '6º ano';    // série de entrada: turma só de novatos
+const PAINEL = (() => { try { return parent !== self && typeof parent.tokenPainel === 'function' ? parent : null; } catch (e) { return null; } })();
+if (!PAINEL) location.replace('./');
+const sb = supabase.createClient(SB_URL, SB_KEY, {accessToken: async () => PAINEL ? await PAINEL.tokenPainel() : null});
+document.querySelector('.top .ttl small').textContent = 'Unidade ' + (UNIDADE === 'bessa' ? 'Bessa' : 'Sul') + ' · Campanha 2027';
+[['#rem-tbl','alunos_2026'],['#nv-tbl','leads'],['#tm-tbl','turmas_2027'],['#rg-tbl','renegociacao']].forEach(([s, n]) => { document.querySelector(s).dataset.table = PRE + n; });
+
+const SERIES = UNIDADE === 'bessa' ? ['9º ano','1ª série','2ª série','3ª série'] : ['6º ano','7º ano','8º ano','9º ano','1ª série','2ª série','3ª série'];
+const SERIES_2026 = SERIES.slice(0,-1);
+const STATUS = ['Matrícula efetivada','Fechando','Em análise','Interesse','Desistente'];
+const STATUS_CLS = {'Matrícula efetivada':'s-efetivada','Fechando':'s-fechando','Em análise':'s-analise','Interesse':'s-interesse','Desistente':'s-desistente'};
+const STATUS_BADGE = {'Matrícula efetivada':'b-ok','Fechando':'b-t','Em análise':'b-wait','Interesse':'b-m','Desistente':'b-g'};
+const ATEND = UNIDADE === 'bessa' ? ['Laís','Thiago'] : ['Graça','Plácido','Arthur'];
+const RENEG = ['Pendente','Em negociação','Acordo firmado','Quitado'];
+const RENEG_CLS = {'Pendente':'r-pendente','Em negociação':'r-negociacao','Acordo firmado':'r-acordo','Quitado':'r-quitado'};
+
+const S = { user:null, alunos:[], todos:[], leads:[], turmas:[], reneg:[], vagas:{}, tab:'rem', tmSerie:'', dirty:false, cmp:null, cmpOn:false };
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TZ = 'America/Fortaleza';
+const fmtDT = ts => ts ? new Date(ts).toLocaleString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+const fmtD = d => d ? new Date(d+'T12:00:00').toLocaleDateString('pt-BR') : '';
+function toLocalInput(ts){ // ISO -> valor de <input type=datetime-local> no fuso da escola
+  if(!ts) return '';
+  const p = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(ts));
+  const g = t=>p.find(x=>x.type===t).value;
+  return `${g('year')}-${g('month')}-${g('day')}T${g('hour')==='24'?'00':g('hour')}:${g('minute')}`;
+}
+function fromLocalInput(v){ return v ? new Date(v+':00-03:00').toISOString() : null; } // Fortaleza = UTC-3 (sem horário de verão)
+const serieIdx = s => SERIES.indexOf(s);
+const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const daysSince = ts => Math.floor((Date.now()-new Date(ts).getTime())/86400000);
+// padronização de nomes (Inicial Maiúscula) e telefones ((DDD) 99999-9999)
+function titulo(s){ let x=String(s||'').trim().replace(/\s+/g,' ').toLowerCase().replace(/(^|[^\p{L}])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()); x=x.replace(/ (De|Da|Do|Das|Dos|E|Ou|Di|Del|Van|Von)(?= )/g,m=>m.toLowerCase()); return x; }
+function fone(s){ if(!s) return s; const parts=String(s).trim().split(/\s*[\/;,]\s*|\s+ou\s+|\s+e\s+/).filter(Boolean); return parts.map(p=>{ if(p.includes('@')) return p.trim(); let d=p.replace(/\D/g,''); if((d.length===12||d.length===13)&&d.startsWith('55')) d=d.slice(2); if(d.length===8&&/[6-9]/.test(d[0])) d='9'+d; if(d.length===8||d.length===9) d='83'+d; if(d.length===10&&/[6-9]/.test(d[2])) d=d.slice(0,2)+'9'+d.slice(2); if(d.length===11) return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`; if(d.length===10) return `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`; return p.trim(); }).join(' / '); }
+
+let toastT; function toast(msg, err){ const t=$('#toast'); t.textContent=msg; t.className='on'+(err?' err':''); clearTimeout(toastT); toastT=setTimeout(()=>t.className='',err?4000:1600); }
+
+// ===================== ACESSO (login do Painel) =====================
+function aviso(msg){ $('#login').style.display='grid'; $('#app').style.display='none'; $('#aviso').textContent=msg; }
+(async function init(){
+  if(!PAINEL) return;
+  const {data, error} = await sb.rpc('crm_eu', {p_unidade:UNIDADE});
+  if(error || !data){ aviso(error && /JWT|expired/i.test(error.message) ? 'Sua sessão expirou. Saia do Painel e entre de novo.' : error && !/acesso/i.test(error.message) ? 'Não foi possível abrir: '+error.message : 'Você não tem acesso a este CRM.'); return; }
+  S.user = { nome:data.nome, login:data.login };
+  $('#uname').textContent = S.user.nome; $('#uini').textContent = S.user.nome.charAt(0).toUpperCase();
+  $('#btnReset').hidden = S.user.login!=='arthur';
+  $('#login').style.display='none'; $('#app').style.display='block';
+  buildStatic(); subscribe(); setInterval(loadAll, 60000); loadAll();
+})();
+
+// mesmos comandos de sempre, agora sobre o login do Painel
+$('#btnOut').addEventListener('click', ()=>PAINEL.logout());
+$('#btnPwd').addEventListener('click', ()=>{ $('#mPwd').classList.add('on'); $('#pwdForm').reset(); $('#perr').hidden=true; });
+$('#pwdCancel').addEventListener('click', ()=>$('#mPwd').classList.remove('on'));
+$('#pwdForm').addEventListener('submit', async e=>{
+  e.preventDefault(); const f=e.target;
+  if(f.p1.value!==f.p2.value){ $('#perr').textContent='As senhas não conferem.'; $('#perr').hidden=false; return; }
+  try{ await PAINEL.trocarSenhaCrm(f.p1.value); }catch(err){ $('#perr').textContent='Não foi possível trocar: '+err.message; $('#perr').hidden=false; return; }
+  $('#mPwd').classList.remove('on'); toast('Senha alterada');
+});
+// redefinir senha de outro usuário (somente arthur; a checagem definitiva é feita no banco)
+$('#btnReset').addEventListener('click', async ()=>{ const f=$('#resetForm'); f.reset(); $('#rerr').hidden=true; $('#mReset').classList.add('on'); f.login.focus(); const {data}=await sb.rpc('crm_acessos'); $('#resetUsers').innerHTML=(data||[]).filter(u=>u.login!=='arthur').map(u=>`<option value="${esc(u.login)}">${esc(u.nome)}</option>`).join(''); });
+$('#resetCancel').addEventListener('click', ()=>$('#mReset').classList.remove('on'));
+$('#resetForm').addEventListener('submit', async e=>{
+  e.preventDefault(); const f=e.target; const login=f.login.value.trim().toLowerCase();
+  const {error} = await sb.rpc('crm_senha_definir', {p_login:login, p_senha:f.p1.value});
+  if(error){ $('#rerr').textContent='Não foi possível redefinir: '+error.message; $('#rerr').hidden=false; return; }
+  $('#mReset').classList.remove('on'); toast('Senha de '+login+' redefinida ✓');
+});
+
+// ===================== DADOS =====================
+let loadT;
+function scheduleLoad(){ clearTimeout(loadT); loadT=setTimeout(loadAll, 250); }
+async function loadAll(){
+  const [a,l,t,r,cfg,ind] = await Promise.all([
+    sb.from(PRE+'alunos_2026').select('*'),
+    sb.from(PRE+'leads').select('*'),
+    sb.from(PRE+'turmas_2027').select('*'),
+    sb.from(PRE+'renegociacao').select('*'),
+    sb.from('crm_config').select('*').eq('unidade', UNIDADE),
+    sb.rpc('crm_indicadores').then(r=>r, e=>({error:e})),
+  ]);
+  const err = a.error||l.error||t.error||r.error;
+  if(err){ if(/JWT|token|expired|session|401/i.test(err.message))aviso('Sua sessão expirou. Saia do Painel e entre de novo.'); else toast('Erro ao carregar: '+err.message, true); return; }
+  const byNome = (x,y)=>x.nome.localeCompare(y.nome,'pt-BR');
+  S.todos = a.data.sort((x,y)=>serieIdx(x.serie_2026)-serieIdx(y.serie_2026) || byNome(x,y));
+  S.alunos = S.todos.filter(x=>!x.concluinte); // concluintes (3ª série) ficam fora da rematrícula
+  S.leads = l.data.sort((x,y)=>new Date(y.primeiro_contato)-new Date(x.primeiro_contato));
+  S.turmas = t.data.sort((x,y)=>serieIdx(x.serie)-serieIdx(y.serie) || byNome(x,y));
+  S.reneg = r.data;
+  if(cfg.data) cfg.data.forEach(c=>S.vagas[c.serie]=c.vagas);
+  if(ind && !ind.error && ind.data) S.cmp = ind.data;
+  render();
+}
+function subscribe(){
+  sb.channel('crm-'+UNIDADE)
+    .on('postgres_changes',{event:'*',schema:'public',table:PRE+'alunos_2026'},scheduleLoad)
+    .on('postgres_changes',{event:'*',schema:'public',table:PRE+'leads'},scheduleLoad)
+    .on('postgres_changes',{event:'*',schema:'public',table:PRE+'turmas_2027'},scheduleLoad)
+    .on('postgres_changes',{event:'*',schema:'public',table:PRE+'renegociacao'},scheduleLoad)
+    .on('postgres_changes',{event:'*',schema:'public',table:'crm_config'},scheduleLoad)
+    .subscribe();
+}
+async function upd(table, key, id, patch){
+  patch.atualizado_por = S.user.nome;
+  const {error} = await sb.from(table).update(patch).eq(key, id);
+  if(error){ toast('Erro ao salvar: '+error.message, true); }
+  else toast('Salvo ✓');
+  scheduleLoad();
+}
+// evita re-render enquanto alguém digita numa célula
+function isEditing(){ const a=document.activeElement; return a && a.closest('.tbl-wrap') && (a.tagName==='TEXTAREA' || (a.tagName==='INPUT' && !['checkbox'].includes(a.type))); }
+document.addEventListener('focusout', ()=>{ if(S.dirty){ S.dirty=false; setTimeout(render,50);} });
+
+// ===================== ESTRUTURA FIXA =====================
+function buildStatic(){
+  const opt=(arr,sel='')=>arr.map(s=>`<option ${s===sel?'selected':''}>${esc(s)}</option>`).join('');
+  $('#rem-serie').innerHTML = '<option value="">Todas</option>'+opt(SERIES_2026);
+  $('#nv-st').innerHTML = '<option value="">Todos</option>'+opt(STATUS);
+  $('#nv-turma').innerHTML = '<option value="">Todas</option>'+opt(SERIES);
+  $('#nv-at').innerHTML = '<option value="">Todos</option>'+opt(ATEND)+'<option value="__none">Sem atendente</option>';
+  $('#leadForm [name=turma_interesse]').innerHTML = '<option value="">Selecione…</option>'+opt(SERIES);
+  $('#leadForm [name=atendente]').innerHTML = '<option value="">—</option>'+opt(ATEND, ATEND.includes(S.user.nome)?S.user.nome:'');
+  $$('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{ S.tab=b.dataset.tab; $$('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b)); $$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+S.tab)); render(); }));
+  ['#rem-serie','#rem-sit','#rem-q','#nv-st','#nv-turma','#nv-at','#nv-q','#tm-orig','#tm-doc','#tm-q','#rg-sit','#rg-q'].forEach(s=>$(s).addEventListener('input',render));
+  $('#rem-jump').addEventListener('change', e=>{
+    const id=e.target.value; if(!id) return;
+    $('#rem-serie').value=''; $('#rem-sit').value=''; $('#rem-q').value=''; render();
+    const tr=$(`#rem-tbl tr[data-id="${id}"]`); if(tr){ tr.scrollIntoView({block:'center',behavior:'smooth'}); tr.classList.add('hl'); setTimeout(()=>tr.classList.remove('hl'),2500); }
+    e.target.value='';
+  });
+  // novo contato
+  $('#nv-add').addEventListener('click', ()=>{ const f=$('#leadForm'); f.reset(); f.primeiro_contato.value=toLocalInput(new Date().toISOString()); if(ATEND.includes(S.user.nome)) f.atendente.value=S.user.nome; $('#mLead').classList.add('on'); f.nome_aluno.focus(); });
+  $('#leadCancel').addEventListener('click', ()=>$('#mLead').classList.remove('on'));
+  $('#leadForm').addEventListener('submit', async e=>{
+    e.preventDefault(); const f=e.target;
+    const row = {
+      turma_interesse:f.turma_interesse.value, nome_aluno:titulo(f.nome_aluno.value), nome_responsavel:titulo(f.nome_responsavel.value)||null,
+      contato_responsavel:fone(f.contato_responsavel.value.trim())||null, primeiro_contato:fromLocalInput(f.primeiro_contato.value),
+      atendente:f.atendente.value||null, agendamento:f.agendamento.value==='true', data_agendamento:fromLocalInput(f.data_agendamento.value),
+      historico:f.historico.value.trim()||null, status: f.agendamento.value==='true'?'Em análise':'Interesse',
+      criado_por:S.user.nome, atualizado_por:S.user.nome };
+    const {error} = await sb.from(PRE+'leads').insert(row);
+    if(error){ toast('Erro ao salvar: '+error.message,true); return; }
+    $('#mLead').classList.remove('on'); toast('Contato cadastrado ✓'); scheduleLoad();
+  });
+  // edição inline (delegada)
+  $('main').addEventListener('change', onCellChange);
+  $('main').addEventListener('click', onCellClick);
+  // CSV
+  $('#rem-csv').addEventListener('click',()=>csv('rematriculas_2027', $('#rem-tbl')));
+  $('#nv-csv').addEventListener('click',()=>csv('novas_matriculas_2027', $('#nv-tbl')));
+  $('#tm-csv').addEventListener('click',()=>csv('turmas_2027', $('#tm-tbl')));
+  $('#rg-csv').addEventListener('click',()=>csv('renegociacao', $('#rg-tbl')));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') $$('.modal').forEach(m=>m.classList.remove('on')); });
+  $('#ind-cmp-btn').addEventListener('click', ()=>{ S.cmpOn=!S.cmpOn; renderCmp(); if(S.cmpOn) $('#ind-cmp').scrollIntoView({behavior:'smooth',block:'nearest'}); });
+}
+
+function onCellChange(e){
+  const el=e.target; if(!el.dataset.f) return;
+  const tr=el.closest('tr'); const table=el.closest('table').dataset.table; const id=tr.dataset.id; const key=tr.dataset.key||'id';
+  let v;
+  if(el.type==='checkbox') v=el.checked;
+  else if(el.type==='number') v = el.value===''?null:parseFloat(el.value);
+  else if(el.type==='datetime-local') v = fromLocalInput(el.value);
+  else if(el.dataset.bool) v = el.value==='true';
+  else v = el.value===''?null:el.value;
+  if(v && (el.dataset.f==='nome_aluno'||el.dataset.f==='nome_responsavel')){ v=titulo(v); el.value=v; }
+  if(v && el.dataset.f==='contato_responsavel'){ v=fone(v); el.value=v; }
+  if(el.dataset.f==='desistente'){ if(v){ el.checked=false; openDesistencia(tr.dataset.id); } else { upd(table, key, id, {desistente:false}); } return; }
+  const patch={[el.dataset.f]:v};
+  if(el.dataset.f==='rematriculado' && v) patch.rematriculado_por=S.user.nome;
+  if(el.dataset.f==='matricula_fechada' && v) patch.fechada_por=S.user.nome;
+  if(el.dataset.f==='status' && v==='Matrícula efetivada') { patch.matricula_fechada=true; patch.fechada_por=S.user.nome; }
+  if(el.dataset.f==='status' || el.dataset.f==='situacao') el.className='cell st '+(STATUS_CLS[v]||RENEG_CLS[v]||'');
+  upd(table, key, id, patch);
+}
+function onCellClick(e){
+  const b=e.target.closest('button[data-del]'); if(!b) return;
+  if(b.dataset.armed){ sb.from(PRE+'leads').delete().eq('id',b.dataset.del).then(({error})=>{ if(error) toast('Erro: '+error.message,true); else toast('Contato excluído'); scheduleLoad(); }); }
+  else { b.dataset.armed='1'; b.textContent='Confirmar exclusão?'; b.classList.add('danger'); setTimeout(()=>{ b.dataset.armed=''; b.textContent='Excluir'; b.classList.remove('danger'); },3500); }
+}
+
+// ===================== RENDER =====================
+function render(){
+  if(isEditing()){ S.dirty=true; return; }
+  const remPend = S.alunos.filter(a=>!a.rematriculado&&!a.desistente).length;
+  $('#n-rem').textContent = remPend; $('#n-rem').classList.toggle('zero', remPend===0); $('#n-rem-tot').textContent = 'pendentes · '+S.alunos.length;
+  const nvPend = S.leads.filter(l=>l.status!=='Matrícula efetivada'&&l.status!=='Desistente').length;
+  $('#n-novas').textContent = nvPend; $('#n-novas').classList.toggle('zero', nvPend===0); $('#n-novas-tot').textContent = 'em andamento · '+S.leads.length;
+  $('#n-turmas').textContent = S.turmas.length;
+  $('#n-reneg').textContent = S.reneg.filter(r=>r.situacao!=='Quitado').length;
+  ({rem:renderRem, novas:renderNovas, turmas:renderTurmas, reneg:renderReneg, ind:renderInd})[S.tab]();
+}
+const tile=(v,l,c)=>`<div class="tile ${c||''}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+const ck=(f,on,cls,title)=>`<input type="checkbox" class="ck ${cls}" data-f="${f}" ${on?'checked':''} title="${title||''}">`;
+const txt=(f,v,ph)=>`<input type="text" class="cell" data-f="${f}" value="${esc(v)}" placeholder="${ph||''}">`;
+
+// ---------- Rematrículas ----------
+function renderRem(){
+  const A=S.alunos;
+  const rem=A.filter(a=>a.rematriculado).length, ina=A.filter(a=>a.inadimplente&&!a.desistente).length, des=A.filter(a=>a.desistente).length, wait=A.filter(a=>!a.rematriculado&&!a.inadimplente&&!a.desistente).length;
+  $('#rem-tiles').innerHTML = tile(A.length,`Alunos atuais (${NOVA} à 2ª série)`,'g')+tile(rem,`Rematriculados · ${A.length?Math.round(rem/A.length*100):0}%`,'ok')+tile(ina,'Inadimplentes','bad')+tile(wait,'Aguardando rematrícula','wait')+tile(des,`Desistentes · ${A.length?Math.round(des/A.length*100):0}%`,'bad');
+  // lista suspensa
+  const jump=$('#rem-jump');
+  if(jump.options.length<=1){
+    jump.innerHTML='<option value="">Selecione um aluno…</option>'+SERIES_2026.map(s=>`<optgroup label="${s} (2026)">`+A.filter(a=>a.serie_2026===s).map(a=>`<option value="${a.id}">${esc(a.nome)} — ${a.matricula}</option>`).join('')+'</optgroup>').join('');
+  }
+  const fs=$('#rem-serie').value, fsit=$('#rem-sit').value, q=norm($('#rem-q').value);
+  const rows=A.filter(a=>(!fs||a.serie_2026===fs)&&(!q||norm(a.nome).includes(q)||a.matricula.includes(q))&&(!fsit||sit(a)===fsit||(fsit==='Inadimplente'&&a.inadimplente&&!a.desistente)));
+  function sit(a){ return a.desistente?'Desistente':(a.rematriculado?'Rematriculado':(a.inadimplente?'Inadimplente':'Aguardando')); }
+  let html='', last='';
+  for(const a of rows){
+    if(a.serie_2026!==last){ last=a.serie_2026; html+=`<tr class="grp"><td colspan="11">${last} · 2026 → ${SERIES[serieIdx(last)+1]} · 2027 <span class="muted">(${A.filter(x=>x.serie_2026===last).length} alunos)</span></td></tr>`; }
+    const badges = a.desistente ? '<span class="badge" style="background:#7A2219;color:#fff">Desistente</span>' : (a.rematriculado?'<span class="badge b-ok">Rematriculado</span>':'')+(a.inadimplente?'<span class="badge b-bad">Inadimplente</span>':'')+(!a.rematriculado&&!a.inadimplente?'<span class="badge b-wait">Aguardando</span>':'');
+    html+=`<tr data-id="${a.id}" class="${a.desistente?'des':''}">
+      <td class="num muted">${a.matricula}</td><td class="name">${esc(a.nome)}</td><td>${a.serie_2026}</td><td>${a.serie_2027}</td>
+      <td class="c">${a.desistente?'<span class="muted" title="Aluno desistente">—</span>':ck('rematriculado',a.rematriculado,'ok','Marcar como rematriculado')}</td>
+      <td class="dt">${a.rematriculado_em?fmtDT(a.rematriculado_em)+(a.rematriculado_por?` <span class="muted">· ${esc(a.rematriculado_por)}</span>`:''):'<span class="muted">—</span>'}</td>
+      <td class="c">${ck('inadimplente',a.inadimplente,'bad','Marcar como inadimplente (vai para Renegociação)')}</td>
+      <td class="c">${ck('desistente',a.desistente,'des','Marcar como desistente (exige justificativa)')}</td>
+      <td><div class="bstack">${badges}</div></td>
+      <td>${a.desistente?`<div class="just"><b>Desistência:</b> ${esc(a.justificativa_desistencia||'')}${a.desistente_em?` <span class="muted">· ${fmtDT(a.desistente_em)}${a.desistente_por?' · '+esc(a.desistente_por):''}</span>`:''}</div>`:''}${txt('observacao',a.observacao,'anotações…')}</td>
+      <td class="muted">${esc(a.atualizado_por||'')}</td></tr>`;
+  }
+  $('#rem-tbl tbody').innerHTML = html || `<tr><td colspan="11" class="empty">Nenhum aluno encontrado.</td></tr>`;
+}
+
+// ---------- Novas matrículas ----------
+function sugestao(l){
+  if(l.matricula_fechada) return 'Matrícula efetivada';
+  if(l.proposta_enviada && (l.visita_realizada||l.atendimento_realizado)) return 'Fechando';
+  if(l.atendimento_realizado||l.visita_realizada||l.agendamento) return 'Em análise';
+  return 'Interesse';
+}
+function heat(l){ const n={'Desistente':0,'Interesse':1,'Em análise':2,'Fechando':3,'Matrícula efetivada':4}[l.status]??1; return '<span class="heat">'+[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')+'</span>'; }
+function renderNovas(){
+  const L=S.leads;
+  const c=s=>L.filter(l=>l.status===s).length;
+  $('#nv-tiles').innerHTML = tile(L.length,'Contatos registrados','g')+tile(c('Matrícula efetivada'),'Matrículas efetivadas','ok')+tile(c('Fechando'),'Fechando','t')+tile(c('Em análise'),'Em análise','wait')+tile(c('Interesse'),'Interesse','m')+tile(c('Desistente'),'Desistentes','');
+  const fst=$('#nv-st').value, ft=$('#nv-turma').value, fa=$('#nv-at').value, q=norm($('#nv-q').value);
+  const rows=L.filter(l=>(!fst||l.status===fst)&&(!ft||l.turma_interesse===ft)&&(!fa||(fa==='__none'?!l.atendente:l.atendente===fa))&&(!q||norm(l.nome_aluno+' '+(l.nome_responsavel||'')+' '+(l.contato_responsavel||'')).includes(q)));
+  const opt=(arr,sel,blank)=>(blank?`<option value="">${blank}</option>`:'')+arr.map(s=>`<option ${s===sel?'selected':''}>${esc(s)}</option>`).join('');
+  let html='';
+  for(const l of rows){
+    const sug=sugestao(l); const d=daysSince(l.atualizado_em);
+    let hint = '';
+    if(l.status!=='Matrícula efetivada' && l.status!=='Desistente' && d>=14) hint=`<div class="sug warn">⚠ sem movimentação há ${d} dias</div>`;
+    else if(sug!==l.status && !l.matricula_fechada) hint=`<div class="sug">Sugestão pelo andamento: ${sug}</div>`;
+    html+=`<tr data-id="${l.id}">
+      <td><select class="cell" data-f="turma_interesse">${opt(SERIES,l.turma_interesse)}</select></td>
+      <td class="name">${txt('nome_aluno',l.nome_aluno)}</td>
+      <td>${txt('nome_responsavel',l.nome_responsavel,'responsável')}</td>
+      <td>${txt('contato_responsavel',l.contato_responsavel,'telefone / e-mail')}</td>
+      <td class="dt"><input type="datetime-local" class="cell" data-f="primeiro_contato" value="${toLocalInput(l.primeiro_contato)}"></td>
+      <td class="c"><select class="cell ${l.agendamento?'st s-analise':''}" data-f="agendamento" data-bool="1" style="min-width:70px"><option value="false" ${!l.agendamento?'selected':''}>Não</option><option value="true" ${l.agendamento?'selected':''}>Sim</option></select></td>
+      <td class="dt"><input type="datetime-local" class="cell" data-f="data_agendamento" value="${toLocalInput(l.data_agendamento)}"></td>
+      <td><select class="cell" data-f="atendente">${opt(ATEND,l.atendente,'—')}</select></td>
+      <td class="c">${ck('atendimento_realizado',l.atendimento_realizado,'doc','Atendimento realizado')}</td>
+      <td class="c">${ck('visita_realizada',l.visita_realizada,'doc','Visitou a escola')}</td>
+      <td class="c">${ck('proposta_enviada',l.proposta_enviada,'doc','Proposta / valores enviados')}</td>
+      <td><textarea class="cell" data-f="historico" rows="2" placeholder="registre cada contato…">${esc(l.historico)}</textarea></td>
+      <td class="dt"><input type="date" class="cell" data-f="proximo_retorno" value="${l.proximo_retorno||''}"></td>
+      <td><select class="cell st ${STATUS_CLS[l.status]||''}" data-f="status">${opt(STATUS,l.status)}</select>${heat(l)}${hint}</td>
+      <td class="c">${ck('matricula_fechada',l.matricula_fechada,'ok','Fechar matrícula → entra na turma 2027')}${l.fechada_em?`<div class="sug">${fmtDT(l.fechada_em)}${l.fechada_por?' · '+esc(l.fechada_por):''}</div>`:''}</td>
+      <td><button class="btn g sm" data-del="${l.id}">Excluir</button></td></tr>`;
+  }
+  $('#nv-tbl tbody').innerHTML = html || `<tr><td colspan="16" class="empty">Nenhum contato ainda. Clique em <b>+ Novo contato</b> para registrar o primeiro atendimento.</td></tr>`;
+}
+
+// ---------- Turmas 2027 ----------
+const DOCS=[['contrato_assinado','Contrato'],['documentos_pessoais','Docs pessoais'],['comprovante_residencia','Comprovante'],['historico_escolar','Histórico']];
+const docsOk=t=>DOCS.filter(([f])=>t[f]).length;
+function renderTurmas(){
+  const T=S.turmas;
+  const completos=T.filter(t=>docsOk(t)===4).length;
+  $('#tm-tiles').innerHTML = tile(T.length,'Alunos confirmados para 2027','g')+tile(T.filter(t=>t.origem==='Rematrícula').length,'Rematrículas','t')+tile(T.filter(t=>t.origem==='Novato').length,'Novatos','m')+tile(completos,'Documentação completa','ok')+tile(T.length-completos,'Documentação pendente','wait');
+  $('#tm-chips').innerHTML = `<button class="${S.tmSerie===''?'on':''}" data-s="">Todas <span class="n">${T.length}</span></button>`+SERIES.map(s=>`<button class="${S.tmSerie===s?'on':''}" data-s="${s}">${s} <span class="n">${T.filter(t=>t.serie===s).length}</span></button>`).join('');
+  $$('#tm-chips button').forEach(b=>b.onclick=()=>{ S.tmSerie=b.dataset.s; render(); });
+  const fo=$('#tm-orig').value, fd=$('#tm-doc').value, q=norm($('#tm-q').value);
+  const rows=T.filter(t=>(!S.tmSerie||t.serie===S.tmSerie)&&(!fo||t.origem===fo)&&(!fd||(fd==='completa'?docsOk(t)===4:docsOk(t)<4))&&(!q||norm(t.nome).includes(q)||(t.matricula||'').includes(q)));
+  let html='', last='';
+  for(const t of rows){
+    if(t.serie!==last){ last=t.serie; html+=`<tr class="grp"><td colspan="11">${last} · 2027 <span class="muted">(${T.filter(x=>x.serie===last).length} alunos${last===NOVA?' · turma formada só por novatos':''})</span></td></tr>`; }
+    const n=docsOk(t);
+    html+=`<tr data-id="${t.id}">
+      <td>${t.serie}</td><td class="name">${esc(t.nome)}</td><td class="num muted">${t.matricula||'<span class="muted">novato</span>'}</td>
+      <td><span class="badge ${t.origem==='Rematrícula'?'b-t':'b-m'}">${t.origem}</span></td>
+      ${DOCS.map(([f,l])=>`<td class="c">${ck(f,t[f],'doc',l)}</td>`).join('')}
+      <td><span class="prog">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}<b>${n}/4</b></span> ${n===4?'<span class="badge b-ok">Completa</span>':''}</td>
+      <td>${txt('observacao',t.observacao,'ex.: falta RG do responsável')}</td>
+      <td class="muted">${esc(t.atualizado_por||'')}</td></tr>`;
+  }
+  $('#tm-tbl tbody').innerHTML = html || `<tr><td colspan="11" class="empty">Nenhum aluno confirmado para esta seleção. Alunos entram aqui ao marcar <b>Rematriculado</b> ou <b>Matrícula fechada</b>.</td></tr>`;
+}
+
+// ---------- Renegociação ----------
+function renderReneg(){
+  const R=S.reneg.map(r=>({...r, aluno:S.todos.find(a=>a.id===r.aluno_id)})).filter(r=>r.aluno).sort((x,y)=>RENEG.indexOf(x.situacao)-RENEG.indexOf(y.situacao)||x.aluno.nome.localeCompare(y.aluno.nome,'pt-BR'));
+  const c=s=>R.filter(r=>r.situacao===s).length;
+  const total=R.filter(r=>r.situacao!=='Quitado').reduce((s,r)=>s+(Number(r.valor_devido)||0),0);
+  const brl=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const mesBR=ym=>{ const [y,m]=String(ym||'').split('-'); return m?['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+m-1]+'/'+y.slice(2):''; };
+  const fmtMA=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'}):'';
+  const ativos=R.filter(r=>r.situacao!=='Quitado');
+  const totAtr=ativos.reduce((s,r)=>s+(Number(r.valor_atraso)||0),0), nParc=ativos.reduce((s,r)=>s+(Number(r.parcelas_atraso)||0),0);
+  const upd=R.map(r=>r.active_atualizado_em).filter(Boolean).sort().pop();
+  $('#rg-active-upd').textContent = upd ? 'Dados do Active atualizados em '+fmtDT(upd)+'.' : '';
+  $('#rg-tiles').innerHTML = tile(R.length,'Alunos em renegociação','bad')+tile(c('Pendente'),'Pendentes','bad')+tile(c('Em negociação'),'Em negociação','wait')+tile(c('Acordo firmado'),'Acordo firmado','t')+tile(c('Quitado'),'Quitados','ok')+tile(brl(totAtr),'Em atraso no Active (não quitados)','bad')+tile(nParc,'Parcelas vencidas (não quitados)','wait')+tile(brl(total),'Valor devido informado','g');
+  const fs=$('#rg-sit').value, q=norm($('#rg-q').value);
+  const rows=R.filter(r=>(!fs||r.situacao===fs)&&(!q||norm(r.aluno.nome).includes(q)||r.aluno.matricula.includes(q)));
+  const opt=(arr,sel)=>arr.map(s=>`<option ${s===sel?'selected':''}>${esc(s)}</option>`).join('');
+  let html='';
+  for(const r of rows){ const a=r.aluno;
+    html+=`<tr data-id="${r.aluno_id}" data-key="aluno_id">
+      <td class="name">${esc(a.nome)}</td><td class="num muted">${a.matricula}</td><td>${a.serie_2026}</td>
+      <td class="dt">${a.inadimplente?fmtDT(a.inadimplente_em):'<span class="badge b-ok">Regularizado</span>'}</td>
+      <td>${a.concluinte?'<span class="badge b-g" title="3ª série de 2026 — não entra na rematrícula">Concluinte · 3ª série</span>':(a.rematriculado?'<span class="badge b-ok">Rematriculado</span>':'<span class="badge b-wait">Aguardando</span>')}</td>
+      <td>${r.parcelas_atraso!=null?`<details class="tit"><summary><b>${r.parcelas_atraso}</b> parcela${r.parcelas_atraso===1?'':'s'}${r.vencimento_mais_antigo?` <span class="muted">desde ${fmtMA(r.vencimento_mais_antigo)}</span>`:''}</summary><ul>${(r.titulos_atraso||[]).map(t=>`<li>${mesBR(t.v)} · ${esc(t.s)}${t.p&&t.p!=='TAXA'?' ('+esc(t.p)+'/12)':''} · <b>${brl(t.vr)}</b> <span class="muted">(${brl(t.vs)})</span></li>`).join('')}</ul></details>`:'<span class="muted">—</span>'}</td>
+      <td class="fin">${r.valor_atraso!=null?`<b>${brl(r.valor_atraso)}</b><div class="sug">nominal ${brl(r.valor_atraso_nominal)} · total em aberto ${brl(r.total_aberto)}</div>`:'<span class="muted">—</span>'}</td>
+      <td><select class="cell st ${RENEG_CLS[r.situacao]||''}" data-f="situacao">${opt(RENEG,r.situacao)}</select></td>
+      <td><input type="number" step="0.01" min="0" class="cell" data-f="valor_devido" value="${r.valor_devido??''}" placeholder="0,00"></td>
+      <td><textarea class="cell" data-f="proposta" rows="2" placeholder="parcelamento, desconto, datas…">${esc(r.proposta)}</textarea></td>
+      <td><textarea class="cell" data-f="observacao" rows="2" placeholder="observações">${esc(r.observacao)}</textarea></td>
+      <td class="muted">${esc(r.atualizado_por||'')}</td></tr>`;
+  }
+  $('#rg-tbl tbody').innerHTML = html || `<tr><td colspan="12" class="empty">Nenhum aluno em renegociação. Marque <b>Inadimplente</b> na aba Rematrículas para enviar ao financeiro.</td></tr>`;
+}
+
+
+// ---------- Desistência ----------
+function openDesistencia(id){
+  const a=S.alunos.find(x=>String(x.id)===String(id)); if(!a) return;
+  const f=$('#desForm'); f.reset(); f.dataset.id=id; $('#desNome').textContent=a.nome+' · '+a.serie_2026+' de 2026'; $('#mDes').classList.add('on'); f.just.focus();
+}
+$('#desCancel').addEventListener('click', ()=>{ $('#mDes').classList.remove('on'); render(); });
+$('#desForm').addEventListener('submit', async e=>{
+  e.preventDefault(); const f=e.target; const just=f.just.value.trim();
+  if(just.length<5){ toast('Escreva a justificativa da desistência.', true); return; }
+  $('#mDes').classList.remove('on');
+  await upd(PRE+'alunos_2026', 'id', f.dataset.id, {desistente:true, desistente_por:S.user.nome, justificativa_desistencia:just});
+});
+
+// ===================== INDICADORES =====================
+// Cores fixas (hex) para os gráficos SVG
+const IC = {ok:'#2E9E5B', ok2:'#7CC59A', bad:'#D6453A', wait:'#FBB033', t:'#52A7B0', t2:'#A9D3D8', m:'#A4378C', g:'#8E8A84', line:'#F1ECE2', graf:'#3B3B3B'};
+// Os cálculos trabalham com "linhas ponderadas" (cada linha tem n). Na própria unidade n=1 por registro;
+// no comparativo, o servidor manda só contagens agrupadas (sem nomes de alunos).
+const sumN=(arr,p)=>(arr||[]).reduce((s,r)=>s+((!p||p(r))?(Number(r.n)||0):0),0);
+const ratio=(a,b)=>b?a/b:null;
+const pc=v=>v===null||v===undefined||isNaN(v)?'—':Math.round(v*100)+'%';
+function unitFromState(){
+  const ativos=S.leads.filter(l=>l.status!=='Matrícula efetivada'&&l.status!=='Desistente');
+  const fech=S.leads.filter(l=>l.fechada_em&&l.primeiro_contato).map(l=>(new Date(l.fechada_em)-new Date(l.primeiro_contato))/86400000).filter(d=>d>=0);
+  return {
+    alunos: S.todos.map(a=>({serie_2026:a.serie_2026, serie_2027:a.serie_2027, rematriculado:!!a.rematriculado, inadimplente:!!a.inadimplente, desistente:!!a.desistente, concluinte:!!a.concluinte, n:1})),
+    leads: S.leads.map(l=>({turma_interesse:l.turma_interesse, status:l.status, atendente:l.atendente||'', atendimento_realizado:!!l.atendimento_realizado, visita_realizada:!!l.visita_realizada, proposta_enviada:!!l.proposta_enviada, mes:toLocalInput(l.primeiro_contato).slice(0,7), n:1})),
+    turmas: S.turmas.map(t=>({serie:t.serie, origem:t.origem, docs_ok:docsOk(t)===4, n:1})),
+    reneg: S.reneg.map(r=>({situacao:r.situacao, n:1})),
+    vagas: {...S.vagas},
+    dias_fech: fech.length ? fech.reduce((a,b)=>a+b,0)/fech.length : null,
+    parados: ativos.filter(l=>daysSince(l.atualizado_em)>=14).length,
+  };
+}
+function calcMetrics(U){
+  const A=U.alunos||[], L=U.leads||[], T=U.turmas||[], R=U.reneg||[];
+  const total=sumN(A), aptos=sumN(A,a=>!a.concluinte), rem=sumN(A,a=>a.rematriculado&&!a.concluinte), des=sumN(A,a=>a.desistente&&!a.concluinte), inad=sumN(A,a=>a.inadimplente&&!a.desistente), inadNR=sumN(A,a=>a.inadimplente&&!a.desistente&&!a.rematriculado&&!a.concluinte), pend=aptos-rem-des;
+  const porTurmaInad=SERIES.map(s=>{ const g=A.filter(a=>a.serie_2026===s); const tot=sumN(g), i=sumN(g,a=>a.inadimplente&&!a.desistente); return {s, tot, inad:i, taxa:ratio(i,tot)}; }).filter(r=>r.tot>0);
+  const porSerie=SERIES.filter(s=>A.some(a=>a.serie_2027===s)).map(s=>{ const g=A.filter(a=>a.serie_2027===s); const tot=sumN(g), r=sumN(g,a=>a.rematriculado), d=sumN(g,a=>a.desistente), i=sumN(g,a=>a.inadimplente&&!a.desistente), inr=sumN(g,a=>a.inadimplente&&!a.desistente&&!a.rematriculado); return {s,tot,rem:r,des:d,inad:i,inadNR:inr,pend:tot-r-d,ret:ratio(r,tot)}; });
+  const nL=sumN(L), st=s=>sumN(L,l=>l.status===s); const ef=st('Matrícula efetivada'), fe=st('Fechando'), an=st('Em análise'), it=st('Interesse'), de=st('Desistente');
+  const atend=sumN(L,l=>l.atendimento_realizado), visit=sumN(L,l=>l.visita_realizada), prop=sumN(L,l=>l.proposta_enviada);
+  const atendentes=[...ATEND,''].map(a=>{ const g=L.filter(l=>(l.atendente||'')===a); const n=sumN(g), e=sumN(g,l=>l.status==='Matrícula efetivada'), d=sumN(g,l=>l.status==='Desistente'); return {a:a||'Sem atendente', n, ef:e, de:d, conv:ratio(e,n)}; }).filter(x=>x.n>0);
+  const meses=[...new Set(L.map(l=>l.mes).filter(Boolean))].sort().map(m=>{ const g=L.filter(l=>l.mes===m); return {m, n:sumN(g), ef:sumN(g,l=>l.status==='Matrícula efetivada')}; });
+  const porTurmaLead=SERIES.map(s=>{ const g=L.filter(l=>l.turma_interesse===s); const n=sumN(g); return {s, n, ef:sumN(g,l=>l.status==='Matrícula efetivada'), fe:sumN(g,l=>l.status==='Fechando'), an:sumN(g,l=>l.status==='Em análise'), it:sumN(g,l=>l.status==='Interesse'), de:sumN(g,l=>l.status==='Desistente')}; }).filter(r=>r.n>0);
+  const conf=sumN(T), remT=sumN(T,t=>t.origem==='Rematrícula'), novT=sumN(T,t=>t.origem==='Novato'), docs=sumN(T,t=>t.docs_ok);
+  const vg=s=>{ const v=(U.vagas||{})[s]; return (v===null||v===undefined||v==='')?null:Number(v); };
+  const ocup=SERIES.map(s=>{ const g=T.filter(t=>t.serie===s); const c=sumN(g), r=sumN(g,t=>t.origem==='Rematrícula'), nv=sumN(g,t=>t.origem==='Novato'); const fch=sumN(L,l=>l.turma_interesse===s&&l.status==='Fechando'); const v=vg(s); return {s, conf:c, rem:r, nov:nv, fech:fch, vagas:v, rest:v===null?null:v-c, taxa:v?c/v:null}; });
+  const comV=ocup.filter(o=>o.vagas!==null); const totVagas=comV.length?comV.reduce((a,o)=>a+o.vagas,0):null; const confV=comV.reduce((a,o)=>a+o.conf,0);
+  const nR=sumN(R), quit=sumN(R,r=>r.situacao==='Quitado');
+  return { total,aptos,rem,des,inad,inadNR,pend, retencao:ratio(rem,aptos), evasao:ratio(des,aptos), inadimplencia:ratio(inad,total), porSerie, porTurmaInad,
+    nL,ef,fe,an,it,de, ativos:nL-ef-de, conv:ratio(ef,nL), convDec:ratio(ef,ef+de), desistLeads:ratio(de,nL), atend,visit,prop, atendentes, meses, porTurmaLead,
+    conf,remT,novT,docs, docsTaxa:ratio(docs,conf), ocup, totVagas, confV, ocupacao: totVagas?confV/totVagas:null, vagasRest: totVagas===null?null:Math.max(totVagas-confV,0), semVagas: ocup.filter(o=>o.vagas===null).length,
+    nR,quit, regulariz:ratio(quit,nR), dias_fech:(U.dias_fech===undefined||U.dias_fech===null)?null:Number(U.dias_fech), parados:Number(U.parados)||0 };
+}
+// --- peças gráficas (SVG/CSS puros) ---
+function ring(p,color,txt){ const r=40,c=2*Math.PI*r, v=Math.max(0,Math.min(1,p||0)); return `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" fill="none" stroke="${IC.line}" stroke-width="11"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c*(1-v)).toFixed(2)}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="21" fill="${IC.graf}">${txt}</text></svg>`; }
+function donut(parts,center){ const tot=parts.reduce((a,p)=>a+p.n,0); const r=36,c=2*Math.PI*r; let off=0;
+  const segs=parts.filter(p=>p.n>0).map(p=>{ const len=c*p.n/tot; const s=`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${p.color}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(c-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 50 50)"><title>${esc(p.label)}: ${p.n} (${Math.round(p.n/tot*100)}%)</title></circle>`; off+=len; return s; }).join('');
+  return `<div class="donut"><svg viewBox="0 0 100 100">${tot?segs:`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${IC.line}" stroke-width="20"/>`}<text x="50" y="55" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="17" fill="${IC.graf}">${center??tot}</text></svg><div class="dl">${parts.map(p=>`<span><i style="background:${p.color}"></i>${esc(p.label)} <b>${p.n}</b> <small>${tot?Math.round(p.n/tot*100):0}%</small></span>`).join('')}</div></div>`; }
+function sbar(parts,total,over){ return `<div class="sb">${over?'<i class="over" style="width:100%"></i>':parts.filter(p=>p[1]>0).map(([c,n,t])=>`<i style="width:${total?n/total*100:0}%;background:${c}" title="${esc(t||'')}: ${n}"></i>`).join('')}</div>`; }
+function brow(label,sub,bar,val){ return `<div class="brow"><div class="bl"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</div>${bar}<div class="bv">${val}</div></div>`; }
+const lgd=items=>`<div class="lg">${items.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>`;
+function cols(rows){
+  if(!rows.length) return '<div class="empty">Sem leads registrados.</div>';
+  const n=rows.length, cw=n>8?44:64, W=n*cw, H=176, top=22, base=138, max=Math.max(...rows.map(r=>r.n),1);
+  const h=v=>v/max*(base-top);
+  const mm=m=>{ const [y,mo]=m.split('-'); return ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][+mo-1]+'/'+y.slice(2); };
+  return `<svg class="cols" viewBox="0 0 ${W} ${H}" style="max-width:${Math.max(W,320)}px">${rows.map((r,i)=>{ const x=i*cw+cw*0.18, bw=cw*0.64; return `<rect x="${x}" y="${(base-h(r.n)).toFixed(1)}" width="${bw}" height="${h(r.n).toFixed(1)}" rx="4" fill="${IC.t2}"><title>${mm(r.m)}: ${r.n} leads</title></rect><rect x="${x}" y="${(base-h(r.ef)).toFixed(1)}" width="${bw}" height="${h(r.ef).toFixed(1)}" rx="4" fill="${IC.ok}"><title>${mm(r.m)}: ${r.ef} efetivadas</title></rect><text x="${x+bw/2}" y="${(base-h(r.n)-6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" font-family="Nunito,sans-serif" fill="${IC.graf}">${r.n}</text><text x="${x+bw/2}" y="${base+16}" text-anchor="middle" font-size="10.5" fill="#7B756B" font-weight="600">${mm(r.m)}</text><text x="${x+bw/2}" y="${base+30}" text-anchor="middle" font-size="10" fill="${IC.ok}" font-weight="700">${r.ef} ef.</text>`; }).join('')}</svg>`;
+}
+// --- aba ---
+function renderInd(){
+  const M=calcMetrics(unitFromState());
+  $('#ind-upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+  const kpi=(p,color,lbl,sub,tip)=>`<div class="kpi" title="${esc(tip)}">${ring(p,color,pc(p))}<div><div class="kl">${lbl}</div><div class="ks">${sub}</div></div></div>`;
+  $('#ind-kpis').innerHTML =
+    kpi(M.retencao,IC.ok,'Taxa de retenção',`<b>${M.rem}</b> de ${M.aptos} aptos já rematricularam<br>${M.pend} ainda pendente${M.pend===1?'':'s'}`,'Retenção = rematriculados ÷ alunos aptos à rematrícula (lista de 2026, sem a 3ª série)')
+   +kpi(M.inadimplencia,IC.bad,'Inadimplência',`<b>${M.inad}</b> de ${M.total} alunos inadimplentes<br>${M.inadNR} sem rematrícula · inclui a 3ª série`,'Inadimplência = alunos marcados como inadimplentes (não desistentes) ÷ todos os alunos de 2026, incluindo a 3ª série (concluintes)')
+   +kpi(M.evasao,IC.g,'Taxa de evasão',`<b>${M.des}</b> desistente${M.des===1?'':'s'} de ${M.aptos} alunos`,'Evasão = desistentes ÷ alunos aptos à rematrícula')
+   +kpi(M.conv,IC.m,'Conversão de leads',`<b>${M.ef}</b> efetivada${M.ef===1?'':'s'} de ${M.nL} leads<br>${M.ativos} em andamento`,'Conversão = matrículas efetivadas ÷ total de leads registrados')
+   +kpi(M.ocupacao,IC.t,'Ocupação 2027',M.totVagas===null?`<b>${M.conf}</b> confirmados<br>defina as vagas em “Gerar Relatório”`:`<b>${M.confV}</b> de ${M.totVagas} vagas ocupadas<br>${M.vagasRest} vaga${M.vagasRest===1?'':'s'} restante${M.vagasRest===1?'':'s'}${M.semVagas?` · ${M.semVagas} turma${M.semVagas===1?'':'s'} sem vagas definidas`:''}`,'Ocupação = alunos confirmados para 2027 (rematriculados + novatos) ÷ vagas definidas em “Gerar Relatório”');
+  const P=[];
+  // 1. rematrícula por turma
+  P.push(`<div class="panel"><h3>Rematrícula por turma de 2027 <small>${M.aptos} alunos aptos</small></h3>${lgd([[IC.ok,'Rematriculados'],[IC.bad,'Inadimplentes sem rematrícula'],[IC.wait,'Pendentes'],[IC.g,'Desistentes']])}
+    ${M.porSerie.map(r=>brow(r.s+' · 2027', r.tot+' alunos', sbar([[IC.ok,r.rem,'Rematriculados'],[IC.bad,r.inadNR,'Inadimplentes sem rematrícula'],[IC.wait,r.pend-r.inadNR,'Pendentes'],[IC.g,r.des,'Desistentes']],r.tot), `<b>${pc(r.ret)}</b> retidos<br>inad. ${pc(ratio(r.inad,r.tot))} · evasão ${pc(ratio(r.des,r.tot))}`)).join('')||'<div class="empty">Sem alunos na lista.</div>'}</div>`);
+  // 1b. inadimplência por turma de 2026
+  const atrSerie={}; S.reneg.filter(r=>r.situacao!=='Quitado').forEach(r=>{ const a=S.todos.find(x=>x.id===r.aluno_id); if(a) atrSerie[a.serie_2026]=(atrSerie[a.serie_2026]||0)+(Number(r.valor_atraso)||0); });
+  const fmtBRL=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  P.push(`<div class="panel"><h3 class="r">Inadimplência por turma de 2026 <small>${M.inad} de ${M.total} alunos · ${pc(M.inadimplencia)}</small></h3>${lgd([[IC.bad,'Inadimplentes'],[IC.line,'Em dia']])}
+    ${M.porTurmaInad.map(r=>brow(r.s+(r.s==='3ª série'?' · concluintes':''), r.tot+' alunos', sbar([[IC.bad,r.inad,'Inadimplentes']],r.tot), `<b>${pc(r.taxa)}</b> · ${r.inad}/${r.tot}<br>${fmtBRL(atrSerie[r.s]||0)} em atraso`)).join('')}
+    <p class="note">Valor em atraso conforme o ActiveSoft (títulos vencidos, com juros e multa), somado por turma, sem os quitados.</p></div>`);
+  // 2. funil de novas matrículas
+  const fun=[['Contatos registrados',M.nL,IC.m],['Atendimentos realizados',M.atend,IC.t],['Visitaram a escola',M.visit,IC.t2],['Proposta enviada',M.prop,IC.wait],['Matrículas efetivadas',M.ef,IC.ok]];
+  P.push(`<div class="panel"><h3 class="m">Funil de novas matrículas <small>conversão ${pc(M.conv)}</small></h3>
+    ${fun.map(([l,n,c])=>brow(l,'',sbar([[c,n,l]],M.nL),`<b>${n}</b> · ${pc(ratio(n,M.nL))}`)).join('')}
+    <div class="mini"><div><div class="v">${pc(M.convDec)}</div><div class="l">conversão entre decididos<br>(efetivadas ÷ efetivadas + desistentes)</div></div><div><div class="v">${pc(M.desistLeads)}</div><div class="l">desistência de leads</div></div><div><div class="v">${M.parados}</div><div class="l">leads parados há 14+ dias</div></div><div><div class="v">${M.dias_fech===null?'—':Math.round(M.dias_fech)+' d'}</div><div class="l">tempo médio do 1º contato até fechar</div></div></div></div>`);
+  // 3. leads por andamento + por atendente
+  P.push(`<div class="panel"><h3 class="m">Leads por andamento <small>${M.nL} leads</small></h3>${donut([{label:'Matrícula efetivada',n:M.ef,color:IC.ok},{label:'Fechando',n:M.fe,color:IC.t},{label:'Em análise',n:M.an,color:IC.wait},{label:'Interesse',n:M.it,color:IC.m},{label:'Desistente',n:M.de,color:IC.g}])}
+    <h3 class="m" style="margin-top:14px">Conversão por atendente</h3>
+    ${M.atendentes.map(a=>brow(a.a, a.n+' lead'+(a.n===1?'':'s'), sbar([[IC.ok,a.ef,'Efetivadas'],[IC.g,a.de,'Desistentes'],[IC.wait,a.n-a.ef-a.de,'Em andamento']],a.n), `<b>${pc(a.conv)}</b> · ${a.ef}/${a.n}`)).join('')||'<div class="empty">Sem leads.</div>'}</div>`);
+  // 4. leads por mês
+  P.push(`<div class="panel"><h3 class="m">Leads por mês do 1º contato <small>barra clara = leads · verde = efetivadas</small></h3>${cols(M.meses)}
+    <h3 class="m" style="margin-top:14px">Leads por turma de interesse</h3>${lgd([[IC.ok,'Efetivada'],[IC.t,'Fechando'],[IC.wait,'Em análise'],[IC.m,'Interesse'],[IC.g,'Desistente']])}
+    ${M.porTurmaLead.map(r=>brow(r.s,r.n+' lead'+(r.n===1?'':'s'),sbar([[IC.ok,r.ef,'Efetivada'],[IC.t,r.fe,'Fechando'],[IC.wait,r.an,'Em análise'],[IC.m,r.it,'Interesse'],[IC.g,r.de,'Desistente']],r.n),`<b>${pc(ratio(r.ef,r.n))}</b> · ${r.ef}/${r.n}`)).join('')}</div>`);
+  // 5. ocupação por turma
+  P.push(`<div class="panel"><h3 class="y">Ocupação das turmas de 2027 <small>${M.totVagas===null?'defina as vagas em “Gerar Relatório”':M.confV+' de '+M.totVagas+' vagas'}</small></h3>${lgd([[IC.ok,'Rematriculados'],[IC.ok2,'Novatos efetivados'],[IC.t2,'Fechando (potencial)']])}
+    ${M.ocup.map(o=>{ const base=o.vagas||Math.max(o.conf+o.fech,1); const over=o.vagas!==null&&o.conf>o.vagas;
+      return brow(o.s+' · 2027', o.vagas===null?'vagas não definidas':o.vagas+' vagas', sbar([[IC.ok,o.rem,'Rematriculados'],[IC.ok2,o.nov,'Novatos'],[IC.t2,o.fech,'Fechando']],base,over), o.vagas===null?`<b>${o.conf}</b> confirmados`:`<b>${pc(o.taxa)}</b> · ${o.conf}/${o.vagas}<br>${o.rest>=0?o.rest+' vaga'+(o.rest===1?'':'s')+' restante'+(o.rest===1?'':'s'):'<span style="color:#9B2C22">'+(-o.rest)+' acima da capacidade</span>'}`); }).join('')}</div>`);
+  // 6. composição 2027 + documentação + financeiro
+  P.push(`<div class="panel"><h3 class="ok">Composição das turmas de 2027 <small>${M.conf} confirmados</small></h3>${donut([{label:'Rematriculados',n:M.remT,color:IC.ok},{label:'Novatos',n:M.novT,color:IC.ok2}])}
+    <div class="mini"><div><div class="v">${pc(M.docsTaxa)}</div><div class="l">documentação completa (4/4)<br>${M.docs} de ${M.conf} alunos</div></div><div><div class="v">${M.conf-M.docs}</div><div class="l">alunos com documento pendente</div></div><div><div class="v">${pc(M.regulariz)}</div><div class="l">renegociações quitadas<br>${M.quit} de ${M.nR}</div></div><div><div class="v">${M.fe}</div><div class="l">leads “fechando” (potencial de ${M.conf+M.fe} alunos)</div></div></div></div>`);
+  $('#ind-panels').innerHTML=P.join('');
+  renderCmp();
+}
+function renderCmp(){
+  const box=$('#ind-cmp'); box.hidden=!S.cmpOn;
+  const btn=$('#ind-cmp-btn'); btn.textContent=S.cmpOn?'Ocultar comparativo':'Comparar Sul × Bessa'; btn.classList.toggle('t',S.cmpOn); btn.classList.toggle('g',!S.cmpOn);
+  if(!S.cmpOn) return;
+  if(!S.cmp||!S.cmp.sul||!S.cmp.bessa){ box.innerHTML='<h3 class="g">Comparativo Sul × Bessa</h3><p class="muted" style="margin:0">Comparativo indisponível no momento (sem resposta do servidor). Ele tenta de novo a cada minuto.</p>'; return; }
+  const U=[{k:'sul',nm:'Sul',c:IC.t},{k:'bessa',nm:'Bessa',c:IC.m}].map(u=>({...u, M:calcMetrics(S.cmp[u.k])}));
+  const rate=(lbl,sub,key,sm)=>`<div class="cmp-row"><div class="bl"><b>${lbl}</b><small>${sub}</small></div><div class="cmp-bars">${U.map(u=>{ const v=u.M[key]; return `<div class="cmp-bar"><span class="u ${u.k===UNIDADE?'me':''}">${u.nm}</span><div class="sb"><i style="width:${v===null?0:Math.min(v,1)*100}%;background:${u.c}"></i></div><div class="bv"><b>${pc(v)}</b> <span>${sm(u.M)}</span></div></div>`; }).join('')}</div></div>`;
+  box.innerHTML = `<h3 class="g">Comparativo Sul × Bessa <small>resumo de ${fmtDT(S.cmp.gerado_em)}</small></h3>
+   ${rate('Taxa de retenção','rematriculados ÷ aptos','retencao',M=>`${M.rem}/${M.aptos}`)}
+   ${rate('Inadimplência','inadimplentes ÷ aptos','inadimplencia',M=>`${M.inad}/${M.aptos}`)}
+   ${rate('Taxa de evasão','desistentes ÷ aptos','evasao',M=>`${M.des}/${M.aptos}`)}
+   ${rate('Conversão de leads','efetivadas ÷ leads','conv',M=>`${M.ef}/${M.nL}`)}
+   ${rate('Conversão entre decididos','efetivadas ÷ (efetivadas + desistentes)','convDec',M=>`${M.ef}/${M.ef+M.de}`)}
+   ${rate('Ocupação 2027','confirmados ÷ vagas definidas','ocupacao',M=>M.totVagas===null?`${M.conf} conf. · sem vagas`:`${M.confV}/${M.totVagas}`)}
+   ${rate('Documentação completa','alunos de 2027 com 4/4 documentos','docsTaxa',M=>`${M.docs}/${M.conf}`)}
+   ${rate('Regularização financeira','renegociações quitadas','regulariz',M=>`${M.quit}/${M.nR}`)}
+   <div class="mini c5">${U.map(u=>`<div><div class="v" style="color:${u.c}">${u.M.conf}</div><div class="l">${u.nm} · confirmados 2027<br>${u.M.remT} rem. + ${u.M.novT} novatos</div></div><div><div class="v" style="color:${u.c}">${u.M.pend}</div><div class="l">${u.nm} · rematrículas pendentes</div></div><div><div class="v" style="color:${u.c}">${u.M.ativos}</div><div class="l">${u.nm} · leads em andamento</div></div><div><div class="v" style="color:${u.c}">${u.M.parados}</div><div class="l">${u.nm} · leads parados 14+ dias</div></div><div><div class="v" style="color:${u.c}">${u.M.dias_fech===null?'—':Math.round(u.M.dias_fech)+' d'}</div><div class="l">${u.nm} · tempo médio até fechar</div></div>`).join('')}</div>
+   <p class="note">O comparativo usa um resumo estatístico das duas unidades (apenas contagens, sem nomes de alunos), atualizado junto com o CRM a cada minuto.</p>`;
+}
+
+// ===================== RELATÓRIO (PDF) =====================
+const UNIDADE_NOME = document.querySelector('.top .ttl small').textContent.split('·')[0].trim();
+const pct = (a,b)=> b? Math.round(a/b*100) : 0;
+const fmtNow = ()=> new Date().toLocaleString('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function vagasDe(s){ const v=S.vagas[s]; return (v===null||v===undefined||v==='')?null:Number(v); }
+function segs(parts,total){ // parts: [[cls,n],...]
+  return parts.filter(([c,n])=>n>0).map(([c,n])=>`<i class="${c}" style="width:${total?(n/total*100):0}%"></i>`).join('');
+}
+function relatorioHTML(){
+  const A=S.alunos, L=S.leads, T=S.turmas;
+  const gen=fmtNow();
+  const origem2026 = s => { const o=SERIES[serieIdx(s)-1]; return (o.includes('série')?'da ':'do ')+o; };
+  // --- rematrículas por turma 2027 (destino) ---
+  const remRows = SERIES.filter(s=>A.some(a=>a.serie_2027===s)).map(s=>{
+    const g=A.filter(a=>a.serie_2027===s); const tot=g.length;
+    const rem=g.filter(a=>a.rematriculado).length, inad=g.filter(a=>a.inadimplente).length;
+    const des=g.filter(a=>a.desistente).length, inadNR=g.filter(a=>a.inadimplente&&!a.rematriculado&&!a.desistente).length, pend=g.filter(a=>!a.rematriculado&&!a.inadimplente&&!a.desistente).length;
+    return {s, tot, rem, inad, inadNR, pend, des};
+  });
+  const totAll=S.todos.length, totInadAll=S.todos.filter(a=>a.inadimplente&&!a.desistente).length;
+  const totA=A.length, totRem=A.filter(a=>a.rematriculado).length, totInad=A.filter(a=>a.inadimplente).length, totDes=A.filter(a=>a.desistente).length, totInadNR=A.filter(a=>a.inadimplente&&!a.rematriculado&&!a.desistente).length, totPend=A.filter(a=>!a.rematriculado&&!a.inadimplente&&!a.desistente).length;
+  const remRow = r => `<div class="row"><div><b>${r.s} · 2027</b><small>${r.tot} alunos ${origem2026(r.s)} de 2026</small></div>
+    <div class="pb">${segs([['ok',r.rem],['bad',r.inadNR],['wait',r.pend],['g',r.des]],r.tot)}<span class="pct">${pct(r.rem,r.tot)}%</span></div>
+    <div class="kv"><em class="ok">${r.rem} rematriculados</em><em class="wait">${r.pend} pendentes</em><br><em class="bad">${r.inadNR} inadimplentes sem rematrícula</em><em class="g">${r.des} desistentes</em><br>Índice de inadimplência: <b>${pct(r.inad,r.tot)}%</b> (${r.inad} de ${r.tot}) · Desistência: <b>${pct(r.des,r.tot)}%</b></div></div>`;
+  // --- novas matrículas por turma de interesse ---
+  const leadRows = SERIES.map(s=>{ const g=L.filter(l=>l.turma_interesse===s); const c=st=>g.filter(l=>l.status===st).length;
+    return {s, n:g.length, ef:c('Matrícula efetivada'), fe:c('Fechando'), an:c('Em análise'), it:c('Interesse'), de:c('Desistente')}; }).filter(r=>r.n>0);
+  const lt = {n:L.length, ef:L.filter(l=>l.status==='Matrícula efetivada').length, fe:L.filter(l=>l.status==='Fechando').length, an:L.filter(l=>l.status==='Em análise').length, it:L.filter(l=>l.status==='Interesse').length, de:L.filter(l=>l.status==='Desistente').length};
+  const leadRow = (r,label,sub) => `<div class="row${label==='Total'?' total':''}"><div><b>${label}</b><small>${sub}</small></div>
+    <div class="pb">${segs([['ok',r.ef],['t',r.fe],['wait',r.an],['m',r.it],['g',r.de]],r.n)}<span class="pct">${r.n} lead${r.n===1?'':'s'}</span></div>
+    <div class="kv"><em class="ok">${r.ef} efetivada${r.ef===1?'':'s'}</em><em class="t">${r.fe} fechando</em><em class="wait">${r.an} em análise</em><br><em class="m">${r.it} interesse</em><em class="g">${r.de} desistente${r.de===1?'':'s'}</em></div></div>`;
+  // --- lotação 2027 ---
+  const lotRows = SERIES.map(s=>{ const rem=T.filter(t=>t.serie===s&&t.origem==='Rematrícula').length, nov=T.filter(t=>t.serie===s&&t.origem==='Novato').length;
+    const fech=L.filter(l=>l.turma_interesse===s&&l.status==='Fechando').length; const vagas=vagasDe(s); const conf=rem+nov;
+    return {s, rem, nov, conf, fech, vagas, rest: vagas===null?null:vagas-conf}; });
+  const totConf=lotRows.reduce((a,r)=>a+r.conf,0), totVagas=lotRows.every(r=>r.vagas!==null)?lotRows.reduce((a,r)=>a+r.vagas,0):null;
+  const lotRow = r => { const base=r.vagas||Math.max(r.conf+r.fech,1); const over=r.vagas!==null&&r.conf>r.vagas;
+    return `<div class="row"><div><b>${r.s} · 2027</b><small>${r.vagas===null?'vagas não definidas':r.vagas+' vagas'}</small></div>
+    <div class="pb">${over?`<i class="over" style="width:100%"></i>`:segs([['ok',r.rem],['ok2',r.nov],['t2',r.fech]],base)}<span class="pct">${r.vagas===null?r.conf+' alunos':pct(r.conf,r.vagas)+'%'}</span></div>
+    <div class="kv"><em class="ok">${r.rem} rematriculados</em><em class="ok2">${r.nov} novatos</em><br>Confirmados: <b>${r.conf}</b>${r.vagas!==null?` · Lotação <b>${pct(r.conf,r.vagas)}%</b> · ${r.rest>=0?`<b>${r.rest}</b> vaga${r.rest===1?'':'s'} restante${r.rest===1?'':'s'}`:`<b style="color:var(--vermelho)">${-r.rest} acima da capacidade</b>`}`:''}<br><em class="t2" style="--c:#A9D3D8">${r.fech} fechando (potencial)</em></div></div>`; };
+  const tile=(v,l,c)=>`<div class="tile ${c}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  return `
+  <div class="hd"><img src="${LOGO}" alt="Habilis"><div><h1>Relatório de Matrículas 2027</h1><small>${esc(UNIDADE_NOME)} · Rematrículas, novas matrículas e lotação</small></div></div>
+  <div class="stripe3"><i></i><i></i><i></i></div>
+  <div class="gen"><div>Gerado em ${gen}</div><span>por ${esc(S.user.nome)} · dados ao vivo do CRM</span></div>
+  <div class="tiles">${tile(totA,'Alunos atuais (2026)','g')}${tile(totRem+' · '+pct(totRem,totA)+'%','Rematriculados','ok')}${tile(totPend,'Pendentes (sem inadimplência)','wait')}${tile(totInadAll+' · '+pct(totInadAll,totAll)+'%','Inadimplentes · índice (inclui 3ª série)','bad')}${tile(totDes+' · '+pct(totDes,totA)+'%','Desistentes · índice','g')}</div>
+  <div class="tiles">${tile(lt.n,'Leads registrados','m')}${tile(lt.ef,'Matrículas efetivadas','ok')}${tile(totConf,'Confirmados para 2027','t')}${tile(totVagas===null?'—':Math.max(totVagas-totConf,0),'Vagas restantes (total)','g')}</div>
+  <div class="sec"><h2>1. Rematrículas por turma de 2027</h2>
+  <div class="legend"><span class="badge b-ok">Rematriculado</span><span class="badge b-bad">Inadimplente sem rematrícula</span><span class="badge b-wait">Pendente</span><span class="badge b-g">Desistente</span></div>
+  <div class="row total"><div><b>Todas as turmas</b><small>${totA} alunos</small></div><div class="pb">${segs([['ok',totRem],['bad',totInadNR],['wait',totPend],['g',totDes]],totA)}<span class="pct">${pct(totRem,totA)}%</span></div>
+    <div class="kv"><em class="ok">${totRem} rematriculados</em><em class="wait">${totPend} pendentes</em><br><em class="bad">${totInadNR} inadimplentes sem rematrícula</em><em class="g">${totDes} desistentes</em><br>Índice de inadimplência: <b>${pct(totInad,totA)}%</b> (${totInad} de ${totA}) · Desistência: <b>${pct(totDes,totA)}%</b></div></div>
+  ${remRows.map(remRow).join('')}</div>
+  <div class="sec"><h2 class="m">2. Novas matrículas (leads) por turma de interesse</h2>
+  <div class="legend"><span class="badge b-ok">Matrícula efetivada</span><span class="badge b-t">Fechando</span><span class="badge b-wait">Em análise</span><span class="badge b-m">Interesse</span><span class="badge b-g">Desistente</span></div>
+  ${L.length? leadRow(lt,'Total',lt.n+' contatos registrados') + leadRows.map(r=>leadRow(r,r.s+' · 2027',r.n+' contato'+(r.n===1?'':'s'))).join('') : '<div class="kv" style="padding:6px 0">Nenhum contato registrado ainda.</div>'}</div>
+  <div class="sec"><h2 class="y">3. Lotação das turmas de 2027</h2>
+  <div class="legend"><span class="badge b-ok">Rematriculados</span><span class="badge" style="background:#E2F4E9;color:#3E8A5E">Novatos efetivados</span><span class="badge" style="background:#E1F2F3;color:#2C6F76">Fechando (potencial)</span></div>
+  ${lotRows.map(lotRow).join('')}
+  <div class="row total"><div><b>Total 2027</b><small>${totVagas===null?'defina as vagas de todas as turmas':totVagas+' vagas'}</small></div><div class="pb">${segs([['ok',totConf]],totVagas||totConf)}<span class="pct">${totVagas===null?totConf+' alunos':pct(totConf,totVagas)+'%'}</span></div>
+    <div class="kv">Confirmados: <b>${totConf}</b>${totVagas!==null?` · Lotação <b>${pct(totConf,totVagas)}%</b> · <b>${Math.max(totVagas-totConf,0)}</b> vagas restantes`:''}</div></div></div>
+  <div class="foot"><span>Escola Habilis · ${esc(UNIDADE_NOME)} · CRM de Matrículas</span><span>Gerado em ${gen}</span></div>`;
+}
+function renderVagas(){
+  $('#relVagas').innerHTML = SERIES.map(s=>`<label class="f"><span>${s}</span><input class="inp" type="number" min="0" data-serie="${s}" value="${vagasDe(s)??''}" placeholder="vagas"></label>`).join('');
+}
+function openReport(){ renderVagas(); $('#relatorio').innerHTML = relatorioHTML(); $('#mRel').classList.add('on'); }
+$('#btnRel').addEventListener('click', openReport);
+$('#relFechar').addEventListener('click', ()=>$('#mRel').classList.remove('on'));
+$('#relAtualizar').addEventListener('click', ()=>{ $('#relatorio').innerHTML = relatorioHTML(); toast('Relatório atualizado'); });
+$('#relSalvarVagas').addEventListener('click', async ()=>{
+  const rows = $$('#relVagas input').map(i=>({unidade:UNIDADE, serie:i.dataset.serie, vagas:i.value===''?null:parseInt(i.value,10), atualizado_por:S.user.nome}));
+  const {error} = await sb.from('crm_config').upsert(rows, {onConflict:'unidade,serie'});
+  if(error){ toast('Erro ao salvar vagas: '+error.message, true); return; }
+  rows.forEach(r=>S.vagas[r.serie]=r.vagas); toast('Vagas salvas ✓'); $('#relatorio').innerHTML = relatorioHTML();
+});
+$('#relPdf').addEventListener('click', async ()=>{
+  const btn=$('#relPdf'); btn.disabled=true; btn.textContent='Gerando…';
+  try{
+    if(typeof html2pdf==='undefined') throw new Error('biblioteca de PDF não carregou');
+    const nome = `relatorio-matriculas-2027-${UNIDADE}-${new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')}.pdf`;
+    await html2pdf().set({margin:[8,8,8,8], filename:nome, image:{type:'jpeg',quality:0.96}, html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff'}, jsPDF:{unit:'mm', format:'a4', orientation:'portrait'}, pagebreak:{mode:['css','legacy'], avoid:['.row','.tiles','h2']}}).from($('#relatorio')).save();
+    toast('PDF gerado ✓');
+  }catch(e){ toast('Não foi possível gerar o PDF: '+e.message+'. Abrindo impressão…', true); setTimeout(()=>window.print(), 800); }
+  btn.disabled=false; btn.textContent='Baixar PDF';
+});
+
+// ---------- CSV ----------
+function csv(name, table){
+  const cellVal = td => { const i=td.querySelector('input,select,textarea'); if(i){ if(i.type==='checkbox') return i.checked?'Sim':'Não'; if(i.tagName==='SELECT') return i.options[i.selectedIndex]?.text||''; return i.value; } return td.innerText.trim(); };
+  const head=$$('thead th',table).map(th=>th.innerText.trim());
+  const lines=[head]; $$('tbody tr',table).forEach(tr=>{ if(tr.classList.contains('grp')||tr.querySelector('.empty')) return; lines.push($$('td',tr).map(cellVal)); });
+  const out='﻿'+lines.map(r=>r.map(v=>'"'+String(v).replace(/^(?=[=+@\t]|-\D)/,"'").replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([out],{type:'text/csv;charset=utf-8'})); a.download=name+'_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+}
+</script>
+</body>
+</html>

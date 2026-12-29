@@ -37,7 +37,7 @@ function asPrio(a) {
 }
 function tabAssessoria(root) {
   if (!AS) { root.appendChild(el('div', {class: 'notice'}, AS_ERR ? 'Não foi possível carregar a Assessoria: ' + esc(AS_ERR) : 'Carregando os alunos…')); if (!AS_ERR) asCarregar().then(() => state.tab === 'assessoria' && render()); return; }
-  const g = AS.eu.gestor, w = el('div', {class: 'cg as rd'}), abas = [['mapa', 'Mapeamento'], ['hor', 'Horários'], ['fluxo', 'Fluxo da semana'], ['crono', 'Cronograma de estudos'], ['geral', 'Visão geral']].concat(g ? [['eq', 'Equipe e carteiras']] : [], AS.eu.admin ? [['drive', 'Google Drive']] : []);
+  const g = AS.eu.gestor, w = el('div', {class: 'cg as rd'}), abas = [['mapa', 'Mapeamento'], ['hor', 'Horários'], ['fluxo', 'Fluxo da semana'], ['crono', 'Cronograma de estudos'], ['geral', 'Visão geral']].concat(g ? [['eq', 'Equipe e carteiras']] : []);   /* a ligação do Drive fica oculta: só Arthur, no rodapé de Equipe e carteiras */
   w.innerHTML = `<div class="cg-tools">${rdSeg('asAba', abas, asState.aba)}${g && !['eq', 'drive'].includes(asState.aba) ? `<select id="asAss" aria-label="Assessor"><option value="">Todos os assessores</option>${AS.equipe.map(q => `<option value="${q.id}"${String(q.id) === asState.ass ? ' selected' : ''}>${esc(q.cod + ' · ' + q.nome)} (${q.n})</option>`).join('')}</select>` : ''}<button class="cg-btn" id="asRec">Atualizar</button><span class="rd-sv${asState.err ? ' err' : ''}" id="asSv">${esc(asState.err || asState.msg)}</span></div><div id="asC"></div>`;
   root.appendChild(w);
   rdOn(w, 'asAba', v => { if (!asLargar()) return; asState.aba = v; asState.msg = asState.err = ''; if (v === 'mapa') asState.al = null; render(); });
@@ -258,7 +258,7 @@ async function asExportar(a, D, sem, FX) {
   const arq = `${a.n} - Semana de ${sem}.pdf`; doc.save(arq);
   const r = await rpc('as_acao', {p: {acao: 'crono_exportado', aluno: a.id, semana: sem}}); Object.assign(C, r); asState.B = null; asSinc(a.id, D);
   asMsg('PDF gerado. Enviando ao Drive…');
-  try { const v = await asEnviarDrive(C.id, doc); C.drive_status = 'salvo'; C.drive_url = v.url; asMsg('PDF gerado e guardado no Drive ✓'); } catch (e) { C.drive_status = e.pendente ? 'pendente' : 'erro'; asMsg('PDF gerado ✓ ' + (e.pendente ? 'A cópia no Drive fica pendente até o Arthur ligar o Drive.' : ''), e.pendente ? '' : 'PDF gerado, mas a cópia no Drive falhou: ' + e.message); }
+  try { const v = await asEnviarDrive(C.id, doc); C.drive_status = 'salvo'; C.drive_url = v.url; asMsg('PDF gerado e guardado no Drive ✓'); } catch (e) { C.drive_status = e.pendente ? 'pendente' : 'erro'; asMsg('PDF gerado ✓ ' + (e.pendente ? 'A cópia no Drive ficou pendente.' : ''), e.pendente ? '' : 'PDF gerado, mas a cópia no Drive falhou: ' + e.message); }
   asSinc(a.id, D);
 }
 async function asEnviarDrive(id, doc) {
@@ -298,6 +298,7 @@ function asEquipe(w) {
     <h3 class="cg-h3">Carteiras</h3><div class="cg-tools">${rdSeg('asSr', S.map(x => [x, x === 'Todas' ? x : rdCurta(x)]), asState.serie)}${rdSeg('asUn', [['', 'Bessa e Sul'], ['Bessa', 'Bessa'], ['Sul', 'Sul']], asState.uniE || '')}${sem ? `<button class="cg-btn rd-pri" id="asAuto">Preencher ${sem} sem assessor no Bessa</button>` : ''}</div>
     <p class="cg-nota">O botão completa as vagas da escala em ordem alfabética e já dá o horário. Depois, troque quem precisar. No Sul, inclua só os alunos do integral.</p>
     <div class="cg-scroll"><table class="cg-tab"><thead><tr><th>Aluno</th><th>Turma</th><th>Assessor</th><th>Geekie</th></tr></thead><tbody>${L.map(a => `<tr><td class="b">${esc(a.n)}</td><td>${a.s} · ${a.u}</td><td><select data-ca="${a.id}"><option value="">Sem assessor</option>${AS.equipe.filter(q => q.u === a.u).map(q => `<option value="${q.id}"${q.id === a.ass ? ' selected' : ''}>${q.cod} · ${esc(q.nome)}</option>`).join('')}</select></td><td>${a.gk ? '<span class="badge ok">ligado</span>' : `<select data-gk="${a.id}"><option value="">não encontrado</option>${(AS.gk_livres || []).filter(g => normName(g.n)[0] === normName(a.n)[0]).map(g => `<option value="${g.gid}">${esc(toTitle(g.n))} (${rdCurta(g.s)} ${g.u})</option>`).join('')}</select>`}</td></tr>`).join('')}</tbody></table></div>`;
+  if (AS.eu.admin) { const b = el('button', {class: 'cg-btn', style: 'margin-top:18px;opacity:.55;font-size:.75rem'}, 'Configuração do Drive'); b.onclick = () => { asState.aba = 'drive'; render(); }; w.appendChild(b); }
   const ac = async (p, m) => { asMsg('Salvando…'); try { const r = await rpc('as_acao', {p}); await asCarregar(true); asMsg(m || 'Salvo ✓'); render(); return r; } catch (e) { asMsg('', e.message); } };
   rdOn(w, 'asSr', v => { asState.serie = v; render(); }); rdOn(w, 'asUn', v => { asState.uniE = v; render(); });
   w.querySelectorAll('[data-nm]').forEach(i => i.onchange = () => { const q = AS.equipe.find(x => x.id === +i.dataset.nm); if (i.value.trim()) ac({acao: 'equipe_salvar', id: q.id, nome: i.value, series: q.series, turnos: q.turnos}); });
