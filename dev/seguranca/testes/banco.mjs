@@ -1,0 +1,30 @@
+// npm i --no-save @electric-sql/pglite && node dev/seguranca/testes/banco.mjs
+import {chama,sql,exec,R} from './servidor.mjs'; import fs from 'fs';
+let ok=0,mal=0; const t=(n,c,x)=>{c?ok++:mal++; console.log((c?'ok   ':'FALHA')+' '+n+(c?'':' → '+JSON.stringify(x).slice(0,200)))};
+const junta=async q=>{const l=await chama(q,'painel_blocos',{}); let s=''; for(const b of l.r){const r=await chama(q,'painel_bloco',{p_source:b.source,p_key:b.chunk_key}); if(!r.ok) throw Error(b.chunk_key+r.r); s+=JSON.stringify(r.r);} return [s,l.r.map(b=>b.chunk_key)]};
+const [b]=await junta('cbessa'),[s]=await junta('csul'),[a,ka]=await junta('arthur'),[x,kx]=await junta('auxsul');
+t('coordenação Bessa recebe alunos do Bessa e nenhum do Sul',/ALUNO BESSA/.test(b)&&!/SUL|Sul/.test(b),b.match(/.{40}(SUL|Sul).{20}/));
+t('coordenação Sul recebe alunos do Sul e nenhum do Bessa',/ALUNO SUL/.test(s)&&!/BESSA|Bessa/.test(s),s.match(/.{40}(BESSA|Bessa).{20}/));
+t('responsáveis: só da própria unidade',/PAI Bessa/.test(b)&&!/PAI Sul/.test(b)); t('Arthur recebe as duas unidades',/ALUNO SUL/.test(a)&&/ALUNO BESSA/.test(a));
+t('auxiliar sem app de ocorrências nem boletim não recebe esses blocos',!kx.includes('ocorr_v1')&&!kx.includes('resp_v1'),kx); t('nomes dos inativos não saem',!/NOME INATIVO/.test(a));
+for(const q of ['ass','tes','estranho','saiu','semun',null]) {const r=await chama(q,'painel_bloco',{p_source:'activesoft_all',p_key:'notas_v2_0'}); t(`${q||'visitante'} não lê notas`,!r.ok,r);}
+const r1=await chama('auxsul','painel_bloco',{p_source:'activesoft_all',p_key:'resp_v1'}); t('pedir direto um bloco sem o app é recusado',!r1.ok,r1);
+const h='a'.repeat(64);
+let g=await chama('cbessa','agenda_salvar',{p:{aluno_hash:h,turma:'1ªA Bessa',agendado_para:'2026-12-30',obs:'conversa <b>x</b>'}}); t('agenda: Bessa salva',g.ok&&g.r.obs==='conversa <b>x</b>'&&!('obs_enc' in g.r),g); const id=g.r.id;
+t('agenda: observação fica cifrada no banco',!/conversa/.test(JSON.stringify((await sql('select * from habilis_busca_ativa')).rows)));
+t('agenda: Bessa não salva para o Sul',!(await chama('cbessa','agenda_salvar',{p:{aluno_hash:h,turma:'1ªA Sul'}})).ok); t('agenda: Sul não vê a do Bessa',(await chama('csul','agenda_listar',{})).r.length===0); t('agenda: Sul não altera a do Bessa',!(await chama('csul','agenda_situacao',{p_id:id,p_status:'cancelado'})).ok);
+t('agenda: situação inválida recusada',!(await chama('cbessa','agenda_situacao',{p_id:id,p_status:'<script>'})).ok); t('agenda: turma inválida recusada',!(await chama('arthur','agenda_salvar',{p:{aluno_hash:h,turma:"1ªA Bessa'; drop"}})).ok); t('agenda: marcar realizado',(await chama('cbessa','agenda_situacao',{p_id:id,p_status:'realizado'})).r.status==='realizado'); t('agenda: visitante recusado',!(await chama(null,'agenda_listar',{})).ok);
+// atualização
+t('código: quem não pode atualizar é recusado',!(await chama('cbessa','atualizacao_codigo',{p_source:'lize'})).ok); t('código: visitante recusado',!(await chama(null,'atualizacao_codigo',{p_source:'lize'})).ok);
+const c=(await chama('auxsul','atualizacao_codigo',{p_source:'lize'})).r; const env=(cod,k,p,src='lize')=>chama(null,'atualizacao_enviar',{p_source:src,p_codigo:cod,p_key:k,p_payload:p});
+t('envio sem código válido recusado',!(await env('0000','lz_v1',{cad:[]})).ok); t('código da Lize não serve para notas',!(await env(c,'notas_v2_0',{notas:[]},'activesoft_all')).ok);
+t('preparar com código',(await chama(null,'atualizacao_preparar',{p_source:'lize',p_codigo:c})).ok); t('nome de bloco estranho recusado',!(await env(c,'../x',{a:1})).ok); t('bloco que não é objeto recusado',!(await env(c,'lz_v1',[1])).ok);
+await env(c,'lz_v1',{cad:[['pk','CADERNO NOVO',0,0,1,1,1]],extraido_em:'2026-12-29'}); await env(c,'lz_v1',{cad:[['pk','CADERNO NOVO',0,0,1,1,1]],extraido_em:'2026-12-29'});
+const hoje=new Date().toISOString().slice(0,10); g=await chama(null,'atualizacao_publicar',{p_source:'lize',p_codigo:c,p_data:hoje}); t('publicar com código',g.ok&&g.r.chunks===1,g); t('dado novo aparece no Painel',/CADERNO NOVO/.test(JSON.stringify((await chama('arthur','painel_bloco',{p_source:'lize',p_key:'lz_v1'})).r))); t('código usado não vale de novo',!(await env(c,'lz_v1',{a:1})).ok);
+const c2=(await chama('arthur','atualizacao_codigo',{p_source:'geekieone_all'})).r; await exec("update painel_codigos set expira=now()-interval '1 minute'"); t('código vencido recusado',!(await env(c2,'meta_v2',{a:1},'geekieone_all')).ok);
+const c3=(await chama('auxsul','atualizacao_codigo',{p_source:'lize'})).r; await exec("update painel_usuarios set ativo=false where login='auxsul'"); t('código de quem foi desativado para de valer',!(await env(c3,'lz_v1',{a:1})).ok);
+t('função interna não é chamável',!(await chama('arthur','habilis_promover_retrato',{p_source:'lize',p_data:hoje,p_token:'ficticio-token'})).ok&&!(await chama('arthur','pn_abre',{t:'x'})).ok);
+const lê=async()=>{await exec('set role anon');let r;try{r=(await sql('select count(*)::int n from habilis_painel_cripto')).rows[0].n+(await sql('select count(*)::int n from habilis_busca_ativa')).rows[0].n}catch(e){r='negado'}await exec('reset role');return r};
+t('antes de fechar, visitante ainda baixa a base (versão antiga do site funciona)',await lê()>0); await exec(fs.readFileSync(R+'dev/seguranca/02_fechar.sql','utf8')); t('depois de fechar, visitante não baixa nada',await lê()==='negado'); t('depois de fechar, painel_chave some',!(await chama('arthur','painel_chave',{})).ok);
+const [a2]=await junta('arthur'); t('depois de fechar, o Painel continua lendo',a2.length>1000); const c4=(await chama('arthur','atualizacao_codigo',{p_source:'lize'})).r; await env(c4,'lz_v1',{cad:[],extraido_em:'x'}); t('depois de trocar o código interno, a atualização funciona',(await chama(null,'atualizacao_publicar',{p_source:'lize',p_codigo:c4,p_data:hoje})).ok);
+await exec(fs.readFileSync(R+'dev/seguranca/02_fechar_desfazer.sql','utf8')); t('desfazer reabre a versão antiga',await lê()>0); console.log(ok+' ok, '+mal+' falhas'); process.exit(0);
