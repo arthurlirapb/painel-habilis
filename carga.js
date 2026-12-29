@@ -17,7 +17,7 @@ const cgBRL = v => (v == null || isNaN(v)) ? '—' : v.toLocaleString('pt-BR', {
 const cgNum = v => (+v).toLocaleString('pt-BR', {maximumFractionDigits:1});
 const cgPodeEditar = () => USER && USER.login === 'arthur';
 function cgUnis() { return UNITS.length === 1 ? UNITS : (cgState.uni === 'Ambas' ? ['Bessa','Sul'] : [cgState.uni]); }
-function cgReceber(r) { CG_VAL = (r && r.valores) || {}; CG_DIV = (r && r.divisao) || []; CG_EDIV = (r && r.edita_divisao) || []; }
+function cgReceber(r) { CG_VAL = (r && r.valores) || {}; CG_DIV = (r && r.divisao) || []; CG_EDIV = (r && r.edita_divisao) || []; CG_OC = (r && r.ocorr) || []; }
 async function cgCarregar(force) {
   if (CG_VAL && !force) return;
   if (!CG_PROMISE) CG_PROMISE = rpc('carga_dados').then(r => { cgReceber(r); CG_ERR = ''; }).catch(e => { CG_ERR = e.message; CG_VAL = {}; }).finally(() => { CG_PROMISE = null; });
@@ -76,7 +76,7 @@ function tabCarga(root) {
   }).join('');
   const foot = `<tr class="cg-tot"><td>Total (${L.length} professores)</td>` + us.map(u => `<td class="n">${cgNum(tot.m[u] / 4)}</td>`).join('') + us.map(u => `<td class="n">${cgNum(tot.m[u])}</td>`).join('')
     + (dupla ? `<td class="n">${cgNum(totM)}</td>` : '') + '<td></td>' + us.map(u => `<td class="n">${cgBRL(tot.s[u])}</td>`).join('') + (dupla ? `<td class="n">${cgBRL(totS)}</td>` : '') + '</tr>';
-  wrap.innerHTML = `<div class="cg-cards">${cards}</div>${aviso}${CG_ERR ? `<div class="notice">Não foi possível carregar os valores: ${esc(CG_ERR)}</div>` : ''}${cgConsolidado(us, dupla)}<h3 class="cg-h3">Folha por professor</h3>${tools}
+  wrap.innerHTML = `<div class="cg-cards">${cards}</div>${aviso}${CG_ERR ? `<div class="notice">Não foi possível carregar os valores: ${esc(CG_ERR)}</div>` : ''}${cgConsolidado(us, dupla)}<h3 class="cg-h3">Folha por professor <small class="muted">pelo horário, sem faltas nem aulas extras</small></h3>${tools}
     <div class="cg-scroll"><table class="cg-tab"><thead><tr><th>Professor</th>${hU}<th class="n cg-v">Valor da<br>hora-aula</th>${hS}</tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
     ${cgAjuda(us, dupla)}
     <details class="cg-como"><summary>Como a carga foi contada</summary><ul>
@@ -114,14 +114,14 @@ function tabCarga(root) {
 function cgConsolidado(us, dupla) {
   const A = CG_DATA.ajuda || {professores:[], meses:{}};
   const MES = ['01','02','03','04','05','06','07','08','09','10','11','12'].map(m => '2027-' + m);
-  const sal = {}; us.forEach(u => sal[u] = CG_DATA.professores.reduce((a, p) => { const v = CG_VAL && CG_VAL[p.nome] != null ? +CG_VAL[p.nome] : null; return a + (v == null ? 0 : p.sem[u] * 4 * v); }, 0));
+  const sal = (m, u) => CG_DATA.professores.reduce((a, p) => a + (fiPag(p, u, m).total || 0), 0);
   const aj = (m, u) => A.professores.reduce((a, n) => a + (((A.meses[n] || {})[m] || {})[u] || 0), 0);
   const semValor = CG_DATA.professores.filter(p => us.some(u => p.sem[u] > 0) && (!CG_VAL || CG_VAL[p.nome] == null)).length;
   const T = {}; us.forEach(u => T[u] = {s:0, a:0});
   const rows = MES.map(m => {
     let tot = 0;
-    const cel = us.map(u => { const a = aj(m, u), t = sal[u] + a; T[u].s += sal[u]; T[u].a += a; tot += t;
-      return `<td class="n">${cgBRL(sal[u])}</td><td class="n">${a ? cgBRL(a) : '—'}</td><td class="n b">${cgBRL(t)}</td>`; }).join('');
+    const cel = us.map(u => { const a = aj(m, u), sl = sal(m, u), t = sl + a; T[u].s += sl; T[u].a += a; tot += t;
+      return `<td class="n">${cgBRL(sl)}</td><td class="n">${a ? cgBRL(a) : '—'}</td><td class="n b">${cgBRL(t)}</td>`; }).join('');
     return `<tr><td><b>${CG_MESES[+m.slice(5) - 1]}</b></td>${cel}${dupla ? `<td class="n b">${cgBRL(tot)}</td>` : ''}</tr>`;
   }).join('');
   const totG = us.reduce((a, u) => a + T[u].s + T[u].a, 0);
@@ -131,12 +131,12 @@ function cgConsolidado(us, dupla) {
   return `<section class="cg-aj"><div class="cg-aj-h"><h3>Folha consolidada por unidade, mês a mês</h3><span>Pagamento total dos professores + ajuda de custo de Campina Grande</span></div>
     ${semValor ? `<div class="cg-aviso">O Pagamento total só soma os professores com valor da hora-aula preenchido (faltam ${semValor}).</div>` : ''}
     <div class="cg-scroll"><table class="cg-tab cg-cons"><thead><tr><th></th>${h1}</tr><tr><th>Mês</th>${h2}</tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div>
-    <p class="cg-nota">Pagamento total = carga mensal (semanal × 4) × valor da hora-aula, igual em todos os meses, inclusive janeiro e julho. A ajuda de custo varia com os dias de aula de cada mês (em julho não há aulas). O Pagamento total já inclui salário, FGTS e premiação (veja a divisão na outra aba). 13º, férias e INSS não estão incluídos.</p>
+    <p class="cg-nota">Pagamento total = carga mensal (semanal × 4) × valor da hora-aula, igual em todos os meses, inclusive janeiro e julho, menos as faltas sem atestado e mais as aulas extras do mês. A ajuda de custo varia com os dias de aula de cada mês (em julho não há aulas). O Pagamento total já inclui salário, FGTS e premiação (veja a divisão na outra aba). 13º, férias e INSS não estão incluídos.</p>
   </section>`;
 }
-function cgSalario(nome, us) {
+function cgSalario(nome, us, mes) {
   const p = CG_DATA.professores.find(x => x.nome === nome), v = CG_VAL && CG_VAL[nome] != null ? +CG_VAL[nome] : null;
-  const s = {}; us.forEach(u => s[u] = (p && v != null) ? p.sem[u] * 4 * v : null); return s;
+  const s = {}; us.forEach(u => s[u] = (p && v != null) ? fiPag(p, u, mes).total : null); return s;
 }
 function cgAjuda(us, dupla) {
   const A = CG_DATA.ajuda; if (!A) return '';
@@ -152,7 +152,7 @@ function cgAjuda(us, dupla) {
   const hP = us.map(u => `<th class="n u-${u.toLowerCase()}">A pagar<br>${u}</th>`).join('') + (dupla ? '<th class="n">A pagar<br>total</th>' : '');
   const T = {a:{}, s:{}}; us.forEach(u => { T.a[u] = 0; T.s[u] = 0; }); let semSal = false, diasTot = 0;
   const rows = profs.map(n => {
-    const r = (A.meses[n] || {})[M] || {dias:0, datas:[]}, sal = cgSalario(n, us);
+    const r = (A.meses[n] || {})[M] || {dias:0, datas:[]}, sal = cgSalario(n, us, M);
     const a = {}; us.forEach(u => { a[u] = r[u] || 0; T.a[u] += a[u]; if (sal[u] == null) semSal = true; else T.s[u] += sal[u]; });
     const dias = r.datas.filter(([d, w]) => us.some(u => w.includes(u)));
     diasTot += dias.length;

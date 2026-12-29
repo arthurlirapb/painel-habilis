@@ -26,7 +26,12 @@ const fiTarifa = (iso, T) => { let v = 0; (T || []).forEach(t => { if (t.desde <
 const fiVT = (mes, T) => fiR2(fiDias(mes).reduce((a, d) => a + FI_PASSAGENS * fiTarifa(d, T), 0));
 
 /* ---------- divisão do Pagamento total dos professores ---------- */
-let CG_DIV = [], CG_EDIV = [];
+let CG_DIV = [], CG_EDIV = [], CG_OC = [];
+/* faltas sem atestado e aulas extras do mês, em horas-aula */
+const fiOc = (prof, u, mes) => CG_OC.reduce((a, x) => { if (x.p === prof && x.u === u && x.d.startsWith(mes)) { if (x.t === 'extra') a.e += +x.ha; else if (!x.at) a.f += +x.ha; } return a; }, {f:0, e:0});
+/* Pagamento total do mês: horário fixo − faltas sem atestado + aulas extras */
+function fiPag(p, u, mes) { const v = CG_VAL && CG_VAL[p.nome] != null ? +CG_VAL[p.nome] : null, o = fiOc(p.nome, u, mes);
+  if (v == null) return {total:null, f:0, e:0}; const f = fiR2(o.f * v), e = fiR2(o.e * v); return {total: fiR2(p.sem[u] * 4 * v - f + e), f, e, hf: o.f, he: o.e}; }
 /* lançamento em vigor no mês: o do próprio mês ou o último anterior */
 function fiLanc(prof, u, mes) { let r = null; CG_DIV.forEach(x => { if (x.p === prof && x.u === u && x.m <= mes && (!r || x.m > r.m)) r = x; }); return r; }
 function fiDivide(total, l) {
@@ -36,9 +41,10 @@ function fiDivide(total, l) {
 }
 function fiLinhas(mes, us) {
   const L = [];
-  CG_DATA.professores.forEach(p => us.forEach(u => { if (!(p.sem[u] > 0)) return;
-    const v = CG_VAL && CG_VAL[p.nome] != null ? +CG_VAL[p.nome] : null, total = v == null ? null : fiR2(p.sem[u] * 4 * v);
-    L.push({p, u, total, d: fiDivide(total, fiLanc(p.nome, u, mes))}); }));
+  CG_DATA.professores.forEach(p => us.forEach(u => { const g = fiPag(p, u, mes); if (!(p.sem[u] > 0) && !g.e) return;
+    /* quem só deu aula extra nesta unidade não tem salário aqui: tudo é premiação */
+    const l = fiLanc(p.nome, u, mes) || (p.sem[u] > 0 ? null : {s:0, f:0, m:mes, o:'extra'});
+    L.push({p, u, total: g.total, g, d: fiDivide(g.total, l)}); }));
   return L;
 }
 const fiSoma = L => L.reduce((a, r) => { a.t += r.total || 0; if (r.d) { a.s += r.d.s; a.f += r.d.f; a.p += r.d.p; } else { a.a += r.total || 0; a.n++; } return a; }, {t:0, s:0, f:0, p:0, a:0, n:0});
@@ -50,14 +56,15 @@ function fiTelaDivisao(wrap) {
   let L = todas.filter(r => !q || normName(r.p.nome + ' ' + r.p.disc.join(' ')).includes(q));
   if (cgState.dfal) L = L.filter(r => !r.d || r.d.p < 0);
   L.sort((a, b) => a.p.nome.localeCompare(b.p.nome, 'pt') || a.u.localeCompare(b.u));
+  const oc = todas.reduce((a, r) => { a.f += r.g.f; a.e += r.g.e; return a; }, {f:0, e:0});
   const neg = todas.filter(r => r.d && r.d.p < 0).length;
   const card = (t, v, s) => `<div class="cg-card"><span>${t}</span><b>${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
   const S = fiSoma(L);
-  const linha = r => { const e = CG_EDIV.includes(r.u), d = r.d, herd = d && d.m !== M;
+  const linha = r => { const e = CG_EDIV.includes(r.u) && r.p.sem[r.u] > 0, d = r.d, herd = d && d.m !== M;
     const inS = e ? `<input class="cg-in" data-c="s" inputmode="decimal" aria-label="Salário de ${esc(r.p.nome)}, ${r.u}" value="${d ? fiCampo(d.s) : ''}" placeholder="R$ 0,00">` : fiBRL(d && d.s);
     const inF = e ? `<input class="cg-in" data-c="f" inputmode="decimal" aria-label="FGTS de ${esc(r.p.nome)}, ${r.u}"${d ? '' : ' disabled'} value="${d && !d.auto ? fiCampo(d.f) : ''}" placeholder="${d ? fiCampo(d.f) : '8%'}">` : fiBRL(d && d.f);
-    const nota = !d ? '' : herd ? `valendo desde ${FI_NM[+d.m.slice(5) - 1].toLowerCase()}` : d.o === 'arquivo' ? 'do arquivo da contabilidade' : 'lançado neste mês';
-    return `<tr data-p="${esc(r.p.nome)}" data-u="${r.u}"><td class="cg-nome"><b>${esc(r.p.nome)}</b><small>${esc(r.p.disc.join(' · '))}</small></td><td><span class="cg-t u-${r.u.toLowerCase()}">${r.u}</span></td><td class="n b">${fiBRL(r.total)}</td>
+    const nota = !d ? '' : herd ? `valendo desde ${FI_NM[+d.m.slice(5) - 1].toLowerCase()}` : d.o === 'extra' ? 'só aula extra aqui' : d.o === 'arquivo' ? 'do arquivo da contabilidade' : 'lançado neste mês';
+    return `<tr data-p="${esc(r.p.nome)}" data-u="${r.u}"><td class="cg-nome"><b>${esc(r.p.nome)}</b><small>${esc(r.p.disc.join(' · '))}</small></td><td><span class="cg-t u-${r.u.toLowerCase()}">${r.u}</span></td><td class="n b">${fiBRL(r.total)}${r.g.f ? `<small class="fi-nt fi-neg">− ${fiBRL(r.g.f)} em faltas</small>` : ''}${r.g.e ? `<small class="fi-nt">+ ${fiBRL(r.g.e)} em aulas extras</small>` : ''}</td>
       <td class="n${e ? ' cg-v' : ''}">${inS}${nota ? `<small class="fi-nt">${nota}</small>` : ''}</td><td class="n${e ? ' cg-v' : ''}">${inF}${d && d.auto ? '<small class="fi-nt">8% do salário</small>' : ''}</td>
       <td class="n b${d && d.p < 0 ? ' fi-neg' : ''}">${d ? fiBRL(d.p) : '<span class="fi-pend">a lançar</span>'}${d && d.p < 0 ? '<small class="fi-nt">passa do total</small>' : ''}</td></tr>`; };
   const ano = us.map(u => { const X = FI_MES.map(m => fiSoma(fiLinhas(m, [u]))), A = X.reduce((a, x) => { 'tsfpa'.split('').forEach(k => a[k] += x[k]); return a; }, {t:0, s:0, f:0, p:0, a:0});
@@ -67,16 +74,17 @@ function fiTelaDivisao(wrap) {
   wrap.innerHTML = `<div class="cg-tools"><select id="fiMes" aria-label="Mês">${fiOpcMes(M)}</select>${filtroU}<input id="cgQ" type="search" placeholder="Buscar professor ou disciplina" value="${esc(cgState.q)}">
       <label class="fn-ck"><input type="checkbox" id="fiFal"${cgState.dfal ? ' checked' : ''}> Só pendentes</label><button class="cg-btn" id="fiCsv">Baixar planilha (CSV)</button></div>
     <div class="cg-cards">${card('Pagamento total', fiBRL(T.t), 'pela hora-aula, em ' + nome)}${card('Salário', fiBRL(T.s))}${card('FGTS', fiBRL(T.f))}${card('Premiação', fiBRL(T.p), 'o que sobra')}${card('A dividir', fiBRL(T.a), T.n ? T.n + ' sem salário lançado' : 'tudo lançado')}</div>
+    ${oc.f || oc.e ? `<div class="cg-aviso">Em ${nome}: ${oc.f ? `faltas sem atestado descontaram <b>${fiBRL(oc.f)}</b>` : ''}${oc.f && oc.e ? ' e ' : ''}${oc.e ? `aulas extras somaram <b>${fiBRL(oc.e)}</b> na premiação` : ''}. Os valores acima já consideram isso.</div>` : ''}
     ${neg ? `<div class="cg-aviso">Em ${neg} linha${neg > 1 ? 's' : ''}, salário e FGTS passam do Pagamento total. Confira o salário ou a hora-aula.</div>` : ''}
     <div class="cg-scroll"><table class="cg-tab fi-div"><thead><tr><th>Professor</th><th>Unidade</th><th class="n">Pagamento<br>total</th><th class="n">Salário</th><th class="n">FGTS</th><th class="n">Premiação</th></tr></thead><tbody>${L.map(linha).join('') || '<tr><td colspan="6" class="fn-vazio">Nenhum professor com esse filtro.</td></tr>'}</tbody>
       <tfoot><tr class="cg-tot"><td>Total</td><td></td><td class="n">${fiBRL(S.t)}</td><td class="n">${fiBRL(S.s)}</td><td class="n">${fiBRL(S.f)}</td><td class="n">${fiBRL(S.p)}</td></tr></tfoot></table></div>
-    <p class="cg-nota">Premiação = Pagamento total − salário − FGTS. ${CG_EDIV.length ? 'O salário lançado vale do mês escolhido em diante, até outro lançamento. O FGTS é calculado em 8% do salário; digite outro valor se a contabilidade informar diferente. Para voltar aos 8%, apague o campo. ' : ''}A ajuda de custo de Campina Grande fica fora desta conta e é paga à parte. 13º, férias e INSS não estão incluídos.</p>
+    <p class="cg-nota">Premiação = Pagamento total − salário − FGTS. O Pagamento total do mês já desconta as faltas sem atestado e soma as aulas extras, lançadas no app Faltas e Aulas Extras. ${CG_EDIV.length ? 'O salário lançado vale do mês escolhido em diante, até outro lançamento. O FGTS é calculado em 8% do salário; digite outro valor se a contabilidade informar diferente. Para voltar aos 8%, apague o campo. ' : ''}A ajuda de custo de Campina Grande fica fora desta conta e é paga à parte. 13º, férias e INSS não estão incluídos.</p>
     <h3 class="cg-h3">Divisão mês a mês</h3><div class="fn-grid">${ano}</div>${fiHistBox('carga')}`;
   wrap.querySelector('#fiMes').onchange = e => { cgState.dmes = e.target.value; render(); };
   wrap.querySelector('#fiFal').onchange = e => { cgState.dfal = e.target.checked; render(); };
   const i = wrap.querySelector('#cgQ'); i.oninput = () => { cgState.q = i.value; const p = i.selectionStart; render(); const n = $('#cgQ'); if (n) { n.focus(); n.setSelectionRange(p, p); } };
   const su = wrap.querySelector('#cgUni'); if (su) su.onclick = e => { const b = e.target.closest('button'); if (b) { cgState.uni = b.dataset.u; render(); } };
-  wrap.querySelector('#fiCsv').onclick = () => fiCsv(`Folha_Professores_Divisao_${M}.csv`, [['Professor', 'Unidade', 'Pagamento total', 'Salário', 'FGTS', 'Premiação']].concat(L.map(r => [r.p.nome, r.u, r.total, r.d && r.d.s, r.d && r.d.f, r.d && r.d.p])));
+  wrap.querySelector('#fiCsv').onclick = () => fiCsv(`Folha_Professores_Divisao_${M}.csv`, [['Professor', 'Unidade', 'Desconto por faltas', 'Aulas extras', 'Pagamento total', 'Salário', 'FGTS', 'Premiação']].concat(L.map(r => [r.p.nome, r.u, r.g.f, r.g.e, r.total, r.d && r.d.s, r.d && r.d.f, r.d && r.d.p])));
   wrap.querySelectorAll('.fi-div tr[data-p] input').forEach(inp => {
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
     inp.addEventListener('change', async () => {

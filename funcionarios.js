@@ -41,6 +41,7 @@ function fnCalc(f) {
   });
   return {us, benef, sal, por, mensal: {Bessa: sal * (us.includes('Bessa') ? share : 0), Sul: sal * (us.includes('Sul') ? share : 0)}, fer: benef && f.mes_ferias ? 1 : 0};
 }
+const fnVt = (c, us, i) => us.reduce((a, u) => a + c.por[u][i].vt, 0);   /* vale-transporte do mês i, nas unidades à vista */
 const fnTot = m => m.sal + m.vt + m.fer + m.d13;
 const fnDesde = () => fnState.desde || (fnState.desde = fiMesAtual());
 function fnLista() {
@@ -88,7 +89,7 @@ function tabFuncionarios(root) {
     const uni = edit && UNITS.length === 2 ? `<label class="fn-ck"><input type="checkbox" class="fn-in" data-k="bessa"${f.bessa ? ' checked' : ''}> Bessa</label><label class="fn-ck"><input type="checkbox" class="fn-in" data-k="sul"${f.sul ? ' checked' : ''}> Sul</label>`
       : [f.bessa && 'Bessa', f.sul && 'Sul'].filter(Boolean).join(' e ');
     const sal = edit ? `<input class="fn-in cg-in" data-k="salario" inputmode="decimal" value="${fiCampo(c.sal)}">` : fnBRL(c.sal);
-    const vtA = us.reduce((a, u) => { for (let i = 1; i <= 12; i++) a += c.por[u][i].vt; return a; }, 0), vt = `<label class="fn-ck">${edit ? `<input type="checkbox" class="fn-in" data-k="vt" aria-label="Recebe vale-transporte"${f.vt ? ' checked' : ''}> ` : ''}${f.vt ? fnBRL(vtA) : 'não recebe'}</label>`;
+    const vtA = fnVt(c, us, iM), vt = `<label class="fn-ck">${edit ? `<input type="checkbox" class="fn-in" data-k="vt" aria-label="Recebe vale-transporte"${f.vt ? ' checked' : ''}> ` : ''}${!f.vt ? 'não recebe' : vtA ? fnBRL(vtA) : 'férias'}</label>`;
     const mes = db ? '<span class="fn-nr">Não recebe</span>' : (edit ? `<select class="fn-in" data-k="mes_ferias">${optM(f.mes_ferias)}</select>` : (f.mes_ferias ? FN_MESES[f.mes_ferias - 1] : '—'));
     const anoTot = us.reduce((a, u) => { let s = 0; for (let i = 1; i <= 12; i++) { const m = c.por[u][i]; s += fnTot(m); } return a + s; }, 0);
     const del = !pode ? '' : fnAdmin() ? `<td class="fn-del"><button class="cg-btn${fnState.del === f.id ? ' fn-conf' : ''}" data-del="${f.id}">${fnState.del === f.id ? 'Confirmar' : 'Remover'}</button></td>` : '<td></td>';
@@ -99,7 +100,7 @@ function tabFuncionarios(root) {
       + `<td class="n b">${fnBRL(anoTot)}</td>${del}</tr>`;
   }).join('');
   const vazio = !L.length ? `<tr><td colspan="${10 + us.length + (edit ? 1 : 0)}" class="fn-vazio">${(FN.funcionarios || []).length ? 'Nenhum funcionário com esse filtro.' : (edit ? 'Nenhum funcionário cadastrado ainda. Use o formulário acima para incluir o primeiro.' : 'Nenhum funcionário cadastrado ainda.')}</td></tr>` : '';
-  const tabela = `<div class="cg-scroll"><table class="cg-tab fn-tab"><thead><tr><th>Funcionário</th><th>Função</th><th>Unidade</th><th class="n cg-v">Salário<br>global</th>${hU}<th class="n">Vale-transp.<br>no ano</th><th>Férias</th><th class="n">1/3 de<br>férias</th><th class="n">13º<br>(nov + dez)</th><th class="n">Custo<br>no ano</th>${edit ? '<th></th>' : ''}</tr></thead><tbody>${rows}${vazio}</tbody></table></div>`;
+  const tabela = `<div class="cg-scroll"><table class="cg-tab fn-tab"><thead><tr><th>Funcionário</th><th>Função</th><th>Unidade</th><th class="n cg-v">Salário<br>global</th>${hU}<th class="n">Vale-transp.<br>${FN_MESES[iM - 1].toLowerCase()}</th><th>Férias</th><th class="n">1/3 de<br>férias</th><th class="n">13º<br>(nov + dez)</th><th class="n">Custo<br>no ano</th>${edit ? '<th></th>' : ''}</tr></thead><tbody>${rows}${vazio}</tbody></table></div>`;
   /* tabelas consolidadas mês a mês */
   const cons = (titulo, uu, cor) => {
     let T = {sal:0, vt:0, fer:0, d13:0};
@@ -114,12 +115,16 @@ function tabFuncionarios(root) {
   };
   const consHtml = us.map(u => cons('Habilis ' + u, [u], u === 'Bessa' ? '#51a8b1' : '#a53692')).join('') + (dupla ? cons('Total das duas unidades', ['Bessa', 'Sul'], '#fbb030') : '');
   const TF = FN.tarifas || [], tHoje = fiTarifa(fiHoje(), TF), prox = TF.filter(t => t.desde > fiHoje());
-  const barra = `<div class="fi-vt"><label>${pode ? 'Mudança de salário vale a partir de' : 'Salários de'} <select id="fnDesde">${fiOpcMes(fnDesde())}</select></label></div>
+  const barra = `<div class="fi-vt"><label>Mês <select id="fnDesde">${fiOpcMes(fnDesde())}</select></label><span>Salários e vale-transporte deste mês.${pode ? ' Mudança de salário vale dele em diante.' : ''}</span></div>
     <div class="fi-vt"><span>Passagem de ônibus: <b>${fnBRL(tHoje)}</b>${prox.map(t => ` · ${fnBRL(t.valor)} a partir de ${t.desde.split('-').reverse().join('/')}`).join('')}</span>${fnAdmin() ? '<label>Novo valor <input id="fnTv" inputmode="decimal" placeholder="0,00"></label><label>a partir de <input id="fnTd" type="date"></label><button class="cg-btn" id="fnTs">Salvar tarifa</button>' : ''}</div>`;
+  const CV = C.filter(({f}) => f.vt), somaV = i => CV.reduce((a, {c}) => a + fnVt(c, us, i), 0), M12 = FN_MESES.map((_, i) => i + 1);
+  const vtMes = `<h3 class="cg-h3">Vale-transporte mês a mês</h3><div class="cg-scroll"><table class="cg-tab cg-ano" id="fnVtTab"><thead><tr><th>Funcionário</th>${FN_MESES.map((m, i) => `<th class="n">${m.slice(0, 3)}<br>${fiDias(FI_MES[i]).length} dias</th>`).join('')}<th class="n">Ano</th></tr></thead>
+    <tbody>${CV.map(({f, c}) => `<tr><td><b>${esc(f.nome)}</b></td>${M12.map(i => { const v = fnVt(c, us, i); return `<td class="n">${v ? fnBRL(v) : '<span class="fn-nr">férias</span>'}</td>`; }).join('')}<td class="n b">${fnBRL(M12.reduce((a, i) => a + fnVt(c, us, i), 0))}</td></tr>`).join('') || '<tr><td colspan="14" class="fn-vazio">Ninguém marcado para receber vale-transporte com esse filtro.</td></tr>'}</tbody>
+    <tfoot><tr class="cg-tot"><td>Total</td>${M12.map(i => `<td class="n">${fnBRL(somaV(i))}</td>`).join('')}<td class="n">${fnBRL(M12.reduce((a, i) => a + somaV(i), 0))}</td></tr></tfoot></table></div>`;
   const semMes = C.filter(({f}) => !FN_SEM_BENEF.has(f.funcao) && !f.mes_ferias).length;
   wrap.innerHTML = `<div class="cg-cards">${cards}</div>${FN_ERR ? `<div class="notice">Não foi possível carregar a folha: ${esc(FN_ERR)}</div>` : ''}
     ${form}
-    <h3 class="cg-h3">Funcionários</h3>${barra}${tools}${semMes ? `<div class="cg-aviso">${semMes} funcionário${semMes > 1 ? 's' : ''} sem mês de férias marcado: o 1/3 de férias ainda não entra nas tabelas do mês.</div>` : ''}${tabela}
+    <h3 class="cg-h3">Funcionários</h3>${barra}${tools}${semMes ? `<div class="cg-aviso">${semMes} funcionário${semMes > 1 ? 's' : ''} sem mês de férias marcado: o 1/3 de férias ainda não entra nas tabelas do mês.</div>` : ''}${tabela}${vtMes}
     <h3 class="cg-h3">Folha consolidada mês a mês</h3><div class="fn-grid">${consHtml}</div>
     <p class="cg-nota">Quem atua nas duas unidades tem o salário dividido igualmente entre elas. O 1/3 de férias é pago no mês marcado para as férias; o 13º é pago em duas parcelas, metade em novembro e metade em dezembro. A Direção não recebe 13º nem 1/3 de férias. Vale-transporte: 2 passagens por dia trabalhado (segunda a sexta, fora feriados e recessos do Calendário 2027; em julho há trabalho), sem contar o mês de férias e sem o desconto de até 6% do salário. Encargos (INSS, FGTS) não estão incluídos.</p>${fiHistBox('funcionarios')}`;
   root.appendChild(wrap);
@@ -169,12 +174,12 @@ function tabFuncionarios(root) {
 function alertFn(m) { const n = el('div', {class:'notice'}, esc(m)); const main = $('#main'); main.prepend(n); setTimeout(() => n.remove(), 5000); }
 function fnCsv(C, us) {
   const f = v => v == null ? '' : String(Math.round(v * 100) / 100).replace('.', ',');
-  const H = ['Funcionário', 'Função', 'Bessa', 'Sul', 'Salário global'].concat(us.map(u => 'Salário ' + u), ['Mês das férias', '1/3 de férias', '13º (nov + dez)', 'Vale-transporte no ano', 'Custo no ano']);
+  const H = ['Funcionário', 'Função', 'Bessa', 'Sul', 'Salário global'].concat(us.map(u => 'Salário ' + u), ['Mês das férias', '1/3 de férias', '13º (nov + dez)', ...FN_MESES.map(m => 'Vale-transporte ' + m.toLowerCase()), 'Custo no ano']);
   const R = C.map(({f: x, c}) => {
     const ano = us.reduce((a, u) => { let s = 0; for (let i = 1; i <= 12; i++) { const m = c.por[u][i]; s += fnTot(m); } return a + s; }, 0);
     return [x.nome, x.funcao, x.bessa ? 'sim' : '', x.sul ? 'sim' : '', f(c.sal)].concat(us.map(u => f(c.mensal[u])),
       [FN_SEM_BENEF.has(x.funcao) ? 'não recebe' : (x.mes_ferias ? FN_MESES[x.mes_ferias - 1] : ''), f(us.reduce((a, u) => a + (x.mes_ferias ? c.por[u][x.mes_ferias].fer : 0), 0)),
-       f(us.reduce((a, u) => a + c.por[u][11].d13 + c.por[u][12].d13, 0)), f(us.reduce((a, u) => { for (let i = 1; i <= 12; i++) a += c.por[u][i].vt; return a; }, 0)), f(ano)]);
+       f(us.reduce((a, u) => a + c.por[u][11].d13 + c.por[u][12].d13, 0)), ...FN_MESES.map((_, i) => f(fnVt(c, us, i + 1))), f(ano)]);
   });
   const csv = '﻿' + [H].concat(R).map(l => l.map(c => /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c).join(';')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'})); a.download = 'Folha_Funcionarios_2027_Habilis.csv'; a.click();
